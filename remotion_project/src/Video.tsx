@@ -63,11 +63,11 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
               <AbsoluteFill
                 style={{
                   paddingTop: bundle.layout.safe_area_top + 86,
-                paddingBottom: bundle.layout.safe_area_bottom + 240,
-                paddingLeft: bundle.layout.side_padding,
-                paddingRight: bundle.layout.side_padding,
-              }}
-            >
+                  paddingBottom: bundle.layout.safe_area_bottom + 240,
+                  paddingLeft: bundle.layout.side_padding,
+                  paddingRight: bundle.layout.side_padding,
+                }}
+              >
               <SceneRenderer
                 scene={scene}
                 theme={bundle.theme}
