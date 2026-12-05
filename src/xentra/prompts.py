@@ -272,8 +272,11 @@ def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
                 "emphasis=true sebagai fokus kamera."
             ),
             "composition": (
-                "Letakkan subjek utama di sepertiga atas atau samping. "
-                "Biarkan area 60-78% tinggi frame tetap lapang untuk subtitle."
+                "Letakkan subjek utama di area 45-70% tinggi frame, di tengah "
+                "atau sedikit ke samping. Sisakan bagian atas untuk headline dan "
+                "area 72-82% untuk subtitle. Objek yang berdiri di tanah memakai "
+                "y=0; y>0 hanya untuk objek yang memang melayang seperti "
+                "satellite atau data_packet."
             ),
             "recommended_palette": {
                 "background": "#0E2230",

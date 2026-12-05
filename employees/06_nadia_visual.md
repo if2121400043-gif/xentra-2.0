@@ -43,8 +43,10 @@ Satu objek `VisualDesignPlan` yang valid.
     bukan dekorasi acak. Tandai maksimal satu prop `emphasis=true`.
 12. Koordinat: `x` -7..7 (kiri-kanan), `y` 0..4 (0 = tanah), `z` -6..6
     (jauh-dekat), `scale` 0.3..3, `rotation_y` -180..180 derajat.
-13. Jangan menaruh subjek utama di area 60-78% tinggi frame; area itu dipakai
-    subtitle. Subjek utama sebaiknya di sepertiga atas atau samping.
+13. Subjek utama berada di area 45-70% tinggi frame. Area 0-40% dipakai
+    headline dan area 72-82% dipakai subtitle. Gunakan `y=0` untuk objek yang
+    berdiri di tanah; `y>0` hanya untuk objek yang memang melayang seperti
+    `satellite` atau `data_packet`.
 14. Jangan menambahkan teks di dalam dunia 3D. Semua teks dirender oleh layer
     Remotion.
 15. Variasikan environment dan camera antar-scene. Jangan memakai satu
