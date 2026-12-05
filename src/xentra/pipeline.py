@@ -275,7 +275,7 @@ class Pipeline:
         visual = self._role(
             run_dir,
             "visual",
-            prompts.visual_input(storyboard, selected_topic),
+            prompts.visual_input(brief, research, script, storyboard),
             VisualDesignPlan,
         )
         logger.info(

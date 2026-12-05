@@ -87,6 +87,49 @@ def test_normalizer_clamps_word_timestamps(dummy_bundle_raw: dict) -> None:
     assert first.words[0].end_frame <= first.duration_in_frames
 
 
+def test_normalizer_preserves_custom_topic_object(
+    dummy_bundle_raw: dict,
+) -> None:
+    raw = copy.deepcopy(dummy_bundle_raw)
+    scene = raw["scenes"][3]
+    scene["diorama"]["props"] = [
+        {
+            "kind": "custom",
+            "object_id": "komodo",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.4,
+            "scale": 1.2,
+            "rotation_y": -20,
+            "emphasis": True,
+            "primitives": [
+                {
+                    "shape": "capsule",
+                    "position": [0, 0.6, 0],
+                    "scale": [0.9, 0.6, 2.2],
+                    "rotation": [0, 0, 0],
+                    "color": "#6B5A45",
+                    "emissive": 0,
+                }
+            ],
+        },
+        {
+            "kind": "custom",
+            "object_id": "broken",
+            "primitives": [],
+        },
+    ]
+
+    bundle = normalize_bundle(raw)
+    props = bundle.scenes[3].diorama.props
+    assert len(props) == 1
+    assert props[0].kind.value == "custom"
+    assert props[0].object_id == "komodo"
+    assert props[0].rotation_y == -20
+    assert len(props[0].primitives) == 1
+    assert props[0].primitives[0].shape.value == "capsule"
+
+
 def test_normalizer_rejects_wrong_scene_count(dummy_bundle_raw: dict) -> None:
     raw = copy.deepcopy(dummy_bundle_raw)
     raw["scenes"] = raw["scenes"][:5]

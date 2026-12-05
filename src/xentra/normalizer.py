@@ -34,6 +34,7 @@ from .schemas import (
     IconName,
     LayoutConfig,
     ProcessBlock,
+    PrimitiveShapeDraft,
     ProductionBundle,
     QuoteBlock,
     RenderConfig,
@@ -410,30 +411,28 @@ _DIORAMA_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
         "lighting": "studio",
         "ground": "concrete",
         "props": [
-            {"kind": "phone", "x": 0.0, "y": 1.9, "z": 0.3, "scale": 1.5, "emphasis": True},
-            {"kind": "arrow", "x": 1.7, "y": 1.2, "z": 0.8, "scale": 1.2, "rotation_y": -35.0},
+            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.2, "emphasis": True},
+            {"kind": "arrow", "x": 1.7, "y": 0.0, "z": 0.8, "scale": 1.0, "rotation_y": -35.0},
         ],
     },
     SceneTemplate.HERO_SPOTLIGHT: {
-        "environment": "island",
+        "environment": "room",
         "camera": "orbit",
-        "lighting": "day",
-        "ground": "sand",
+        "lighting": "studio",
+        "ground": "concrete",
         "props": [
-            {"kind": "palm", "x": -2.3, "y": 0.0, "z": 0.4, "scale": 1.5},
-            {"kind": "rock", "x": 1.9, "y": 0.0, "z": 1.0, "scale": 1.1},
-            {"kind": "palm", "x": 2.7, "y": 0.0, "z": -1.3, "scale": 1.1},
+            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.3, "emphasis": True},
+            {"kind": "arrow", "x": 1.9, "y": 0.0, "z": 0.9, "scale": 1.0},
         ],
     },
     SceneTemplate.DATA_COUNTER: {
-        "environment": "datacenter",
+        "environment": "room",
         "camera": "push_in",
         "lighting": "studio",
         "ground": "concrete",
         "props": [
-            {"kind": "server_rack", "x": -1.8, "y": 0.0, "z": 0.2, "scale": 1.2, "emphasis": True},
-            {"kind": "server_rack", "x": 1.8, "y": 0.0, "z": -0.4, "scale": 1.1},
-            {"kind": "pixel_grid", "x": 0.0, "y": 0.0, "z": 1.6, "scale": 1.0},
+            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.2, "emphasis": True},
+            {"kind": "arrow", "x": 1.8, "y": 0.0, "z": 0.9, "scale": 0.9},
         ],
     },
     SceneTemplate.SPLIT_COMPARE: {
@@ -442,31 +441,31 @@ _DIORAMA_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
         "lighting": "studio",
         "ground": "concrete",
         "props": [
-            {"kind": "package", "x": -1.9, "y": 0.5, "z": 0.6, "scale": 1.2, "emphasis": True},
-            {"kind": "package_stack", "x": 1.9, "y": 0.0, "z": 0.4, "scale": 1.1, "emphasis": True},
-            {"kind": "arrow", "x": 0.0, "y": 0.2, "z": 1.9, "scale": 0.8},
+            {"kind": "sign", "x": -1.9, "y": 0.0, "z": 0.6, "scale": 1.1, "emphasis": True},
+            {"kind": "number_card", "x": 1.9, "y": 0.0, "z": 0.4, "scale": 1.1},
+            {"kind": "arrow", "x": 0.0, "y": 0.0, "z": 1.9, "scale": 0.8, "rotation_y": 90.0},
         ],
     },
     SceneTemplate.PROCESS_FLOW: {
-        "environment": "ocean_surface",
+        "environment": "abstract",
         "camera": "pan_right",
-        "lighting": "sunset",
-        "ground": "water",
+        "lighting": "studio",
+        "ground": "none",
         "props": [
-            {"kind": "boat", "x": -1.7, "y": 0.2, "z": 0.2, "scale": 1.3, "emphasis": True},
-            {"kind": "arrow", "x": 1.3, "y": 0.9, "z": 0.6, "scale": 1.2, "rotation_y": 90.0},
-            {"kind": "repeater", "x": 2.5, "y": 0.0, "z": -1.3, "scale": 0.8},
+            {"kind": "number_card", "x": -1.7, "y": 0.0, "z": 0.2, "scale": 1.1, "emphasis": True},
+            {"kind": "arrow", "x": 1.3, "y": 0.0, "z": 0.6, "scale": 1.1, "rotation_y": 90.0},
+            {"kind": "sign", "x": 2.5, "y": 0.0, "z": -1.3, "scale": 0.8},
         ],
     },
     SceneTemplate.CALLOUT_QUOTE: {
-        "environment": "space",
+        "environment": "abstract",
         "camera": "rise",
-        "lighting": "night",
+        "lighting": "studio",
         "ground": "none",
         "props": [
-            {"kind": "satellite", "x": -1.5, "y": 1.6, "z": 0.2, "scale": 1.2, "emphasis": True},
-            {"kind": "arrow", "x": 1.3, "y": 1.0, "z": 0.6, "scale": 1.0},
-            {"kind": "number_card", "x": 0.0, "y": 2.5, "z": -1.7, "scale": 0.9},
+            {"kind": "number_card", "x": -1.5, "y": 0.0, "z": 0.2, "scale": 1.1, "emphasis": True},
+            {"kind": "arrow", "x": 1.3, "y": 0.0, "z": 0.6, "scale": 1.0},
+            {"kind": "sign", "x": 0.0, "y": 0.0, "z": -1.7, "scale": 0.9},
         ],
     },
     SceneTemplate.DISCUSSION_CTA: {
@@ -475,9 +474,9 @@ _DIORAMA_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
         "lighting": "studio",
         "ground": "none",
         "props": [
-            {"kind": "arrow", "x": 0.0, "y": 1.0, "z": 0.4, "scale": 1.6, "emphasis": True},
-            {"kind": "number_card", "x": 1.9, "y": 1.4, "z": -0.6, "scale": 1.0},
-            {"kind": "heart", "x": -1.9, "y": 1.3, "z": -0.8, "scale": 0.9},
+            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.4, "scale": 1.2, "emphasis": True},
+            {"kind": "arrow", "x": 1.9, "y": 0.0, "z": -0.6, "scale": 1.0},
+            {"kind": "sign", "x": -1.9, "y": 0.0, "z": -0.8, "scale": 0.9},
         ],
     },
 }
@@ -505,7 +504,21 @@ _DIORAMA_GROUND_DEFAULT = {
     DioramaGround.CONCRETE: "#3A4650",
     DioramaGround.WATER: "#2E7D8C",
     DioramaGround.NONE: "#0E2230",
+    DioramaGround.SNOW: "#E8EEF2",
+    DioramaGround.DIRT: "#6B543C",
+    DioramaGround.ROCK: "#5C6168",
+    DioramaGround.WOOD: "#6B4A2F",
 }
+
+
+def _normalize_primitive(item: Any) -> dict[str, Any] | None:
+    if not isinstance(item, Mapping):
+        return None
+    try:
+        shape = PrimitiveShapeDraft.model_validate(item)
+    except ValueError:  # pragma: no cover - defensive fallback
+        return None
+    return shape.model_dump(mode="json")
 
 
 def _normalize_diorama_prop(item: Any) -> dict[str, Any] | None:
@@ -513,8 +526,24 @@ def _normalize_diorama_prop(item: Any) -> dict[str, Any] | None:
         item = {"kind": item}
     if not isinstance(item, Mapping):
         return None
+
+    kind = coerce_diorama_prop_kind(item.get("kind")).value
+    object_id = re.sub(
+        r"[^a-z0-9]+", "_", _as_str(item.get("object_id")).lower()
+    ).strip("_")[:40]
+
+    primitives: list[dict[str, Any]] = []
+    if kind == "custom":
+        for raw in _as_list(item.get("primitives"))[:24]:
+            primitive = _normalize_primitive(raw)
+            if primitive is not None:
+                primitives.append(primitive)
+        if not object_id or not primitives:
+            return None
+
     return {
-        "kind": coerce_diorama_prop_kind(item.get("kind")).value,
+        "kind": kind,
+        "object_id": object_id,
         "x": max(-7.0, min(7.0, _as_float(item.get("x"), 0.0))),
         "y": max(0.0, min(4.0, _as_float(item.get("y"), 0.0))),
         "z": max(-6.0, min(6.0, _as_float(item.get("z"), 0.0))),
@@ -523,6 +552,7 @@ def _normalize_diorama_prop(item: Any) -> dict[str, Any] | None:
             -180.0, min(180.0, _as_float(item.get("rotation_y"), 0.0))
         ),
         "emphasis": bool(item.get("emphasis", False)),
+        "primitives": primitives,
     }
 
 

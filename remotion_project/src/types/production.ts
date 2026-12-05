@@ -73,6 +73,13 @@ export const DIORAMA_ENVIRONMENTS = [
   'datacenter',
   'space',
   'abstract',
+  'mountain',
+  'forest',
+  'desert',
+  'savanna',
+  'city',
+  'arctic',
+  'laboratory',
 ] as const;
 
 export const DIORAMA_CAMERAS = [
@@ -101,6 +108,10 @@ export const DIORAMA_GROUNDS = [
   'concrete',
   'water',
   'none',
+  'snow',
+  'dirt',
+  'rock',
+  'wood',
 ] as const;
 
 export const DIORAMA_PROP_KINDS = [
@@ -127,6 +138,16 @@ export const DIORAMA_PROP_KINDS = [
   'number_card',
   'heart',
   'dna',
+  'custom',
+] as const;
+
+export const PRIMITIVE_KINDS = [
+  'box',
+  'sphere',
+  'cone',
+  'cylinder',
+  'torus',
+  'capsule',
 ] as const;
 
 export const ICON_NAMES = [
@@ -196,6 +217,72 @@ export const ICON_NAMES = [
   'Wifi',
   'Wind',
   'Zap',
+  'Bird',
+  'Fish',
+  'Bug',
+  'PawPrint',
+  'Turtle',
+  'Snail',
+  'Squirrel',
+  'Rabbit',
+  'TreePalm',
+  'Mountain',
+  'Waves',
+  'Sprout',
+  'Flower2',
+  'Shell',
+  'Feather',
+  'LeafyGreen',
+  'Wheat',
+  'Droplet',
+  'Snowflake',
+  'CloudRain',
+  'Sunrise',
+  'MoonStar',
+  'ThermometerSun',
+  'Microscope',
+  'Dna',
+  'Bone',
+  'Skull',
+  'Stethoscope',
+  'Syringe',
+  'TestTube',
+  'Beaker',
+  'Radiation',
+  'Orbit',
+  'Telescope',
+  'CircuitBoard',
+  'Database',
+  'Server',
+  'Bot',
+  'Utensils',
+  'Beef',
+  'CookingPot',
+  'EggFried',
+  'Pizza',
+  'Candy',
+  'Milk',
+  'Carrot',
+  'Cherry',
+  'Grape',
+  'Banana',
+  'Drumstick',
+  'Sandwich',
+  'Salad',
+  'Soup',
+  'CakeSlice',
+  'IceCreamBowl',
+  'CupSoda',
+  'Map',
+  'Building2',
+  'Landmark',
+  'Ship',
+  'Sailboat',
+  'Tent',
+  'AlertTriangle',
+  'Info',
+  'Hand',
+  'Footprints',
 ] as const;
 
 export type SceneTemplate = (typeof SCENE_TEMPLATES)[number];
@@ -271,14 +358,27 @@ export interface CtaBlock {
   keywords: string[];
 }
 
+export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
+
+export interface PrimitiveShape {
+  shape: PrimitiveKind;
+  position: [number, number, number];
+  scale: [number, number, number];
+  rotation: [number, number, number];
+  color: string;
+  emissive: number;
+}
+
 export interface DioramaProp {
   kind: DioramaPropKind;
+  object_id: string;
   x: number;
   y: number;
   z: number;
   scale: number;
   rotation_y: number;
   emphasis: boolean;
+  primitives: PrimitiveShape[];
 }
 
 export interface DioramaConfig {

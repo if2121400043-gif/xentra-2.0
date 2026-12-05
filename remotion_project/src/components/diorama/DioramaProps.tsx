@@ -1,7 +1,11 @@
 import {useMemo} from 'react';
 import * as THREE from 'three';
 
-import type {DioramaProp, DioramaPropKind} from '../../types/production';
+import type {
+  DioramaProp,
+  DioramaPropKind,
+  PrimitiveShape,
+} from '../../types/production';
 import {
   clamp01,
   degrees,
@@ -28,6 +32,7 @@ interface PropMeshProps {
   kind: DioramaPropKind;
   palette: PropPalette;
   frame: number;
+  primitives: PrimitiveShape[];
 }
 
 const baseMaterial = (
@@ -731,8 +736,82 @@ const Dna = ({palette}: {palette: PropPalette}) => {
   );
 };
 
-const PropMesh = ({kind, palette, frame}: PropMeshProps) => {
+const PrimitiveGeometry = ({shape}: {shape: PrimitiveShape['shape']}) => {
+  switch (shape) {
+    case 'sphere':
+      return <sphereGeometry args={[0.5, 12, 8]} />;
+    case 'cone':
+      return <coneGeometry args={[0.5, 1, 7]} />;
+    case 'cylinder':
+      return <cylinderGeometry args={[0.5, 0.5, 1, 9]} />;
+    case 'torus':
+      return <torusGeometry args={[0.35, 0.15, 6, 18]} />;
+    case 'capsule':
+      return <capsuleGeometry args={[0.5, 0.5, 3, 8]} />;
+    case 'box':
+    default:
+      return <boxGeometry args={[1, 1, 1]} />;
+  }
+};
+
+const PrimitiveMesh = ({primitive}: {primitive: PrimitiveShape}) => {
+  const [x, y, z] = primitive.position;
+  const [sx, sy, sz] = primitive.scale;
+  const [rx, ry, rz] = primitive.rotation;
+  const capsuleLift = primitive.shape === 'capsule' ? 1.5 : 1;
+  return (
+    <mesh
+      position={[x, y, z]}
+      rotation={[degrees(rx), degrees(ry), degrees(rz)]}
+      scale={[sx, sy / capsuleLift, sz]}
+    >
+      <PrimitiveGeometry shape={primitive.shape} />
+      {baseMaterial(primitive.color, {
+        roughness: 0.72,
+        emissive: primitive.emissive > 0 ? primitive.color : '#000000',
+        emissiveIntensity: primitive.emissive,
+      })}
+    </mesh>
+  );
+};
+
+const primitiveHalfHeight = (primitive: PrimitiveShape): number => {
+  // The torus geometry is hollow: its vertical extent is the tube diameter
+  // (0.3) before scaling, not the full unit height. Every other primitive is
+  // modelled at unit height inside PrimitiveGeometry/PrimitiveMesh.
+  const factor = primitive.shape === 'torus' ? 0.15 : 0.5;
+  return primitive.scale[1] * factor;
+};
+
+const CustomObject = ({primitives}: {primitives: PrimitiveShape[]}) => {
+  const baseY = useMemo(() => {
+    if (primitives.length === 0) {
+      return 0;
+    }
+    return Math.min(
+      ...primitives.map(
+        (primitive) =>
+          primitive.position[1] - primitiveHalfHeight(primitive),
+      ),
+    );
+  }, [primitives]);
+
+  return (
+    <group position={[0, -baseY, 0]}>
+      {primitives.map((primitive, index) => (
+        <PrimitiveMesh
+          key={`primitive-${index}-${primitive.shape}`}
+          primitive={primitive}
+        />
+      ))}
+    </group>
+  );
+};
+
+const PropMesh = ({kind, palette, frame, primitives}: PropMeshProps) => {
   switch (kind) {
+    case 'custom':
+      return <CustomObject primitives={primitives} />;
     case 'phone':
       return <Phone palette={palette} />;
     case 'package':
@@ -801,7 +880,12 @@ const PropGroup = ({prop, index, frame, palette}: PropGroupProps) => {
           <EmphasisRing color={palette.accent} frame={frame + index * 9} />
         ) : null}
       </group>
-      <PropMesh kind={prop.kind} palette={palette} frame={frame + index * 11} />
+      <PropMesh
+        kind={prop.kind}
+        palette={palette}
+        frame={frame + index * 11}
+        primitives={prop.primitives}
+      />
     </group>
   );
 };

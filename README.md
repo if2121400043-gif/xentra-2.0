@@ -78,13 +78,17 @@ clamps props, and `bundle_builder` derives sky/ground colors from her palette.
 The Remotion side keeps one WebGL canvas alive for the whole video and swaps the
 active scene's world behind the existing templates.
 
-- Environments: `room`, `island`, `ocean_surface`, `ocean_floor`, `datacenter`,
+- Environments: `room`, `laboratory`, `city`, `forest`, `mountain`, `savanna`,
+  `desert`, `arctic`, `island`, `ocean_surface`, `ocean_floor`, `datacenter`,
   `space`, `abstract`.
 - Cameras: `push_in`, `orbit`, `top_down`, `macro`, `pan_left`, `pan_right`,
   `rise`, `static`.
-- Props: 23 low-poly kinds including `phone`, `package`, `router`, `tower`,
+- Grounds: `grass`, `sand`, `seabed`, `concrete`, `water`, `snow`, `dirt`,
+  `rock`, `wood`, `none`.
+- Props: 24 low-poly kinds including `phone`, `package`, `router`, `tower`,
   `cable`, `repeater`, `satellite`, `server_rack`, `pixel_grid`, `palm`, `boat`,
-  `data_packet`, `number_card`, `heart`, and `dna`.
+  `data_packet`, `number_card`, `heart`, `dna`, and `custom` for AI-authored
+  topic objects built from JSON primitives.
 
 The canvas renders at half resolution behind the full-resolution DOM text to
 keep CI software rendering within budget. If WebGL fails, the 2D backdrop and

@@ -17,7 +17,14 @@ from .schemas import (
     MIN_WORDS,
     STORYBOARD_TEMPLATE_CAP,
     ContentBrief,
+    DioramaCamera,
+    DioramaEnvironment,
+    DioramaGround,
+    DioramaLighting,
+    DioramaPropKind,
     FactCheckReport,
+    IconName,
+    PrimitiveKind,
     ProductionBundle,
     ResearchDossier,
     ScriptDraft,
@@ -251,10 +258,56 @@ def storyboard_input(
     }
 
 
-def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
+_PRIMITIVE_GUIDE = {
+    "box": "balok/kubus; scale = lebar, tinggi, kedalaman",
+    "sphere": "bola; scale = diameter",
+    "cone": "kerucut/piramida; scale = lebar, tinggi, kedalaman",
+    "cylinder": "tabung/silinder; scale = diameter, tinggi, diameter",
+    "torus": "cincin/donat; scale = diameter luar, tinggi, diameter luar",
+    "capsule": "kapsul/organik membulat; scale = lebar, tinggi, kedalaman",
+}
+
+
+def visual_input(
+    brief: ContentBrief,
+    research: ResearchDossier,
+    script: ScriptDraft,
+    storyboard: Storyboard,
+) -> dict[str, Any]:
     return {
-        "topic": topic,
-        "scenes": [
+        "topic": brief.topic,
+        "brief": brief_payload(brief),
+        "research": {
+            "thesis": research.thesis,
+            "surprising_insight": research.surprising_insight,
+            "facts": [
+                {"claim": fact.claim, "explanation": fact.explanation}
+                for fact in research.facts[:8]
+            ],
+            "stats": [
+                {"value": stat.value, "label": stat.label, "context": stat.context}
+                for stat in research.stats
+            ],
+            "misconceptions": [
+                {"myth": item.myth, "reality": item.reality}
+                for item in research.misconceptions
+            ],
+        },
+        "script": {
+            "title": script.title,
+            "hook": script.hook,
+            "scenes": [
+                {
+                    "index": scene.index,
+                    "narration": scene.narration,
+                    "purpose": scene.purpose,
+                    "visual_note": scene.visual_note,
+                }
+                for scene in script.scenes
+            ],
+            "closing_question": script.closing_question,
+        },
+        "storyboard": [
             {
                 "index": scene.index,
                 "scene_template": scene.scene_template.value,
@@ -264,11 +317,124 @@ def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
             }
             for scene in storyboard.scenes
         ],
+        "topic_visual_lock": {
+            "main_rule": (
+                "Semua yang tampil harus lahir dari topik ini: subjek, latar, "
+                "bentuk, ikon, properti, warna, dan suasana. Jika topiknya A, "
+                "penonton harus bisa menebak A tanpa membaca judul. Jangan pakai "
+                "template visual generik yang bisa dipakai untuk topik lain."
+            ),
+            "visual_bible_rule": (
+                "Isi visual_bible lebih dulu, lalu turunkan semua scene dari "
+                "sana. subject = objek/fenomena konkret yang dibahas. setting = "
+                "lokasi fisik yang paling tepat. atmosphere = suhu, cahaya, dan "
+                "emosi tempat itu. motifs = 3-6 detail khas yang harus berulang. "
+                "icon_story = urutan ikon yang menceritakan alur video."
+            ),
+            "topic_object_rule": (
+                "Rancang 2-3 topic_objects low-poly yang benar-benar menyerupai "
+                "subjek topik, bukan bentuk abstrak. Setiap objek adalah gabungan "
+                "4-12 primitif dan harus dikenali dari siluetnya. Objek boleh "
+                "dipakai ulang di banyak scene. Setiap scene wajib memakai minimal "
+                "satu prop kind='custom' dengan object_id yang valid dan "
+                "emphasis=true. Props generik hanya pelengkap, bukan pengganti "
+                "objek topik."
+            ),
+            "primitive_space": (
+                "Primitif memakai ruang lokal objek. +Y ke atas, +Z menghadap "
+                "kamera. Bangun objek dari bawah: alas berada di y=0, lalu naik. "
+                "Posisi -4..4, y 0..5, z -4..4. Rotasi dalam derajat. Warna tiap "
+                "primitif harus warna nyata subjek (mis. sisik cokelat, batu "
+                "kelabu, lava oranye), bukan warna acak. Pusatkan objek di x=0 "
+                "dan z=0; ukuran total yang aman adalah 1-3 unit lebar dan 1-3 "
+                "unit tinggi agar pas di frame bersama teks. Jangan membuat objek "
+                "raksasa yang memenuhi layar."
+            ),
+            "silhouette_recipes": {
+                "hewan": (
+                    "Badan capsule/box + kepala box/cone + 4 kaki cylinder + ekor "
+                    "capsule/cone + detail khas (cula, tanduk, sirip, sayap). "
+                    "Contoh komodo: badan capsule, kepala box, 4 kaki cylinder, "
+                    "ekor cone panjang, lidah bercabang."
+                ),
+                "gunung/landscape": (
+                    "Kerucut besar sebagai badan + kerucut terpotong/box sebagai "
+                    "kawah + asap sphere kecil + batu dodecahedron di kaki."
+                ),
+                "organ tubuh": (
+                    "Dua belahan sphere + beberapa lobus sphere kecil di permukaan "
+                    "+ pembuluh capsule/cylinder. Jangan hanya satu bola."
+                ),
+                "mesin/teknologi": (
+                    "Badan box + panel box tipis + layar box/plane + kaki cylinder "
+                    "+ antena cylinder + lampu sphere kecil emissive."
+                ),
+                "tumbuhan": (
+                    "Batang cylinder + 3-5 daun cone/sphere pipih + buah sphere "
+                    "kecil. Arahkan daun keluar dari batang."
+                ),
+                "makanan": (
+                    "Bentuk dasar sphere/cylinder + lapisan box tipis + topping "
+                    "sphere kecil. Warna harus warna makanan asli."
+                ),
+                "bangunan/tempat": (
+                    "Badan box + atap cone/box + pintu box tipis + jendela box "
+                    "emissive + elemen khas (kubah, menara, papan nama)."
+                ),
+            },
+            "silhouette_rule": (
+                "Objektif: dari siluet saja, orang harus bisa menebak subjeknya. "
+                "Gunakan minimal 4 primitif dan maksimal 12. Jangan memakai torus "
+                "atau bola sebagai hiasan tanpa makna. Detail kecil harus punya "
+                "peran: mata, cula, daun, roda, jendela, atau lapisan."
+            ),
+            "composition_rule": (
+                "Subjek topik harus menjadi fokus utama setiap scene. Letakkan "
+                "di area 45-70% tinggi frame, sisakan 0-40% untuk headline dan "
+                "72-82% untuk subtitle. Jangan menaruh objek topik di belakang "
+                "teks utama."
+            ),
+            "environment_rule": (
+                "Pilih environment yang paling dekat dengan setting topik. Jika "
+                "tidak ada yang persis, pilih yang paling mendekati lalu ubah "
+                "ground, lighting, dan palet agar terasa seperti tempat itu. "
+                "Jangan memakai environment yang bertentangan dengan topik."
+            ),
+            "palette_rule": (
+                "Ambil palet dari dunia topik: warna tanah, air, langit, batu, "
+                "kulit, daun, logam, atau cahaya khas subjek. Palet harus berbeda "
+                "secara nyata antar topik. Jangan default ke navy-teal-pasir jika "
+                "topik tidak berada di laut. Teks harus tetap kontras tinggi: "
+                "background gelap dengan text terang, atau sebaliknya."
+            ),
+            "mood_rule": (
+                "Suasana harus mengikuti topik: panas/kering, lembap/gelap, "
+                "dingin/bersih, ramai/industrial, sunyi/angkasa, dan seterusnya. "
+                "Gunakan lighting, fog, warna langit, dan kecepatan kamera untuk "
+                "membangun suasana itu."
+            ),
+            "icon_rule": (
+                "Ikon dipilih dari icon_allowlist dan harus mewakili konsep nyata "
+                "di topik. Jangan memakai ikon generik jika ada ikon topik yang "
+                "lebih tepat. Gunakan minimal 5 ikon berbeda."
+            ),
+            "background_rule": (
+                "background_variant adalah lapisan pendukung. Pilih yang selaras "
+                "dengan suasana: waves untuk air, particles untuk debu/salju, "
+                "grid untuk teknologi, nebula untuk angkasa, spotlight untuk "
+                "panggung, orb untuk energi, aurora untuk cahaya magis. Jangan "
+                "memilih varian yang bertentangan dengan topik."
+            ),
+            "forbidden": (
+                "Tanpa maskot, tanpa karakter kartun, tanpa manusia, tanpa teks "
+                "di dalam dunia 3D, tanpa bentuk acak yang tidak terkait topik."
+            ),
+        },
         "style_brief": {
             "format": "vertical 1080x1920",
             "mood": (
-                "3D low-poly cinematic diorama, warm natural light, premium, "
-                "high contrast, tidak ramai"
+                "3D low-poly cinematic diorama yang spesifik untuk topik, "
+                "premium, high contrast, tidak ramai"
             ),
             "render_style": "diorama",
             "no_mascot": True,
@@ -283,93 +449,106 @@ def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
                 "rotation_y": "-180..180 derajat",
             },
             "prop_rule": (
-                "Isi 2-4 props per scene. Pilih props yang menjelaskan ide, "
-                "bukan dekorasi acak. Tandai maksimal satu prop dengan "
-                "emphasis=true sebagai fokus kamera."
+                "Isi 2-4 props per scene. Wajib ada minimal satu custom topic "
+                "object. Pilih props pendukung yang menjelaskan ide, bukan "
+                "dekorasi acak. Tandai maksimal satu prop dengan emphasis=true."
             ),
             "composition": (
                 "Letakkan subjek utama di area 45-70% tinggi frame, di tengah "
                 "atau sedikit ke samping. Sisakan bagian atas untuk headline dan "
                 "area 72-82% untuk subtitle. Objek yang berdiri di tanah memakai "
-                "y=0; y>0 hanya untuk objek yang memang melayang seperti "
-                "satellite atau data_packet."
+                "y=0; y>0 hanya untuk objek yang memang melayang."
             ),
-            "recommended_palette": {
-                "background": "#0E2230",
-                "surface": "#173442",
-                "primary": "#2E7D8C",
-                "secondary": "#9FD3D8",
-                "accent": "#F5B942",
-                "text": "#F6F1E7",
-                "muted": "#A8BFC4",
-                "success": "#7FB685",
-                "gradient_start": "#0A1A24",
-                "gradient_end": "#1B3B47",
-            },
+            "icon_allowlist": [icon.value for icon in IconName],
             "environment_allowlist": [
-                "room",
-                "island",
-                "ocean_surface",
-                "ocean_floor",
-                "datacenter",
-                "space",
-                "abstract",
+                item.value for item in DioramaEnvironment
             ],
-            "camera_allowlist": [
-                "push_in",
-                "orbit",
-                "top_down",
-                "macro",
-                "pan_left",
-                "pan_right",
-                "rise",
-                "static",
-            ],
-            "lighting_allowlist": [
-                "day",
-                "sunset",
-                "underwater",
-                "studio",
-                "night",
-            ],
-            "ground_allowlist": [
-                "grass",
-                "sand",
-                "seabed",
-                "concrete",
-                "water",
-                "none",
-            ],
+            "camera_allowlist": [item.value for item in DioramaCamera],
+            "lighting_allowlist": [item.value for item in DioramaLighting],
+            "ground_allowlist": [item.value for item in DioramaGround],
             "prop_allowlist": [
-                "phone",
-                "package",
-                "package_stack",
-                "router",
-                "tower",
-                "building",
-                "cable",
-                "repeater",
-                "satellite",
-                "clock",
-                "server_rack",
-                "pixel_grid",
-                "tree",
-                "palm",
-                "rock",
-                "sign",
-                "boat",
-                "anchor",
-                "arrow",
-                "data_packet",
-                "number_card",
-                "heart",
-                "dna",
+                item.value
+                for item in DioramaPropKind
+                if item is not DioramaPropKind.CUSTOM
             ],
-            "palette_rule": (
-                "Gunakan recommended_palette sebagai dasar. Boleh menggeser "
-                "satu atau dua warna, tetapi pertahankan nuansa navy, teal, "
-                "pasir, dan emas."
-            ),
+            "primitive_allowlist": [
+                item.value for item in PrimitiveKind
+            ],
+            "primitive_guide": _PRIMITIVE_GUIDE,
+            "topic_object_limits": {
+                "objects": "2-3",
+                "primitives_per_object": "4-12",
+                "every_scene_needs_custom_object": True,
+                "custom_prop_example": {
+                    "kind": "custom",
+                    "object_id": "komodo",
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.3,
+                    "scale": 1.4,
+                    "rotation_y": -18.0,
+                    "emphasis": True,
+                },
+                "topic_object_example": {
+                    "id": "komodo",
+                    "label": "Komodo",
+                    "description": (
+                        "Kadal raksasa: badan berat, kepala memanjang, empat kaki "
+                        "pendek, ekor panjang, sisik cokelat."
+                    ),
+                    "primitives": [
+                        {
+                            "shape": "capsule",
+                            "position": [0, 0.55, 0],
+                            "scale": [1.0, 0.55, 2.3],
+                            "color": "#6B5A45",
+                        },
+                        {
+                            "shape": "box",
+                            "position": [0, 0.66, 1.45],
+                            "scale": [0.62, 0.44, 0.9],
+                            "color": "#7A664D",
+                        },
+                        {
+                            "shape": "box",
+                            "position": [0, 0.58, 2.0],
+                            "scale": [0.42, 0.3, 0.55],
+                            "color": "#8A7558",
+                        },
+                        {
+                            "shape": "cone",
+                            "position": [0, 0.42, -1.9],
+                            "scale": [0.55, 2.0, 0.55],
+                            "rotation": [-90, 0, 0],
+                            "color": "#5F4F3C",
+                        },
+                        {
+                            "shape": "cylinder",
+                            "position": [-0.62, 0.2, 0.75],
+                            "scale": [0.24, 0.42, 0.24],
+                            "color": "#5A4A38",
+                        },
+                        {
+                            "shape": "cylinder",
+                            "position": [0.62, 0.2, 0.75],
+                            "scale": [0.24, 0.42, 0.24],
+                            "color": "#5A4A38",
+                        },
+                        {
+                            "shape": "cylinder",
+                            "position": [-0.62, 0.2, -0.85],
+                            "scale": [0.26, 0.44, 0.26],
+                            "color": "#5A4A38",
+                        },
+                        {
+                            "shape": "cylinder",
+                            "position": [0.62, 0.2, -0.85],
+                            "scale": [0.26, 0.44, 0.26],
+                            "color": "#5A4A38",
+                        },
+                    ],
+                },
+            },
         },
     }
 

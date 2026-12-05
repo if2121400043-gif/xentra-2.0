@@ -13,7 +13,7 @@
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 288,
-    "generated_at": "2026-12-05T08:38:50.098406Z"
+    "generated_at": "2026-12-05T10:47:16.797443Z"
   },
   "render": {
     "composition_id": "XentraShort",
@@ -105,39 +105,226 @@
       "diorama": {
         "environment": "room",
         "camera": "push_in",
-        "lighting": "studio",
+        "lighting": "night",
         "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
         "ground_color": "#3A4650",
         "accent_color": "#9FD3D8",
         "props": [
           {
-            "kind": "phone",
+            "kind": "custom",
+            "object_id": "bed",
             "x": 0.0,
             "y": 0.0,
             "z": 0.3,
-            "scale": 1.28,
+            "scale": 1.05,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.34,
+                  0.0
+                ],
+                "scale": [
+                  2.4,
+                  0.3,
+                  1.5
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#6B4A2F",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.62,
+                  0.0
+                ],
+                "scale": [
+                  2.3,
+                  0.26,
+                  1.4
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#EFE7D6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.78,
+                  0.22
+                ],
+                "scale": [
+                  1.55,
+                  0.18,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#2E7D8C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.88,
+                  -0.44
+                ],
+                "scale": [
+                  0.9,
+                  0.2,
+                  0.44
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6F1E7",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.95,
+                  -0.76
+                ],
+                "scale": [
+                  2.45,
+                  1.0,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              }
+            ]
           },
           {
             "kind": "clock",
-            "x": -1.9,
+            "object_id": "",
+            "x": -2.1,
             "y": 0.0,
-            "z": -0.4,
-            "scale": 0.9,
+            "z": -0.8,
+            "scale": 0.8,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           },
           {
-            "kind": "arrow",
-            "x": 1.7,
-            "y": 0.02,
-            "z": 0.8,
-            "scale": 0.9,
-            "rotation_y": -35.0,
-            "emphasis": false
+            "kind": "phone",
+            "object_id": "",
+            "x": 2.1,
+            "y": 0.0,
+            "z": -0.6,
+            "scale": 0.72,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -328,41 +515,189 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "island",
+        "environment": "room",
         "camera": "orbit",
-        "lighting": "day",
-        "ground": "sand",
-        "fog": 0.24,
-        "sky_color": "#9FD3D8",
-        "ground_color": "#D5CEC3",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#D5CEC3",
         "props": [
           {
-            "kind": "palm",
-            "x": -2.6,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 0.0,
             "y": 0.0,
-            "z": -0.7,
-            "scale": 1.0,
+            "z": 0.5,
+            "scale": 1.15,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
-            "kind": "rock",
-            "x": 1.9,
-            "y": 0.0,
-            "z": 0.9,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "palm",
-            "x": 3.0,
-            "y": 0.0,
-            "z": -1.8,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": 2.0,
+            "y": 1.2,
+            "z": -1.5,
             "scale": 0.85,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "arrow",
+            "object_id": "",
+            "x": -1.9,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 0.9,
+            "rotation_y": 35.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -569,7 +904,7 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "datacenter",
+        "environment": "room",
         "camera": "push_in",
         "lighting": "studio",
         "ground": "concrete",
@@ -579,31 +914,118 @@
         "accent_color": "#7FB685",
         "props": [
           {
-            "kind": "server_rack",
-            "x": -1.8,
-            "y": 0.0,
-            "z": 0.2,
-            "scale": 1.2,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "server_rack",
-            "x": 1.8,
-            "y": 0.0,
-            "z": -0.4,
-            "scale": 1.1,
-            "rotation_y": 0.0,
-            "emphasis": false
-          },
-          {
-            "kind": "pixel_grid",
+            "kind": "custom",
+            "object_id": "brain",
             "x": 0.0,
             "y": 0.0,
-            "z": 1.6,
-            "scale": 1.0,
+            "z": 0.35,
+            "scale": 1.2,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
+          },
+          {
+            "kind": "number_card",
+            "object_id": "",
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.3,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": -2.2,
+            "y": 0.0,
+            "z": -0.9,
+            "scale": 0.75,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -815,31 +1237,299 @@
         "accent_color": "#F5B942",
         "props": [
           {
-            "kind": "package",
-            "x": -1.9,
+            "kind": "custom",
+            "object_id": "bed",
+            "x": -1.7,
             "y": 0.0,
             "z": 0.6,
-            "scale": 1.2,
+            "scale": 0.72,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.34,
+                  0.0
+                ],
+                "scale": [
+                  2.4,
+                  0.3,
+                  1.5
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#6B4A2F",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.62,
+                  0.0
+                ],
+                "scale": [
+                  2.3,
+                  0.26,
+                  1.4
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#EFE7D6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.78,
+                  0.22
+                ],
+                "scale": [
+                  1.55,
+                  0.18,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#2E7D8C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.88,
+                  -0.44
+                ],
+                "scale": [
+                  0.9,
+                  0.2,
+                  0.44
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6F1E7",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.95,
+                  -0.76
+                ],
+                "scale": [
+                  2.45,
+                  1.0,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              }
+            ]
           },
           {
-            "kind": "package_stack",
-            "x": 1.9,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 1.7,
             "y": 0.0,
-            "z": 0.4,
-            "scale": 1.1,
+            "z": 0.5,
+            "scale": 0.78,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
             "kind": "arrow",
+            "object_id": "",
             "x": 0.0,
             "y": 0.02,
-            "z": 1.9,
+            "z": 1.6,
             "scale": 0.8,
             "rotation_y": 90.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -1046,41 +1736,108 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "ocean_surface",
+        "environment": "room",
         "camera": "pan_right",
-        "lighting": "sunset",
-        "ground": "water",
-        "fog": 0.34,
-        "sky_color": "#F2C879",
-        "ground_color": "#2E7D8C",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#9FD3D8",
         "props": [
           {
-            "kind": "boat",
-            "x": -1.7,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 1.3,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": -1.6,
+            "y": 1.35,
+            "z": -1.0,
+            "scale": 0.9,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": 0.4,
+            "y": 0.0,
+            "z": 0.1,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           },
           {
             "kind": "arrow",
-            "x": 1.3,
+            "object_id": "",
+            "x": 1.9,
             "y": 0.02,
-            "z": 0.6,
-            "scale": 1.2,
+            "z": 0.4,
+            "scale": 1.0,
             "rotation_y": 90.0,
-            "emphasis": false
-          },
-          {
-            "kind": "repeater",
-            "x": 2.5,
-            "y": 0.0,
-            "z": -1.3,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -1271,7 +2028,7 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "space",
+        "environment": "abstract",
         "camera": "rise",
         "lighting": "night",
         "ground": "none",
@@ -1281,31 +2038,179 @@
         "accent_color": "#D5CEC3",
         "props": [
           {
-            "kind": "satellite",
-            "x": -1.5,
-            "y": 0.35,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 0.0,
+            "y": 1.1,
             "z": 0.2,
-            "scale": 1.2,
+            "scale": 1.35,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
-            "kind": "dna",
-            "x": 1.5,
-            "y": 0.2,
-            "z": -0.4,
-            "scale": 1.0,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": 2.2,
+            "y": 2.4,
+            "z": -2.4,
+            "scale": 0.65,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
           },
           {
             "kind": "number_card",
-            "x": 0.0,
-            "y": 0.6,
-            "z": -2.4,
-            "scale": 0.9,
+            "object_id": "",
+            "x": -2.2,
+            "y": 1.5,
+            "z": -1.8,
+            "scale": 0.8,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -1501,41 +2406,189 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "island",
+        "environment": "room",
         "camera": "orbit",
-        "lighting": "day",
-        "ground": "sand",
-        "fog": 0.24,
-        "sky_color": "#9FD3D8",
-        "ground_color": "#D5CEC3",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#7FB685",
         "props": [
           {
-            "kind": "palm",
-            "x": -2.6,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 0.0,
             "y": 0.0,
-            "z": -0.7,
-            "scale": 1.0,
+            "z": 0.5,
+            "scale": 1.15,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
-            "kind": "rock",
-            "x": 1.9,
-            "y": 0.0,
-            "z": 0.9,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "palm",
-            "x": 3.0,
-            "y": 0.0,
-            "z": -1.8,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": 2.0,
+            "y": 1.2,
+            "z": -1.5,
             "scale": 0.85,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "arrow",
+            "object_id": "",
+            "x": -1.9,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 0.9,
+            "rotation_y": 35.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -1742,7 +2795,7 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "datacenter",
+        "environment": "room",
         "camera": "push_in",
         "lighting": "studio",
         "ground": "concrete",
@@ -1752,31 +2805,118 @@
         "accent_color": "#F5B942",
         "props": [
           {
-            "kind": "server_rack",
-            "x": -1.8,
-            "y": 0.0,
-            "z": 0.2,
-            "scale": 1.2,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "server_rack",
-            "x": 1.8,
-            "y": 0.0,
-            "z": -0.4,
-            "scale": 1.1,
-            "rotation_y": 0.0,
-            "emphasis": false
-          },
-          {
-            "kind": "pixel_grid",
+            "kind": "custom",
+            "object_id": "brain",
             "x": 0.0,
             "y": 0.0,
-            "z": 1.6,
-            "scale": 1.0,
+            "z": 0.35,
+            "scale": 1.2,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
+          },
+          {
+            "kind": "number_card",
+            "object_id": "",
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.3,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": -2.2,
+            "y": 0.0,
+            "z": -0.9,
+            "scale": 0.75,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -1988,31 +3128,299 @@
         "accent_color": "#9FD3D8",
         "props": [
           {
-            "kind": "package",
-            "x": -1.9,
+            "kind": "custom",
+            "object_id": "bed",
+            "x": -1.7,
             "y": 0.0,
             "z": 0.6,
-            "scale": 1.2,
+            "scale": 0.72,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.34,
+                  0.0
+                ],
+                "scale": [
+                  2.4,
+                  0.3,
+                  1.5
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#6B4A2F",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.62,
+                  0.0
+                ],
+                "scale": [
+                  2.3,
+                  0.26,
+                  1.4
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#EFE7D6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.78,
+                  0.22
+                ],
+                "scale": [
+                  1.55,
+                  0.18,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#2E7D8C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.88,
+                  -0.44
+                ],
+                "scale": [
+                  0.9,
+                  0.2,
+                  0.44
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6F1E7",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.95,
+                  -0.76
+                ],
+                "scale": [
+                  2.45,
+                  1.0,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              }
+            ]
           },
           {
-            "kind": "package_stack",
-            "x": 1.9,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 1.7,
             "y": 0.0,
-            "z": 0.4,
-            "scale": 1.1,
+            "z": 0.5,
+            "scale": 0.78,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
             "kind": "arrow",
+            "object_id": "",
             "x": 0.0,
             "y": 0.02,
-            "z": 1.9,
+            "z": 1.6,
             "scale": 0.8,
             "rotation_y": 90.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -2219,41 +3627,108 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "ocean_surface",
+        "environment": "room",
         "camera": "pan_right",
-        "lighting": "sunset",
-        "ground": "water",
-        "fog": 0.34,
-        "sky_color": "#F2C879",
-        "ground_color": "#2E7D8C",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#D5CEC3",
         "props": [
           {
-            "kind": "boat",
-            "x": -1.7,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 1.3,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": -1.6,
+            "y": 1.35,
+            "z": -1.0,
+            "scale": 0.9,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": 0.4,
+            "y": 0.0,
+            "z": 0.1,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           },
           {
             "kind": "arrow",
-            "x": 1.3,
+            "object_id": "",
+            "x": 1.9,
             "y": 0.02,
-            "z": 0.6,
-            "scale": 1.2,
+            "z": 0.4,
+            "scale": 1.0,
             "rotation_y": 90.0,
-            "emphasis": false
-          },
-          {
-            "kind": "repeater",
-            "x": 2.5,
-            "y": 0.0,
-            "z": -1.3,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -2444,7 +3919,7 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "space",
+        "environment": "abstract",
         "camera": "rise",
         "lighting": "night",
         "ground": "none",
@@ -2454,31 +3929,179 @@
         "accent_color": "#7FB685",
         "props": [
           {
-            "kind": "satellite",
-            "x": -1.5,
-            "y": 0.35,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 0.0,
+            "y": 1.1,
             "z": 0.2,
-            "scale": 1.2,
+            "scale": 1.35,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
-            "kind": "dna",
-            "x": 1.5,
-            "y": 0.2,
-            "z": -0.4,
-            "scale": 1.0,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": 2.2,
+            "y": 2.4,
+            "z": -2.4,
+            "scale": 0.65,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
           },
           {
             "kind": "number_card",
-            "x": 0.0,
-            "y": 0.6,
-            "z": -2.4,
-            "scale": 0.9,
+            "object_id": "",
+            "x": -2.2,
+            "y": 1.5,
+            "z": -1.8,
+            "scale": 0.8,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -2674,41 +4297,189 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "island",
+        "environment": "room",
         "camera": "orbit",
-        "lighting": "day",
-        "ground": "sand",
-        "fog": 0.24,
-        "sky_color": "#9FD3D8",
-        "ground_color": "#D5CEC3",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#F5B942",
         "props": [
           {
-            "kind": "palm",
-            "x": -2.6,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 0.0,
             "y": 0.0,
-            "z": -0.7,
-            "scale": 1.0,
+            "z": 0.5,
+            "scale": 1.15,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
-            "kind": "rock",
-            "x": 1.9,
-            "y": 0.0,
-            "z": 0.9,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "palm",
-            "x": 3.0,
-            "y": 0.0,
-            "z": -1.8,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": 2.0,
+            "y": 1.2,
+            "z": -1.5,
             "scale": 0.85,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "arrow",
+            "object_id": "",
+            "x": -1.9,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 0.9,
+            "rotation_y": 35.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -2915,7 +4686,7 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "datacenter",
+        "environment": "room",
         "camera": "push_in",
         "lighting": "studio",
         "ground": "concrete",
@@ -2925,31 +4696,118 @@
         "accent_color": "#9FD3D8",
         "props": [
           {
-            "kind": "server_rack",
-            "x": -1.8,
-            "y": 0.0,
-            "z": 0.2,
-            "scale": 1.2,
-            "rotation_y": 0.0,
-            "emphasis": true
-          },
-          {
-            "kind": "server_rack",
-            "x": 1.8,
-            "y": 0.0,
-            "z": -0.4,
-            "scale": 1.1,
-            "rotation_y": 0.0,
-            "emphasis": false
-          },
-          {
-            "kind": "pixel_grid",
+            "kind": "custom",
+            "object_id": "brain",
             "x": 0.0,
             "y": 0.0,
-            "z": 1.6,
-            "scale": 1.0,
+            "z": 0.35,
+            "scale": 1.2,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
+          },
+          {
+            "kind": "number_card",
+            "object_id": "",
+            "x": 0.0,
+            "y": 0.0,
+            "z": -2.3,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": -2.2,
+            "y": 0.0,
+            "z": -0.9,
+            "scale": 0.75,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -3161,31 +5019,299 @@
         "accent_color": "#D5CEC3",
         "props": [
           {
-            "kind": "package",
-            "x": -1.9,
+            "kind": "custom",
+            "object_id": "bed",
+            "x": -1.7,
             "y": 0.0,
             "z": 0.6,
-            "scale": 1.2,
+            "scale": 0.72,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.34,
+                  0.0
+                ],
+                "scale": [
+                  2.4,
+                  0.3,
+                  1.5
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#6B4A2F",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.62,
+                  0.0
+                ],
+                "scale": [
+                  2.3,
+                  0.26,
+                  1.4
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#EFE7D6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.78,
+                  0.22
+                ],
+                "scale": [
+                  1.55,
+                  0.18,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#2E7D8C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.88,
+                  -0.44
+                ],
+                "scale": [
+                  0.9,
+                  0.2,
+                  0.44
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6F1E7",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.95,
+                  -0.76
+                ],
+                "scale": [
+                  2.45,
+                  1.0,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              }
+            ]
           },
           {
-            "kind": "package_stack",
-            "x": 1.9,
+            "kind": "custom",
+            "object_id": "brain",
+            "x": 1.7,
             "y": 0.0,
-            "z": 0.4,
-            "scale": 1.1,
+            "z": 0.5,
+            "scale": 0.78,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  1.05,
+                  0.0
+                ],
+                "scale": [
+                  0.82,
+                  0.78,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D98BA6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "capsule",
+                "position": [
+                  0.0,
+                  0.62,
+                  -0.05
+                ],
+                "scale": [
+                  0.34,
+                  0.62,
+                  0.34
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#B06F86",
+                "emissive": 0.0
+              },
+              {
+                "shape": "torus",
+                "position": [
+                  0.0,
+                  1.12,
+                  0.0
+                ],
+                "scale": [
+                  1.28,
+                  1.0,
+                  1.28
+                ],
+                "rotation": [
+                  90.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F5B942",
+                "emissive": 0.28
+              }
+            ]
           },
           {
             "kind": "arrow",
+            "object_id": "",
             "x": 0.0,
             "y": 0.02,
-            "z": 1.9,
+            "z": 1.6,
             "scale": 0.8,
             "rotation_y": 90.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -3392,41 +5518,108 @@
         "keywords": []
       },
       "diorama": {
-        "environment": "ocean_surface",
+        "environment": "room",
         "camera": "pan_right",
-        "lighting": "sunset",
-        "ground": "water",
-        "fog": 0.34,
-        "sky_color": "#F2C879",
-        "ground_color": "#2E7D8C",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#7FB685",
         "props": [
           {
-            "kind": "boat",
-            "x": -1.7,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 1.3,
+            "kind": "custom",
+            "object_id": "moon",
+            "x": -1.6,
+            "y": 1.35,
+            "z": -1.0,
+            "scale": 0.9,
             "rotation_y": 0.0,
-            "emphasis": true
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "clock",
+            "object_id": "",
+            "x": 0.4,
+            "y": 0.0,
+            "z": 0.1,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": []
           },
           {
             "kind": "arrow",
-            "x": 1.3,
+            "object_id": "",
+            "x": 1.9,
             "y": 0.02,
-            "z": 0.6,
-            "scale": 1.2,
+            "z": 0.4,
+            "scale": 1.0,
             "rotation_y": 90.0,
-            "emphasis": false
-          },
-          {
-            "kind": "repeater",
-            "x": 2.5,
-            "y": 0.0,
-            "z": -1.3,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },
@@ -3621,41 +5814,289 @@
         ]
       },
       "diorama": {
-        "environment": "abstract",
+        "environment": "room",
         "camera": "static",
-        "lighting": "studio",
-        "ground": "none",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#0E2230",
+        "lighting": "night",
+        "ground": "concrete",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#3A4650",
         "accent_color": "#F5B942",
         "props": [
           {
-            "kind": "arrow",
+            "kind": "custom",
+            "object_id": "bed",
             "x": 0.0,
-            "y": 0.02,
+            "y": 0.0,
             "z": 0.4,
-            "scale": 1.4,
-            "rotation_y": 90.0,
-            "emphasis": true
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": true,
+            "primitives": [
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.34,
+                  0.0
+                ],
+                "scale": [
+                  2.4,
+                  0.3,
+                  1.5
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#6B4A2F",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.62,
+                  0.0
+                ],
+                "scale": [
+                  2.3,
+                  0.26,
+                  1.4
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#EFE7D6",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.78,
+                  0.22
+                ],
+                "scale": [
+                  1.55,
+                  0.18,
+                  0.9
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#2E7D8C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.88,
+                  -0.44
+                ],
+                "scale": [
+                  0.9,
+                  0.2,
+                  0.44
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6F1E7",
+                "emissive": 0.0
+              },
+              {
+                "shape": "box",
+                "position": [
+                  0.0,
+                  0.95,
+                  -0.76
+                ],
+                "scale": [
+                  2.45,
+                  1.0,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  -0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  -1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              },
+              {
+                "shape": "cylinder",
+                "position": [
+                  1.05,
+                  0.16,
+                  0.62
+                ],
+                "scale": [
+                  0.12,
+                  0.32,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#4A3022",
+                "emissive": 0.0
+              }
+            ]
+          },
+          {
+            "kind": "custom",
+            "object_id": "moon",
+            "x": -2.2,
+            "y": 1.5,
+            "z": -1.3,
+            "scale": 0.7,
+            "rotation_y": 0.0,
+            "emphasis": false,
+            "primitives": [
+              {
+                "shape": "sphere",
+                "position": [
+                  0.0,
+                  1.15,
+                  0.0
+                ],
+                "scale": [
+                  1.3,
+                  1.3,
+                  1.3
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#F6E7B2",
+                "emissive": 0.16
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  -0.28,
+                  1.3,
+                  0.5
+                ],
+                "scale": [
+                  0.24,
+                  0.24,
+                  0.16
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              },
+              {
+                "shape": "sphere",
+                "position": [
+                  0.3,
+                  0.98,
+                  0.52
+                ],
+                "scale": [
+                  0.18,
+                  0.18,
+                  0.12
+                ],
+                "rotation": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#D9C58C",
+                "emissive": 0.0
+              }
+            ]
           },
           {
             "kind": "number_card",
-            "x": 1.9,
+            "object_id": "",
+            "x": 2.2,
             "y": 0.4,
-            "z": -0.6,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": false
-          },
-          {
-            "kind": "heart",
-            "x": -1.9,
-            "y": 0.3,
             "z": -0.8,
             "scale": 0.9,
             "rotation_y": 0.0,
-            "emphasis": false
+            "emphasis": false,
+            "primitives": []
           }
         ]
       },

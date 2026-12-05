@@ -512,6 +512,449 @@ const Space = ({diorama, theme}: EnvironmentProps) => {
   );
 };
 
+const Mountain = ({diorama, theme}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.background, 0.12);
+  const rock = mixHex(theme.surface, theme.primary, 0.22);
+  const snow = mixHex('#F6F1E7', theme.secondary, 0.22);
+  const peaks = [
+    {x: -4.8, z: -9.5, radius: 2.4, height: 5.2},
+    {x: 0.4, z: -12.5, radius: 3.1, height: 6.6},
+    {x: 5.0, z: -9.0, radius: 2.0, height: 4.4},
+    {x: -7.5, z: -14.0, radius: 3.4, height: 7.2},
+  ];
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.3} />
+      {peaks.map((peak, index) => (
+        <group key={`peak-${index}`}>
+          <mesh position={[peak.x, peak.height / 2, peak.z]}>
+            <coneGeometry args={[peak.radius, peak.height, 5]} />
+            <meshStandardMaterial color={rock} roughness={1} flatShading />
+          </mesh>
+          <mesh
+            position={[
+              peak.x,
+              peak.height * 0.86,
+              peak.z,
+            ]}
+          >
+            <coneGeometry
+              args={[peak.radius * 0.42, peak.height * 0.28, 5]}
+            />
+            <meshStandardMaterial color={snow} roughness={0.92} flatShading />
+          </mesh>
+        </group>
+      ))}
+      {[-5.8, -3.6, 3.4, 5.6].map((x, index) => (
+        <mesh
+          key={`mountain-rock-${index}`}
+          position={[x, 0.26, 1.7 - index * 0.8]}
+          scale={[0.65, 0.45, 0.55]}
+        >
+          <dodecahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial
+            color={mixHex(rock, theme.background, 0.2)}
+            roughness={1}
+            flatShading
+          />
+        </mesh>
+      ))}
+      <Cloud x={-4.8} y={7.2} z={-14} color={snow} />
+      <Cloud x={5.4} y={8.0} z={-17} color={snow} scale={0.8} />
+    </group>
+  );
+};
+
+const ForestTree = ({
+  x,
+  z,
+  scale,
+  trunk,
+  leaf,
+}: {
+  x: number;
+  z: number;
+  scale: number;
+  trunk: string;
+  leaf: string;
+}) => (
+  <group position={[x, 0, z]} scale={scale}>
+    <mesh position={[0, 0.7, 0]}>
+      <cylinderGeometry args={[0.09, 0.13, 1.4, 6]} />
+      <meshStandardMaterial color={trunk} roughness={0.96} flatShading />
+    </mesh>
+    <mesh position={[0, 1.75, 0]}>
+      <coneGeometry args={[0.78, 1.65, 6]} />
+      <meshStandardMaterial color={leaf} roughness={0.94} flatShading />
+    </mesh>
+    <mesh position={[0, 2.35, 0]}>
+      <coneGeometry args={[0.56, 1.35, 6]} />
+      <meshStandardMaterial
+        color={mixHex(leaf, '#FFFFFF', 0.12)}
+        roughness={0.94}
+        flatShading
+      />
+    </mesh>
+  </group>
+);
+
+const Forest = ({diorama, theme, frame}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.background, 0.14);
+  const leaf = mixHex(theme.primary, theme.success, 0.42);
+  const trunk = mixHex('#5A4030', theme.background, 0.15);
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.25} />
+      {[
+        {x: -5.2, z: -3.4, scale: 1.1},
+        {x: -3.0, z: -6.2, scale: 1.35},
+        {x: 4.9, z: -3.0, scale: 1.2},
+        {x: 2.8, z: -6.8, scale: 1.45},
+        {x: -7.2, z: -8.0, scale: 1.5},
+        {x: 6.8, z: -8.4, scale: 1.6},
+        {x: 0.8, z: -10.2, scale: 1.3},
+      ].map((tree, index) => (
+        <ForestTree
+          key={`tree-${index}`}
+          x={tree.x}
+          z={tree.z}
+          scale={tree.scale}
+          trunk={trunk}
+          leaf={leaf}
+        />
+      ))}
+      {Array.from({length: 10}).map((_, index) => {
+        const x = -5.4 + ((index * 43) % 108) / 10;
+        const z = -0.6 + ((index * 29) % 55) / 10;
+        return (
+          <mesh key={`fern-${index}`} position={[x, 0.18, z]}>
+            <coneGeometry args={[0.22, 0.36, 5]} />
+            <meshStandardMaterial
+              color={mixHex(theme.success, theme.background, 0.2)}
+              roughness={0.95}
+              flatShading
+            />
+          </mesh>
+        );
+      })}
+      <DustMotes frame={frame} color={theme.secondary} />
+    </group>
+  );
+};
+
+const Desert = ({diorama, theme}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.accent, 0.12);
+  const dune = mixHex(diorama.ground_color, theme.surface, 0.18);
+  const cactus = mixHex(theme.success, theme.background, 0.18);
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.2} />
+      {[
+        {x: -5.6, z: -8.5, scale: [3.2, 0.75, 1.5]},
+        {x: 0.4, z: -11.5, scale: [4.2, 0.95, 1.9]},
+        {x: 5.8, z: -8.0, scale: [2.7, 0.65, 1.3]},
+      ].map((item, index) => (
+        <mesh
+          key={`dune-${index}`}
+          position={[item.x, -0.12, item.z]}
+          scale={item.scale as [number, number, number]}
+        >
+          <sphereGeometry args={[1, 12, 7]} />
+          <meshStandardMaterial color={dune} roughness={1} flatShading />
+        </mesh>
+      ))}
+      {[-3.8, 4.1].map((x, index) => (
+        <group key={`cactus-${index}`} position={[x, 0, -2.4 - index * 0.7]}>
+          <mesh position={[0, 1.3, 0]}>
+            <cylinderGeometry args={[0.26, 0.32, 2.6, 7]} />
+            <meshStandardMaterial color={cactus} roughness={0.9} flatShading />
+          </mesh>
+          <mesh position={[-0.52, 1.55, 0]} rotation-z={Math.PI / 2}>
+            <cylinderGeometry args={[0.15, 0.18, 0.7, 6]} />
+            <meshStandardMaterial color={cactus} roughness={0.9} flatShading />
+          </mesh>
+          <mesh position={[0.48, 1.12, 0]} rotation-z={Math.PI / 2}>
+            <cylinderGeometry args={[0.13, 0.16, 0.62, 6]} />
+            <meshStandardMaterial color={cactus} roughness={0.9} flatShading />
+          </mesh>
+        </group>
+      ))}
+      {[-6.2, -1.7, 2.6, 6.0].map((x, index) => (
+        <mesh
+          key={`desert-rock-${index}`}
+          position={[x, 0.16, 0.8 - index * 0.9]}
+          scale={[0.5, 0.32, 0.42]}
+        >
+          <dodecahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial color={dune} roughness={1} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+const Acacia = ({
+  x,
+  z,
+  scale,
+  trunk,
+  canopy,
+}: {
+  x: number;
+  z: number;
+  scale: number;
+  trunk: string;
+  canopy: string;
+}) => (
+  <group position={[x, 0, z]} scale={scale}>
+    <mesh position={[0, 1.25, 0]}>
+      <cylinderGeometry args={[0.11, 0.18, 2.5, 6]} />
+      <meshStandardMaterial color={trunk} roughness={0.96} flatShading />
+    </mesh>
+    <mesh position={[0, 2.65, 0]} scale={[2.0, 0.32, 2.0]}>
+      <sphereGeometry args={[1, 10, 6]} />
+      <meshStandardMaterial color={canopy} roughness={0.94} flatShading />
+    </mesh>
+    <mesh position={[0.9, 2.4, 0.4]} scale={[0.85, 0.24, 0.85]}>
+      <sphereGeometry args={[1, 9, 5]} />
+      <meshStandardMaterial
+        color={mixHex(canopy, '#FFFFFF', 0.1)}
+        roughness={0.94}
+        flatShading
+      />
+    </mesh>
+  </group>
+);
+
+const Savanna = ({diorama, theme}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.accent, 0.2);
+  const canopy = mixHex(theme.primary, theme.success, 0.35);
+  const trunk = mixHex('#6B543C', theme.background, 0.1);
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.2} />
+      {[
+        {x: -4.8, z: -4.4, scale: 1.05},
+        {x: 4.6, z: -5.6, scale: 1.2},
+        {x: -7.2, z: -8.6, scale: 1.4},
+      ].map((tree, index) => (
+        <Acacia
+          key={`acacia-${index}`}
+          x={tree.x}
+          z={tree.z}
+          scale={tree.scale}
+          trunk={trunk}
+          canopy={canopy}
+        />
+      ))}
+      <mesh position={[-8.4, 1.8, -13.5]} scale={[4.4, 2.6, 2.2]}>
+        <cylinderGeometry args={[1, 1.25, 1, 5]} />
+        <meshStandardMaterial
+          color={mixHex(theme.surface, theme.background, 0.4)}
+          roughness={1}
+          flatShading
+        />
+      </mesh>
+      {[-5.8, -2.4, 2.0, 5.4].map((x, index) => (
+        <mesh
+          key={`termite-${index}`}
+          position={[x, 0.4, 1.0 - index * 0.8]}
+          scale={[0.38, 0.8, 0.38]}
+        >
+          <coneGeometry args={[1, 1, 6]} />
+          <meshStandardMaterial
+            color={mixHex('#8A6A45', theme.background, 0.12)}
+            roughness={1}
+            flatShading
+          />
+        </mesh>
+      ))}
+      {Array.from({length: 14}).map((_, index) => {
+        const x = -5.8 + ((index * 37) % 116) / 10;
+        const z = -0.4 + ((index * 53) % 52) / 10;
+        const height = 0.28 + ((index * 11) % 5) / 20;
+        return (
+          <mesh key={`grass-${index}`} position={[x, height / 2, z]}>
+            <coneGeometry args={[0.06, height, 4]} />
+            <meshStandardMaterial
+              color={mixHex(theme.accent, theme.success, 0.35)}
+              roughness={1}
+              flatShading
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+const City = ({diorama, theme, frame}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.background, 0.2);
+  const building = mixHex(theme.surface, theme.background, 0.42);
+  const glow = mixHex(theme.secondary, theme.accent, 0.2);
+  const buildings = [
+    {x: -6.2, z: -8.2, width: 2.2, height: 5.6},
+    {x: -3.4, z: -9.4, width: 2.0, height: 7.4},
+    {x: -0.7, z: -10.6, width: 2.6, height: 6.2},
+    {x: 2.1, z: -9.0, width: 2.1, height: 8.2},
+    {x: 4.7, z: -8.0, width: 2.4, height: 5.2},
+    {x: 7.1, z: -10.0, width: 2.2, height: 6.8},
+  ];
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.2} />
+      {buildings.map((item, index) => (
+        <group key={`building-${index}`} position={[item.x, 0, item.z]}>
+          <mesh position={[0, item.height / 2, 0]}>
+            <boxGeometry args={[item.width, item.height, 1.8]} />
+            <meshStandardMaterial color={building} roughness={0.92} flatShading />
+          </mesh>
+          {[0.32, 0.58, 0.8].map((level, row) => (
+            <mesh
+              key={`window-${row}`}
+              position={[0, item.height * level, 0.93]}
+            >
+              <planeGeometry args={[item.width * 0.62, 0.16]} />
+              <meshStandardMaterial
+                color={glow}
+                emissive={glow}
+                emissiveIntensity={0.35 + ((index + row) % 3) * 0.08}
+                roughness={0.4}
+              />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {[-4.2, -2.1, 0, 2.1, 4.2].map((x) => (
+        <mesh key={`lane-${x}`} position={[x, 0.012, 0.6]}>
+          <boxGeometry args={[0.05, 0.01, 12]} />
+          <meshBasicMaterial color={theme.secondary} transparent opacity={0.26} />
+        </mesh>
+      ))}
+      <DustMotes frame={frame} color={theme.secondary} />
+    </group>
+  );
+};
+
+const Arctic = ({diorama, theme, frame}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.secondary, 0.1);
+  const ice = mixHex('#CFE8F2', theme.secondary, 0.25);
+  const snow = mixHex('#FFFFFF', theme.secondary, 0.1);
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.3} />
+      {[
+        {x: -5.4, z: -6.4, height: 4.2, radius: 1.0},
+        {x: -2.8, z: -9.2, height: 5.6, radius: 1.2},
+        {x: 2.2, z: -8.4, height: 4.8, radius: 1.1},
+        {x: 5.8, z: -6.0, height: 3.6, radius: 0.9},
+      ].map((shard, index) => (
+        <mesh
+          key={`ice-${index}`}
+          position={[shard.x, shard.height / 2, shard.z]}
+          rotation-y={index * 0.4}
+        >
+          <coneGeometry args={[shard.radius, shard.height, 5]} />
+          <meshStandardMaterial
+            color={ice}
+            roughness={0.35}
+            metalness={0.08}
+            flatShading
+            transparent
+            opacity={0.92}
+          />
+        </mesh>
+      ))}
+      {[-6.6, -4.2, 4.4, 6.4].map((x, index) => (
+        <mesh
+          key={`iceberg-${index}`}
+          position={[x, 0.3, 1.2 - index * 0.7]}
+          scale={[0.8, 0.5, 0.6]}
+        >
+          <dodecahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial color={snow} roughness={0.55} flatShading />
+        </mesh>
+      ))}
+      {Array.from({length: 34}).map((_, index) => {
+        const x = -6.4 + ((index * 47) % 128) / 10;
+        const z = -3.2 + ((index * 31) % 62) / 10;
+        const y = 0.8 + ((index * 19) % 47) / 10 + ((frame * 0.006 + index) % 1.2);
+        return (
+          <mesh key={`snow-${index}`} position={[x, y, z]}>
+            <sphereGeometry args={[0.028, 4, 4]} />
+            <meshBasicMaterial color={snow} transparent opacity={0.6} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+const Laboratory = ({diorama, theme}: EnvironmentProps) => {
+  const ground = mixHex(diorama.ground_color, theme.text, 0.08);
+  const bench = mixHex(theme.surface, theme.text, 0.12);
+  const glass = mixHex(theme.secondary, theme.text, 0.2);
+  return (
+    <group>
+      <GroundDisc color={ground} radius={9} height={1.2} />
+      <mesh position={[0, 4.6, -8.4]}>
+        <boxGeometry args={[18, 9.2, 0.28]} />
+        <meshStandardMaterial
+          color={mixHex(theme.background, theme.surface, 0.4)}
+          roughness={0.9}
+          flatShading
+        />
+      </mesh>
+      {[-6.4, 6.4].map((x) => (
+        <group key={`bench-${x}`} position={[x, 0, -2.5]}>
+          <mesh position={[0, 1.15, 0]}>
+            <boxGeometry args={[3.2, 0.16, 1.1]} />
+            <meshStandardMaterial color={bench} roughness={0.7} flatShading />
+          </mesh>
+          {[-1.25, 1.25].map((legX) => (
+            <mesh key={`leg-${legX}`} position={[legX, 0.56, 0]}>
+              <boxGeometry args={[0.12, 1.12, 0.12]} />
+              <meshStandardMaterial color={theme.surface} roughness={0.8} />
+            </mesh>
+          ))}
+          {[-0.85, 0, 0.85].map((offset, index) => (
+            <mesh
+              key={`flask-${offset}`}
+              position={[offset, 1.55 + (index % 2) * 0.1, 0]}
+            >
+              <cylinderGeometry args={[0.16, 0.22, 0.62, 8]} />
+              <meshStandardMaterial
+                color={glass}
+                emissive={glass}
+                emissiveIntensity={0.18}
+                roughness={0.24}
+                metalness={0.15}
+                transparent
+                opacity={0.82}
+              />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {[-3.4, -1.7, 0, 1.7, 3.4].map((x) => (
+        <mesh key={`tile-${x}`} position={[x, 0.012, 0.8]}>
+          <boxGeometry args={[0.025, 0.01, 12]} />
+          <meshBasicMaterial color={theme.secondary} transparent opacity={0.18} />
+        </mesh>
+      ))}
+      <mesh position={[0, 6.9, -4.0]}>
+        <boxGeometry args={[7.5, 0.12, 0.5]} />
+        <meshStandardMaterial
+          color={theme.text}
+          emissive={theme.text}
+          emissiveIntensity={0.65}
+          roughness={0.4}
+        />
+      </mesh>
+    </group>
+  );
+};
+
 export const DioramaEnvironment = ({
   diorama,
   theme,
@@ -530,6 +973,20 @@ export const DioramaEnvironment = ({
       return <Space diorama={diorama} theme={theme} frame={frame} />;
     case 'abstract':
       return <Abstract diorama={diorama} theme={theme} frame={frame} />;
+    case 'mountain':
+      return <Mountain diorama={diorama} theme={theme} frame={frame} />;
+    case 'forest':
+      return <Forest diorama={diorama} theme={theme} frame={frame} />;
+    case 'desert':
+      return <Desert diorama={diorama} theme={theme} frame={frame} />;
+    case 'savanna':
+      return <Savanna diorama={diorama} theme={theme} frame={frame} />;
+    case 'city':
+      return <City diorama={diorama} theme={theme} frame={frame} />;
+    case 'arctic':
+      return <Arctic diorama={diorama} theme={theme} frame={frame} />;
+    case 'laboratory':
+      return <Laboratory diorama={diorama} theme={theme} frame={frame} />;
     case 'room':
     default:
       return <Room diorama={diorama} theme={theme} frame={frame} />;

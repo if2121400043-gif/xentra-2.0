@@ -49,9 +49,9 @@ def test_scene_visual_normalizes_icon_spelling() -> None:
 
 
 def test_scene_visual_maps_common_unknown_icons() -> None:
-    assert SceneVisual(index=1, icon="Dna").icon is IconName.ATOM
+    assert SceneVisual(index=1, icon="Dna").icon is IconName.DNA
     assert SceneVisual(index=1, icon="ruler").icon is IconName.SCALE
-    assert SceneVisual(index=1, icon="PawPrint").icon is IconName.HEART
+    assert SceneVisual(index=1, icon="PawPrint").icon is IconName.PAW_PRINT
 
 
 def test_scene_visual_never_fails_on_stray_icon() -> None:
@@ -60,17 +60,121 @@ def test_scene_visual_never_fails_on_stray_icon() -> None:
     assert visual.icon in set(IconName)
 
 
+def _topic_object(object_id: str = "sleep_brain") -> dict:
+    return {
+        "id": object_id,
+        "label": "Otak yang sedang tidur",
+        "description": "Otak dengan gelombang tidur dan memori yang mengendap.",
+        "primitives": [
+            {
+                "shape": "sphere",
+                "position": [0, 1.0, 0],
+                "scale": [1.6, 1.2, 1.4],
+                "color": "pink",
+            },
+            {
+                "shape": "torus",
+                "position": [0, 1.9, 0],
+                "scale": [0.8, 0.4, 0.8],
+                "rotation": [90, 0, 0],
+                "color": "#F5B942",
+            },
+        ],
+    }
+
+
+def _visual_scene(
+    index: int,
+    icon: str,
+    object_id: str = "sleep_brain",
+) -> SceneVisual:
+    return SceneVisual(
+        index=index,
+        icon=icon,
+        diorama_props=[
+            {
+                "kind": "custom",
+                "object_id": object_id,
+                "emphasis": True,
+            }
+        ],
+    )
+
+
 def test_visual_plan_accepts_egg_scenes() -> None:
     icons = ["Eye", "Brain", "Egg", "Egg", "Flame"] + ["Sparkles"] * 10
     plan = VisualDesignPlan(
+        topic_objects=[_topic_object()],
         scenes=[
-            SceneVisual(index=index, icon=icon)
+            _visual_scene(index, icon)
             for index, icon in enumerate(icons, start=1)
-        ]
+        ],
     )
 
     assert plan.scenes[2].icon is IconName.EGG
     assert plan.scenes[3].icon is IconName.EGG
+    assert plan.topic_objects[0].id == "sleep_brain"
+    assert plan.scenes[0].diorama_props[0].kind.value == "custom"
+
+
+def test_visual_plan_auto_injects_topic_object_in_every_scene() -> None:
+    icons = ["Eye", "Brain", "Egg", "Flame", "Sparkles"] + ["Sparkles"] * 10
+    scenes = [
+        _visual_scene(index, icon)
+        for index, icon in enumerate(icons, start=1)
+    ]
+    scenes[4].diorama_props = []
+
+    plan = VisualDesignPlan(
+        topic_objects=[_topic_object()],
+        scenes=scenes,
+    )
+
+    assert plan.scenes[4].diorama_props[0].kind.value == "custom"
+    assert plan.scenes[4].diorama_props[0].object_id == "sleep_brain"
+
+
+def test_visual_plan_repairs_unknown_topic_object_reference() -> None:
+    icons = ["Eye", "Brain", "Egg", "Flame", "Sparkles"] + ["Sparkles"] * 10
+    plan = VisualDesignPlan(
+        topic_objects=[_topic_object()],
+        scenes=[
+            _visual_scene(index, icon, object_id="missing.object")
+            for index, icon in enumerate(icons, start=1)
+        ],
+    )
+
+    assert all(
+        scene.diorama_props[0].object_id == "sleep_brain"
+        for scene in plan.scenes
+    )
+
+
+def test_topic_object_normalizes_id_and_primitive_values() -> None:
+    from xentra.schemas import PrimitiveKind, TopicObject
+
+    obj = TopicObject.model_validate(
+        {
+            "id": "Komodo Dragon!",
+            "label": "Komodo",
+            "primitives": [
+                {
+                    "shape": "pyramid",
+                    "position": {"x": 99, "y": -4},
+                    "scale": [0, 99, 1],
+                    "rotation": [0, 0, 0],
+                    "color": "brown",
+                }
+            ],
+        }
+    )
+
+    assert obj.id == "komodo_dragon"
+    primitive = obj.primitives[0]
+    assert primitive.shape is PrimitiveKind.CONE
+    assert primitive.position == (4.0, 0.0, 0.0)
+    assert primitive.scale == (0.05, 6.0, 1.0)
+    assert primitive.color == "#7A5236"
 
 
 def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:

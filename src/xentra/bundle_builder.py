@@ -16,6 +16,7 @@ from .schemas import (
     ContentBrief,
     DioramaGround,
     DioramaLighting,
+    DioramaPropKind,
     ProductionBundle,
     ResearchDossier,
     SceneVisual,
@@ -170,12 +171,48 @@ def _diorama_colors(
         ground_color = _mix_hex(palette.secondary, palette.primary, 0.45)
     elif ground == DioramaGround.CONCRETE:
         ground_color = _mix_hex(palette.surface, palette.background, 0.3)
+    elif ground == DioramaGround.SNOW:
+        ground_color = _mix_hex("#E8EEF2", palette.secondary, 0.12)
+    elif ground == DioramaGround.DIRT:
+        ground_color = _mix_hex("#6B543C", palette.surface, 0.35)
+    elif ground == DioramaGround.ROCK:
+        ground_color = _mix_hex("#5C6168", palette.surface, 0.3)
+    elif ground == DioramaGround.WOOD:
+        ground_color = _mix_hex("#6B4A2F", palette.surface, 0.25)
     else:
         ground_color = palette.background
     return sky, ground_color
 
 
-def _diorama_block(visual: SceneVisual, palette: Any) -> dict[str, Any]:
+def _resolve_props(
+    visual: SceneVisual,
+    topic_objects: dict[str, Any],
+) -> list[dict[str, Any]]:
+    props: list[dict[str, Any]] = []
+    for prop in visual.diorama_props:
+        data = prop.model_dump(mode="json")
+        if prop.kind == DioramaPropKind.CUSTOM:
+            source = topic_objects.get(prop.object_id)
+            if source is None:
+                raise BundleBuildError(
+                    f"scene {visual.index} references unknown topic object "
+                    f"{prop.object_id!r}"
+                )
+            data["primitives"] = [
+                primitive.model_dump(mode="json")
+                for primitive in source.primitives
+            ]
+        else:
+            data["primitives"] = []
+        props.append(data)
+    return props
+
+
+def _diorama_block(
+    visual: SceneVisual,
+    palette: Any,
+    topic_objects: dict[str, Any],
+) -> dict[str, Any]:
     sky, ground_color = _diorama_colors(
         palette, visual.diorama_lighting, visual.diorama_ground
     )
@@ -188,9 +225,7 @@ def _diorama_block(visual: SceneVisual, palette: Any) -> dict[str, Any]:
         "sky_color": sky,
         "ground_color": ground_color,
         "accent_color": visual.accent_color,
-        "props": [
-            prop.model_dump(mode="json") for prop in visual.diorama_props
-        ],
+        "props": _resolve_props(visual, topic_objects),
     }
 
 
@@ -228,6 +263,9 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
     voice_by_index = {scene.index: scene for scene in inputs.voice.scenes}
     speech_by_index = inputs.speech.by_index()
     palette = inputs.visual.palette
+    topic_objects = {
+        item.id: item for item in inputs.visual.topic_objects
+    }
 
     audio_frames = [
         ms_to_frames(speech_by_index[scene.index].duration_ms)
@@ -300,7 +338,7 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                     "prompt": story.cta_prompt,
                     "keywords": story.cta_keywords,
                 },
-                "diorama": _diorama_block(visual, palette),
+                "diorama": _diorama_block(visual, palette, topic_objects),
                 "sfx": _scene_sfx(inputs.sound, story.index, duration),
                 "words": words,
             }

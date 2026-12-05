@@ -17,6 +17,7 @@ from __future__ import annotations
 import logging
 import re
 from collections import Counter
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from enum import Enum
 from typing import Annotated, Any, Literal, TypeVar
@@ -150,6 +151,13 @@ class DioramaEnvironment(str, Enum):
     DATACENTER = "datacenter"
     SPACE = "space"
     ABSTRACT = "abstract"
+    MOUNTAIN = "mountain"
+    FOREST = "forest"
+    DESERT = "desert"
+    SAVANNA = "savanna"
+    CITY = "city"
+    ARCTIC = "arctic"
+    LABORATORY = "laboratory"
 
 
 class DioramaCamera(str, Enum):
@@ -178,6 +186,10 @@ class DioramaGround(str, Enum):
     CONCRETE = "concrete"
     WATER = "water"
     NONE = "none"
+    SNOW = "snow"
+    DIRT = "dirt"
+    ROCK = "rock"
+    WOOD = "wood"
 
 
 class DioramaPropKind(str, Enum):
@@ -204,6 +216,18 @@ class DioramaPropKind(str, Enum):
     NUMBER_CARD = "number_card"
     HEART = "heart"
     DNA = "dna"
+    CUSTOM = "custom"
+
+
+class PrimitiveKind(str, Enum):
+    """Geometry primitives the AI can compose into a topic-specific prop."""
+
+    BOX = "box"
+    SPHERE = "sphere"
+    CONE = "cone"
+    CYLINDER = "cylinder"
+    TORUS = "torus"
+    CAPSULE = "capsule"
 
 
 SpeechRate = Literal[
@@ -295,6 +319,84 @@ class IconName(str, Enum):
     WIND = "Wind"
     ZAP = "Zap"
 
+    # Topic vocabulary — animals and nature
+    BIRD = "Bird"
+    FISH = "Fish"
+    BUG = "Bug"
+    PAW_PRINT = "PawPrint"
+    TURTLE = "Turtle"
+    SNAIL = "Snail"
+    SQUIRREL = "Squirrel"
+    RABBIT = "Rabbit"
+    TREE_PALM = "TreePalm"
+    MOUNTAIN = "Mountain"
+    WAVES = "Waves"
+    SPROUT = "Sprout"
+    FLOWER_2 = "Flower2"
+    SHELL = "Shell"
+    FEATHER = "Feather"
+    LEAFY_GREEN = "LeafyGreen"
+    WHEAT = "Wheat"
+    DROPLET = "Droplet"
+    SNOWFLAKE = "Snowflake"
+    CLOUD_RAIN = "CloudRain"
+    SUNRISE = "Sunrise"
+    MOON_STAR = "MoonStar"
+    THERMOMETER_SUN = "ThermometerSun"
+
+    # Topic vocabulary — science, body, and health
+    MICROSCOPE = "Microscope"
+    DNA = "Dna"
+    BONE = "Bone"
+    SKULL = "Skull"
+    STETHOSCOPE = "Stethoscope"
+    SYRINGE = "Syringe"
+    TEST_TUBE = "TestTube"
+    BEAKER = "Beaker"
+    RADIATION = "Radiation"
+    ORBIT = "Orbit"
+    TELESCOPE = "Telescope"
+
+    # Topic vocabulary — technology
+    CIRCUIT_BOARD = "CircuitBoard"
+    DATABASE = "Database"
+    SERVER = "Server"
+    BOT = "Bot"
+
+    # Topic vocabulary — food
+    UTENSILS = "Utensils"
+    BEEF = "Beef"
+    COOKING_POT = "CookingPot"
+    EGG_FRIED = "EggFried"
+    PIZZA = "Pizza"
+    CANDY = "Candy"
+    MILK = "Milk"
+    CARROT = "Carrot"
+    CHERRY = "Cherry"
+    GRAPE = "Grape"
+    BANANA = "Banana"
+    DRUMSTICK = "Drumstick"
+    SANDWICH = "Sandwich"
+    SALAD = "Salad"
+    SOUP = "Soup"
+    CAKE_SLICE = "CakeSlice"
+    ICE_CREAM_BOWL = "IceCreamBowl"
+    CUP_SODA = "CupSoda"
+
+    # Topic vocabulary — places and travel
+    MAP = "Map"
+    BUILDING_2 = "Building2"
+    LANDMARK = "Landmark"
+    SHIP = "Ship"
+    SAILBOAT = "Sailboat"
+    TENT = "Tent"
+
+    # Topic vocabulary — symbols and signals
+    ALERT_TRIANGLE = "AlertTriangle"
+    INFO = "Info"
+    HAND = "Hand"
+    FOOTPRINTS = "Footprints"
+
 
 _ICON_FALLBACKS = (
     IconName.SPARKLES,
@@ -310,25 +412,30 @@ _ICON_FALLBACKS = (
 _ICON_SYNONYMS: dict[str, IconName] = {
     "baby": IconName.HEART,
     "birth": IconName.EGG,
-    "bug": IconName.ACTIVITY,
-    "dna": IconName.ATOM,
-    "fish": IconName.DROPLETS,
-    "footprint": IconName.MAP_PIN,
-    "footprints": IconName.MAP_PIN,
+    "bug": IconName.BUG,
+    "dna": IconName.DNA,
+    "fish": IconName.FISH,
+    "footprint": IconName.FOOTPRINTS,
+    "footprints": IconName.FOOTPRINTS,
     "gender": IconName.HEART,
-    "lizard": IconName.ACTIVITY,
-    "microscope": IconName.FLASK,
-    "mountain": IconName.GLOBE,
-    "paw": IconName.HEART,
-    "pawprint": IconName.HEART,
-    "reptile": IconName.ACTIVITY,
+    "hamburger": IconName.SANDWICH,
+    "lizard": IconName.TURTLE,
+    "lungs": IconName.HEART_PULSE,
+    "microscope": IconName.MICROSCOPE,
+    "mountain": IconName.MOUNTAIN,
+    "paw": IconName.PAW_PRINT,
+    "pawprint": IconName.PAW_PRINT,
+    "rain": IconName.CLOUD_RAIN,
+    "reptile": IconName.TURTLE,
     "ruler": IconName.SCALE,
-    "stethoscope": IconName.HEART_PULSE,
-    "tree": IconName.LEAF,
-    "treepine": IconName.LEAF,
-    "utensils": IconName.COFFEE,
+    "snow": IconName.SNOWFLAKE,
+    "stethoscope": IconName.STETHOSCOPE,
+    "tree": IconName.TREE_PALM,
+    "treepine": IconName.TREE_PALM,
+    "utensils": IconName.UTENSILS,
+    "volcano": IconName.MOUNTAIN,
     "weight": IconName.SCALE,
-    "worm": IconName.ACTIVITY,
+    "worm": IconName.BUG,
 }
 
 
@@ -408,6 +515,35 @@ _DIORAMA_ENV_ALIASES = {
     "interior": "room",
     "void": "abstract",
     "minimal": "abstract",
+    "forest": "forest",
+    "jungle": "forest",
+    "rainforest": "forest",
+    "woods": "forest",
+    "woodland": "forest",
+    "mountain": "mountain",
+    "mountains": "mountain",
+    "hill": "mountain",
+    "highland": "mountain",
+    "volcano": "mountain",
+    "desert": "desert",
+    "dunes": "desert",
+    "sahara": "desert",
+    "savanna": "savanna",
+    "savannah": "savanna",
+    "grassland": "savanna",
+    "steppe": "savanna",
+    "city": "city",
+    "urban": "city",
+    "street": "city",
+    "downtown": "city",
+    "arctic": "arctic",
+    "ice": "arctic",
+    "tundra": "arctic",
+    "snow": "arctic",
+    "laboratory": "laboratory",
+    "lab": "laboratory",
+    "clinic": "laboratory",
+    "research": "laboratory",
 }
 
 _DIORAMA_CAMERA_ALIASES = {
@@ -463,6 +599,15 @@ _DIORAMA_GROUND_ALIASES = {
     "void": "none",
     "air": "none",
     "space": "none",
+    "soil": "dirt",
+    "earth": "dirt",
+    "ground": "dirt",
+    "stone": "rock",
+    "rocky": "rock",
+    "timber": "wood",
+    "wooden": "wood",
+    "snowy": "snow",
+    "ice": "snow",
 }
 
 _DIORAMA_PROP_ALIASES = {
@@ -512,6 +657,26 @@ _DIORAMA_PROP_ALIASES = {
     "love": "heart",
     "helix": "dna",
     "genetics": "dna",
+    "custom": "custom",
+    "topic": "custom",
+    "topic_object": "custom",
+    "object": "custom",
+    "model": "custom",
+}
+
+_PRIMITIVE_ALIASES = {
+    "cube": "box",
+    "cuboid": "box",
+    "ball": "sphere",
+    "icosphere": "sphere",
+    "globe": "sphere",
+    "pyramid": "cone",
+    "prism": "cylinder",
+    "tube": "cylinder",
+    "ring": "torus",
+    "donut": "torus",
+    "pill": "capsule",
+    "rounded": "capsule",
 }
 
 
@@ -521,6 +686,96 @@ def _coerce_diorama_prop(value: object) -> DioramaPropKind:
         DioramaPropKind,
         DioramaPropKind.ROCK,
         _DIORAMA_PROP_ALIASES,
+    )
+
+
+def _coerce_primitive(value: object) -> PrimitiveKind:
+    return _coerce_enum(
+        value,
+        PrimitiveKind,
+        PrimitiveKind.BOX,
+        _PRIMITIVE_ALIASES,
+    )
+
+
+_COLOR_NAMES = {
+    "black": "#101014",
+    "white": "#F6F1E7",
+    "cream": "#F6F1E7",
+    "ivory": "#EFE7D6",
+    "gray": "#8A9299",
+    "grey": "#8A9299",
+    "silver": "#C0C6CC",
+    "brown": "#7A5236",
+    "dark_brown": "#4A3022",
+    "tan": "#C8A678",
+    "sand": "#D5CEC3",
+    "beige": "#D9CDBA",
+    "red": "#C94F45",
+    "crimson": "#A8323A",
+    "orange": "#E07A3F",
+    "amber": "#E8A33C",
+    "gold": "#F5B942",
+    "yellow": "#F2D25C",
+    "lime": "#9CCB5A",
+    "green": "#5E8C4A",
+    "dark_green": "#2F5D3A",
+    "olive": "#7A7A3F",
+    "teal": "#2E7D8C",
+    "turquoise": "#3FB6B2",
+    "cyan": "#67D5D8",
+    "blue": "#3A6EA5",
+    "navy": "#0E2230",
+    "purple": "#6B4F9E",
+    "violet": "#8C6BC7",
+    "pink": "#D98BA6",
+    "magenta": "#C05299",
+    "maroon": "#6E2A32",
+}
+
+
+def _coerce_hex_color(value: object, default: str = "#D5CEC3") -> str:
+    text = str(value or "").strip().lower().replace(" ", "_")
+    if text in _COLOR_NAMES:
+        return _COLOR_NAMES[text]
+    if re.fullmatch(r"#?[0-9a-f]{6}", text):
+        return "#" + text.lstrip("#").upper()
+    if re.fullmatch(r"#?[0-9a-f]{3}", text):
+        digits = text.lstrip("#")
+        return "#" + "".join(ch * 2 for ch in digits).upper()
+    return default
+
+
+def _clamp_float(value: object, low: float, high: float, default: float) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return default
+    if number != number:  # NaN
+        return default
+    return max(low, min(high, number))
+
+
+def _vec3(
+    value: object,
+    *,
+    default: tuple[float, float, float],
+    low: tuple[float, float, float],
+    high: tuple[float, float, float],
+) -> tuple[float, float, float]:
+    if isinstance(value, (int, float)):
+        values = [value, value, value]
+    elif isinstance(value, Mapping):
+        values = [value.get("x"), value.get("y"), value.get("z")]
+    elif isinstance(value, (list, tuple)):
+        values = list(value[:3])
+    else:
+        values = []
+    padded = values + list(default[len(values) :])
+    return (
+        _clamp_float(padded[0], low[0], high[0], default[0]),
+        _clamp_float(padded[1], low[1], high[1], default[1]),
+        _clamp_float(padded[2], low[2], high[2], default[2]),
     )
 
 
@@ -1076,8 +1331,99 @@ class Palette(AIContract):
     gradient_end: HexColor = "#1E1B4B"
 
 
+class PrimitiveShapeDraft(AIContract):
+    """One low-poly primitive inside an AI-designed topic object.
+
+    Geometry is unit-sized so ``scale`` behaves like full width/height/depth:
+    a box of scale ``[2, 1, 0.5]`` is 2 units wide, 1 tall, and 0.5 deep.
+    Positions and rotations are in the object's local space; +Y is up and +Z
+    points toward the camera.
+    """
+
+    shape: PrimitiveKind = PrimitiveKind.BOX
+    position: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    scale: tuple[float, float, float] = (1.0, 1.0, 1.0)
+    rotation: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    color: HexColor = "#D5CEC3"
+    emissive: float = Field(default=0.0, ge=0.0, le=1.0)
+
+    @field_validator("shape", mode="before")
+    @classmethod
+    def normalize_shape(cls, value: object) -> PrimitiveKind:
+        return _coerce_primitive(value)
+
+    @field_validator("color", mode="before")
+    @classmethod
+    def normalize_color(cls, value: object) -> str:
+        return _coerce_hex_color(value)
+
+    @field_validator("position", mode="before")
+    @classmethod
+    def clamp_position(
+        cls, value: object
+    ) -> tuple[float, float, float]:
+        return _vec3(
+            value,
+            default=(0.0, 0.0, 0.0),
+            low=(-4.0, 0.0, -4.0),
+            high=(4.0, 5.0, 4.0),
+        )
+
+    @field_validator("scale", mode="before")
+    @classmethod
+    def clamp_scale(cls, value: object) -> tuple[float, float, float]:
+        return _vec3(
+            value,
+            default=(1.0, 1.0, 1.0),
+            low=(0.05, 0.05, 0.05),
+            high=(6.0, 6.0, 6.0),
+        )
+
+    @field_validator("rotation", mode="before")
+    @classmethod
+    def clamp_rotation(
+        cls, value: object
+    ) -> tuple[float, float, float]:
+        return _vec3(
+            value,
+            default=(0.0, 0.0, 0.0),
+            low=(-180.0, -180.0, -180.0),
+            high=(180.0, 180.0, 180.0),
+        )
+
+
+def _snake_key(value: object) -> str:
+    text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", str(value or "").strip())
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")[:40]
+
+
+class TopicObject(AIContract):
+    """A reusable low-poly object designed specifically for the topic."""
+
+    id: str = Field(min_length=2, max_length=40, pattern=r"^[a-z][a-z0-9_]*$")
+    label: str = Field(min_length=2, max_length=80)
+    description: str = Field(default="", max_length=240)
+    primitives: list[PrimitiveShapeDraft] = Field(min_length=1, max_length=24)
+
+    @field_validator("id", mode="before")
+    @classmethod
+    def normalize_id(cls, value: object) -> str:
+        return _snake_key(value)
+
+
+class VisualBible(AIContract):
+    """The topic-first visual identity Nadia must follow for every scene."""
+
+    subject: str = Field(default="", max_length=120)
+    setting: str = Field(default="", max_length=160)
+    atmosphere: str = Field(default="", max_length=160)
+    motifs: list[str] = Field(default_factory=list, max_length=6)
+    icon_story: list[str] = Field(default_factory=list, max_length=8)
+
+
 class DioramaPropDraft(AIContract):
     kind: DioramaPropKind = DioramaPropKind.ROCK
+    object_id: str = Field(default="", max_length=40)
     x: float = 0.0
     y: float = 0.0
     z: float = 0.0
@@ -1085,10 +1431,47 @@ class DioramaPropDraft(AIContract):
     rotation_y: float = 0.0
     emphasis: bool = False
 
+    @model_validator(mode="before")
+    @classmethod
+    def infer_custom_kind(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        normalized = dict(data)
+        if not normalized.get("object_id"):
+            for key in ("topic_object_id", "topic_object", "model_id"):
+                value = normalized.get(key)
+                if value:
+                    normalized["object_id"] = value
+                    break
+        object_id = str(normalized.get("object_id") or "").strip()
+        if not object_id:
+            return normalized
+        raw_kind = normalized.get("kind")
+        kind = (
+            raw_kind.value
+            if isinstance(raw_kind, DioramaPropKind)
+            else str(raw_kind or "").strip().lower()
+        )
+        known = {member.value for member in DioramaPropKind} - {"custom"}
+        if not kind or kind not in known:
+            return {**normalized, "kind": "custom"}
+        return normalized
+
+    @field_validator("object_id", mode="before")
+    @classmethod
+    def normalize_object_id(cls, value: object) -> str:
+        return _snake_key(value) if str(value or "").strip() else ""
+
     @field_validator("kind", mode="before")
     @classmethod
     def normalize_kind(cls, value: object) -> DioramaPropKind:
         return _coerce_diorama_prop(value)
+
+    @model_validator(mode="after")
+    def require_custom_object_id(self) -> DioramaPropDraft:
+        if self.kind == DioramaPropKind.CUSTOM and not self.object_id:
+            raise ValueError("custom props require object_id")
+        return self
 
 
 class SceneVisual(AIContract):
@@ -1155,8 +1538,106 @@ class SceneVisual(AIContract):
 
 class VisualDesignPlan(AIContract):
     palette: Palette = Field(default_factory=Palette)
+    visual_bible: VisualBible = Field(default_factory=VisualBible)
+    topic_objects: list[TopicObject] = Field(min_length=1, max_length=4)
     scenes: list[SceneVisual] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
     typography_note: str = Field(default="", max_length=300)
+
+    @model_validator(mode="before")
+    @classmethod
+    def repair_topic_references(cls, data: Any) -> Any:
+        """Keep every scene anchored to the topic even if the model slips.
+
+        The model is instructed to reference a topic object in every scene.
+        When it forgets one, or mistypes an object id, the first designed object
+        is the safest deterministic fallback: it is still the video's subject,
+        never a generic template prop.
+        """
+
+        if not isinstance(data, Mapping):
+            return data
+        payload = dict(data)
+        raw_objects = payload.get("topic_objects")
+        if not isinstance(raw_objects, list):
+            return payload
+
+        object_ids = [
+            _snake_key(
+                item.get("id")
+                if isinstance(item, Mapping)
+                else getattr(item, "id", "")
+            )
+            for item in raw_objects
+        ]
+        object_ids = [object_id for object_id in object_ids if object_id]
+        if not object_ids:
+            return payload
+        valid_ids = set(object_ids)
+        fallback_id = object_ids[0]
+
+        raw_scenes = payload.get("scenes")
+        if not isinstance(raw_scenes, list):
+            return payload
+
+        repaired_scenes: list[Any] = []
+        for raw_scene in raw_scenes:
+            if hasattr(raw_scene, "model_dump"):
+                raw_scene = raw_scene.model_dump(mode="json")
+            if not isinstance(raw_scene, Mapping):
+                repaired_scenes.append(raw_scene)
+                continue
+            scene = dict(raw_scene)
+            raw_props = scene.get("diorama_props")
+            props = list(raw_props) if isinstance(raw_props, list) else []
+
+            anchored = False
+            repaired_props: list[Any] = []
+            for raw_prop in props:
+                if not isinstance(raw_prop, Mapping):
+                    repaired_props.append(raw_prop)
+                    continue
+                prop = dict(raw_prop)
+                object_id = _snake_key(
+                    prop.get("object_id")
+                    or prop.get("topic_object_id")
+                    or prop.get("model_id")
+                    or ""
+                )
+                kind = str(prop.get("kind") or "").strip().lower()
+                if object_id or kind in {
+                    "",
+                    "custom",
+                    "topic",
+                    "topic_object",
+                    "object",
+                    "model",
+                }:
+                    if object_id not in valid_ids:
+                        object_id = fallback_id
+                    prop["kind"] = "custom"
+                    prop["object_id"] = object_id
+                    anchored = True
+                repaired_props.append(prop)
+
+            if not anchored:
+                repaired_props.insert(
+                    0,
+                    {
+                        "kind": "custom",
+                        "object_id": fallback_id,
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.4,
+                        "scale": 1.0,
+                        "rotation_y": 0.0,
+                        "emphasis": True,
+                    },
+                )
+            scene["diorama_props"] = repaired_props[:6]
+            repaired_scenes.append(scene)
+
+        payload["scenes"] = repaired_scenes
+        return payload
 
     @model_validator(mode="after")
     def validate_scene_visuals(self) -> VisualDesignPlan:
@@ -1165,6 +1646,45 @@ class VisualDesignPlan(AIContract):
             raise ValueError("visual scene indices must be contiguous and start at 1")
         if len({scene.icon for scene in self.scenes}) < 5:
             raise ValueError("use at least 5 distinct icons across the video")
+
+        object_ids = [item.id for item in self.topic_objects]
+        if len(object_ids) != len(set(object_ids)):
+            raise ValueError("topic object ids must be unique")
+
+        references = {
+            prop.object_id
+            for scene in self.scenes
+            for prop in scene.diorama_props
+            if prop.kind == DioramaPropKind.CUSTOM
+        }
+        unknown = references - set(object_ids)
+        if unknown:
+            raise ValueError(
+                "diorama props reference unknown topic objects: "
+                + ", ".join(sorted(unknown))
+            )
+
+        missing_topic_objects = [
+            scene.index
+            for scene in self.scenes
+            if not any(
+                prop.kind == DioramaPropKind.CUSTOM
+                for prop in scene.diorama_props
+            )
+        ]
+        if missing_topic_objects:
+            raise ValueError(
+                "every scene must include at least one custom topic object; "
+                "missing scenes: "
+                + ", ".join(str(index) for index in missing_topic_objects)
+            )
+
+        unused = set(object_ids) - references
+        if unused:
+            logger.warning(
+                "Visual plan defines unused topic objects: %s",
+                ", ".join(sorted(unused)),
+            )
         return self
 
 
@@ -1358,14 +1878,31 @@ class CtaBlock(FinalContract):
     keywords: list[str] = Field(default_factory=list, max_length=6)
 
 
+class PrimitiveShape(FinalContract):
+    shape: PrimitiveKind
+    position: tuple[float, float, float]
+    scale: tuple[float, float, float]
+    rotation: tuple[float, float, float]
+    color: HexColor
+    emissive: float = Field(default=0.0, ge=0.0, le=1.0)
+
+
 class DioramaProp(FinalContract):
     kind: DioramaPropKind
+    object_id: str = Field(default="", max_length=40)
     x: float = Field(ge=-7.0, le=7.0)
     y: float = Field(ge=0.0, le=4.0)
     z: float = Field(ge=-6.0, le=6.0)
     scale: float = Field(ge=0.3, le=3.0)
     rotation_y: float = Field(ge=-180.0, le=180.0)
     emphasis: bool = False
+    primitives: list[PrimitiveShape] = Field(default_factory=list, max_length=24)
+
+    @model_validator(mode="after")
+    def validate_custom_prop(self) -> DioramaProp:
+        if self.kind == DioramaPropKind.CUSTOM and not self.primitives:
+            raise ValueError("custom props must include at least one primitive")
+        return self
 
 
 class DioramaConfig(FinalContract):
