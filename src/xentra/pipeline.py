@@ -41,6 +41,7 @@ from .schemas import (
     VoicePlan,
 )
 from .script_fit import fit_script_word_count, script_word_count
+from .speech_align import SpeechAlignError, align_speech_to_storyboard
 from .tts_azure import (
     AzureSpeechSynthesizer,
     SpeechResult,
@@ -263,6 +264,14 @@ class Pipeline:
             prompts.storyboard_input(script, research),
             Storyboard,
         )
+        try:
+            voice, speech = align_speech_to_storyboard(
+                voice,
+                speech,
+                len(storyboard.scenes),
+            )
+        except SpeechAlignError as exc:
+            raise PipelineError(f"speech alignment failed: {exc}") from exc
         visual = self._role(
             run_dir,
             "visual",

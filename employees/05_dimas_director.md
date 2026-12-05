@@ -17,7 +17,8 @@ Satu objek `Storyboard` yang valid.
 
 ## Aturan Wajib
 
-1. **15-18 adegan.** Index harus berurutan mulai dari 1.
+1. **Jumlah adegan harus sama persis dengan naskah.** Index harus berurutan
+   mulai dari 1. Jangan menggabung, memecah, menambah, atau mengurangi adegan.
 2. **Scene 1 wajib `hook_kinetic`.**
 3. **Scene terakhir wajib `discussion_cta`.**
 4. **Gunakan ketujuh template** minimal satu kali:

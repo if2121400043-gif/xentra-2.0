@@ -203,6 +203,11 @@ def storyboard_input(
     return {
         "title": script.title,
         "hook": script.hook,
+        "required_scene_count": len(script.scenes),
+        "scene_count_rule": (
+            "Return exactly required_scene_count scenes, one storyboard scene "
+            "per script scene. Do not merge, split, add, or drop scenes."
+        ),
         "scenes": [
             {
                 "index": scene.index,

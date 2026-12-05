@@ -212,6 +212,10 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
 - **Voice scenes follow the script.** Ayu supplies prosody only. The pipeline
   rebuilds exactly one voice scene per fact-checked script scene, so a model
   that splits or merges scenes cannot break the bundle after TTS has run.
+- **Storyboard condensation is absorbed.** Dimas is asked to return exactly one
+  storyboard scene per script scene. If he still condenses, the pipeline merges
+  adjacent synthesized scenes and their word timestamps to the storyboard count
+  without re-synthesizing; the audio and total duration stay identical.
 - **No `undefined` at frame 0.** The normalizer injects every nested content
   block before validation. Remotion also runs a small runtime guard on the JSON
   file so a hand-edited bundle fails with a clear message instead of crashing
