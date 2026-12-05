@@ -1481,6 +1481,13 @@ class SceneVisual(AIContract):
     background_variant: BackgroundVariant = BackgroundVariant.AURORA
     visual_metaphor: str = Field(default="", max_length=200)
 
+    # Narration-to-frame lock. The anchor is a verbatim slice of this scene's
+    # narration; the literal visual describes the concrete subject and action
+    # that must be visible. The pipeline validates both before the bundle is
+    # allowed to render.
+    context_anchor: str = Field(default="", max_length=240)
+    literal_visual: str = Field(default="", max_length=300)
+
     # 3D low-poly diorama layer. All fields are optional so older role outputs
     # still validate; the deterministic normalizer injects safe defaults.
     diorama_environment: DioramaEnvironment = DioramaEnvironment.ABSTRACT

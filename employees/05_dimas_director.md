@@ -36,7 +36,12 @@ Satu objek `Storyboard` yang valid.
    - `process_flow`: 2-4 `process_steps`.
    - `callout_quote`: `quote_text` wajib.
    - `discussion_cta`: `cta_question` wajib.
-9. `visual_intent` menjelaskan gerakan/komposisi, bukan mengulang narasi.
+9. `visual_intent` **wajib menyebut subjek konkret dan aksi yang sedang
+   dibahas oleh narasi scene itu**, baru jelaskan gerakan/komposisi. Jangan
+   hanya menulis "kamera bergerak" atau visual generik yang bisa dipakai untuk
+   topik lain. Contoh: untuk narasi "Komodo mencium bangkai dari jauh",
+   tulis "Komodo mengangkat kepala, bangkai terlihat di kejauhan; kamera
+   push-in perlahan", bukan hanya "kamera push-in".
 10. Tidak ada maskot, tidak ada intro, tidak ada `cio_intro`.
 
 ## Checklist

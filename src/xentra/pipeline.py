@@ -56,6 +56,7 @@ from .utils import (
     write_silence_wav,
 )
 from .utils.text import slugify
+from .visual_align import repair_context_anchors, visual_context_issues
 from .voice_align import align_voice_plan
 from .voice_fit import fit_voice_plan_duration
 
@@ -278,6 +279,7 @@ class Pipeline:
             prompts.visual_input(brief, research, script, storyboard),
             VisualDesignPlan,
         )
+        visual = self._ensure_visual_context(run_dir, visual, script)
         logger.info(
             "Storyboard has %s scenes; visual plan has %s",
             len(storyboard.scenes),
@@ -328,7 +330,7 @@ class Pipeline:
         qa = self._role(
             run_dir,
             "qa",
-            prompts.qa_input(bundle, issues),
+            prompts.qa_input(bundle, issues, visual),
             QAReport,
             artifact_name="qa_report",
         )
@@ -556,6 +558,48 @@ class Pipeline:
                 len(sound.sfx_cues) - len(cues),
             )
         return sound.model_copy(update={"sfx_cues": cues})
+
+    def _ensure_visual_context(
+        self,
+        run_dir: Path,
+        visual: VisualDesignPlan,
+        script: ScriptDraft,
+    ) -> VisualDesignPlan:
+        """Repair a visual plan that drifted away from the narration.
+
+        The first pass is deliberately strict: if Nadia cannot quote the scene
+        narration and describe the same concrete action, the pipeline spends one
+        more visual call before the bundle is allowed to reach QA and render.
+        """
+
+        anchored = repair_context_anchors(visual, script)
+        if anchored != visual:
+            logger.info("Repaired paraphrased or missing visual context anchors")
+            visual = anchored
+
+        issues = visual_context_issues(visual, script)
+        if not issues:
+            return visual
+
+        logger.warning(
+            "Visual plan drifted from narration; repairing %s scene(s): %s",
+            len(issues),
+            "; ".join(issues[:4]),
+        )
+        repaired = self._role(
+            run_dir,
+            "visual",
+            prompts.visual_repair_input(visual, script, issues),
+            VisualDesignPlan,
+            artifact_name="visual_context_repair",
+        )
+        remaining = visual_context_issues(repaired, script)
+        if remaining:
+            raise PipelineError(
+                "visual context still does not match the narration: "
+                + "; ".join(remaining[:6])
+            )
+        return repaired
 
     def _role(
         self,

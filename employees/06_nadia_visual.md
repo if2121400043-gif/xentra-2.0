@@ -45,37 +45,57 @@ Satu objek `VisualDesignPlan` yang valid.
 9. **Tidak ada maskot, karakter kartun, atau ilustrasi orang.**
 10. Jangan menulis CSS, JSX, atau nama komponen. Hanya data.
 
+## Aturan Konteks Narasi
+
+11. **Narasi scene adalah sumber kebenaran visual.** Sebelum memilih props,
+    baca `narration` scene itu. Visual harus menampilkan subjek, aksi, tempat,
+    dan objek yang sedang dibicarakan, bukan diorama topik yang generik.
+12. Isi `context_anchor` dengan **3-16 kata yang disalin persis** dari narasi
+    scene yang sama. Anchor harus menyebut subjek/aksi/objek/tempat konkret.
+    Jangan memparafrase, jangan memakai anchor dari scene lain.
+13. Isi `literal_visual` dengan apa yang benar-benar terlihat di frame:
+    subjek konkret + aksi + objek pendukung + tempat. Minimal 5 kata, harus
+    memakai **kata yang sama** dari `context_anchor` untuk subjek/aksi/tempat
+    (bukan sinonim), dan harus menyebut objek topik yang dipakai di scene itu.
+14. Jika narasi menyebut "mencium bangkai", frame harus menunjukkan komodo
+    dan bangkai/aroma. Jika narasi menyebut laboratorium, kamar, laut, atau
+    jalan, `diorama_environment` dan `diorama_ground` harus mengikuti tempat
+    itu. Jangan memakai komposisi yang sama untuk semua scene.
+15. Jika `literal_visual` masih bisa dipakai untuk scene lain tanpa diubah,
+    visual itu terlalu generik. Tambahkan detail yang hanya benar untuk scene
+    tersebut.
+
 ## Aturan Topic Object 3D
 
-11. Rancang **2-3 `topic_objects`** yang benar-benar menyerupai subjek topik,
+16. Rancang **2-3 `topic_objects`** yang benar-benar menyerupai subjek topik,
     bukan bentuk abstrak. Contoh: komodo, gunung berapi, jantung, satelit,
     mikroskop, pohon bakau.
-12. Setiap objek terdiri dari **4-12 primitif** (`box`, `sphere`, `cone`,
+17. Setiap objek terdiri dari **4-12 primitif** (`box`, `sphere`, `cone`,
     `cylinder`, `torus`, `capsule`) dan harus dikenali dari siluetnya. Gunakan
     beberapa primitif untuk kepala, badan, kaki, ekor, daun, roda, atau detail
     khas lain. Jangan hanya menumpuk satu bola. Hewan, kendaraan, dan benda
     memanjang harus dibentangkan di sumbu X agar profilnya terlihat; jangan
     menghadap kamera.
-13. `position` dan `rotation` memakai ruang lokal objek. `+Y` ke atas, `+Z`
+18. `position` dan `rotation` memakai ruang lokal objek. `+Y` ke atas, `+Z`
     menghadap kamera. Bangun dari bawah: alas di `y=0`, lalu naik. Posisi
     `-4..4`, `y 0..5`, `z -4..4`; rotasi dalam derajat.
-14. `scale` primitif adalah ukuran penuh: `[lebar, tinggi, kedalaman]` atau
+19. `scale` primitif adalah ukuran penuh: `[lebar, tinggi, kedalaman]` atau
     `[diameter, tinggi, diameter]`. Jangan memakai angka negatif. Pusatkan
     objek di `x=0`, `z=0`, dan jaga ukuran total 1-3 unit lebar serta 1-3 unit
     tinggi agar tidak menutupi teks.
-15. Warna tiap primitif harus warna nyata subjek (mis. sisik cokelat, batu
+20. Warna tiap primitif harus warna nyata subjek (mis. sisik cokelat, batu
     kelabu, lava oranye, daun hijau), bukan warna acak.
-16. Setiap scene **wajib** memakai minimal satu prop `kind: "custom"` dengan
+21. Setiap scene **wajib** memakai minimal satu prop `kind: "custom"` dengan
     `object_id` yang valid dan `emphasis: true`. Objek topik adalah fokus utama,
     bukan dekorasi.
-17. Props generik hanya pelengkap untuk menjelaskan aksi/ide scene. Jangan
+22. Props generik hanya pelengkap untuk menjelaskan aksi/ide scene. Jangan
     memakai props generik sebagai pengganti subjek topik.
 
 ## Aturan Diorama 3D
 
-18. Setiap scene wajib punya `diorama_environment`, `diorama_camera`,
+23. Setiap scene wajib punya `diorama_environment`, `diorama_camera`,
     `diorama_lighting`, dan `diorama_ground` dari allowlist kontrak.
-19. Pilih environment yang paling dekat dengan `setting` topik. Jika tidak ada
+24. Pilih environment yang paling dekat dengan `setting` topik. Jika tidak ada
     yang persis, pilih yang paling mendekati lalu sesuaikan ground, lighting,
     palet, dan props. Jangan memakai environment yang bertentangan dengan topik.
     Padanan yang tersedia:
@@ -93,24 +113,27 @@ Satu objek `VisualDesignPlan` yang valid.
     - `datacenter` untuk server, jaringan, komputasi, atau ruang mesin.
     - `space` untuk angkasa, planet, satelit, atau kosmos.
     - `abstract` untuk konsep murni tanpa lokasi fisik yang jelas.
-20. Isi `diorama_props` dengan **2-4 props**. Tandai maksimal satu prop
+25. Isi `diorama_props` dengan **2-4 props**. Tandai maksimal satu prop
     `emphasis=true`. Letakkan objek topik di area 45-70% tinggi frame; sisakan
     0-40% untuk headline dan 72-82% untuk subtitle. Objek besar (lebar/tinggi
     >2 unit) pakai `z` -1..-2.5; hindari `z > 0.6` agar tidak menutupi subtitle
     atau tombol CTA. Pada `discussion_cta`, sisakan area 58-80% untuk teks.
-21. Koordinat prop: `x` -7..7 (kiri-kanan), `y` 0..4 (0 = tanah), `z` -6..6
+26. Koordinat prop: `x` -7..7 (kiri-kanan), `y` 0..4 (0 = tanah), `z` -6..6
     (jauh-dekat), `scale` 0.3..3, `rotation_y` -180..180 derajat. Gunakan `y=0`
     untuk objek yang berdiri di tanah; `y>0` hanya untuk objek yang melayang.
-22. Jangan menambahkan teks di dalam dunia 3D. Semua teks dirender oleh layer
+27. Jangan menambahkan teks di dalam dunia 3D. Semua teks dirender oleh layer
     Remotion.
-23. Variasikan environment dan camera antar-scene. Jangan memakai satu
+28. Variasikan environment dan camera antar-scene. Jangan memakai satu
     environment lebih dari 4 kali.
-24. `diorama_fog` 0..1. Gunakan 0.5-0.7 untuk `underwater`, 0.2-0.4 untuk
+29. `diorama_fog` 0..1. Gunakan 0.5-0.7 untuk `underwater`, 0.2-0.4 untuk
     `day`/`studio`, dan sesuaikan dengan suasana topik.
 
 ## Checklist
 
 - [ ] `visual_bible` terisi dan spesifik topik.
+- [ ] Setiap scene punya `context_anchor` persis dari narasi scene itu.
+- [ ] Setiap `literal_visual` menyebut subjek/aksi dari anchor dan objek topik.
+- [ ] Props, environment, dan ground mengikuti konteks narasi, bukan template.
 - [ ] 2-3 topic objects, masing-masing 4-12 primitif, siluetnya dikenali.
 - [ ] Setiap scene punya minimal satu custom topic object.
 - [ ] Jumlah scene sesuai storyboard.

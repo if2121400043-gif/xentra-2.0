@@ -29,6 +29,7 @@ from .schemas import (
     ResearchDossier,
     ScriptDraft,
     Storyboard,
+    VisualDesignPlan,
     storyboard_template_budget,
     word_count,
 )
@@ -232,6 +233,12 @@ def storyboard_input(
             "untuk sebuah template tidak tersedia, geser jatahnya ke "
             "hero_spotlight atau callout_quote."
         ),
+        "visual_intent_rule": (
+            "visual_intent wajib menyebut subjek konkret dan aksi yang sedang "
+            "dibahas oleh narasi scene itu, baru jelaskan gerakan atau komposisi. "
+            "Jangan hanya menulis 'kamera bergerak' atau visual generik yang bisa "
+            "dipakai untuk topik lain."
+        ),
         "scenes": [
             {
                 "index": scene.index,
@@ -317,6 +324,52 @@ def visual_input(
             }
             for scene in storyboard.scenes
         ],
+        "scene_context_lock": {
+            "source_of_truth": (
+                "Narasi setiap scene adalah sumber kebenaran visual. Visual "
+                "boleh menambah metafora, tetapi tidak boleh mengganti subjek, "
+                "aksi, tempat, atau objek yang sedang dibicarakan."
+            ),
+            "required_fields": {
+                "context_anchor": (
+                    "Salin persis 3-16 kata dari narasi scene yang sama. Anchor "
+                    "harus menyebut subjek, aksi, tempat, atau objek konkret "
+                    "yang menjadi pokok kalimat. Jangan memparafrase."
+                ),
+                "literal_visual": (
+                    "Jelaskan apa yang benar-benar terlihat di frame: subjek "
+                    "konkret + aksi + objek pendukung + tempat. Minimal 5 kata. "
+                    "Pakai kata yang sama dari context_anchor untuk subjek/aksi/"
+                    "tempat (bukan sinonim), lalu sebut objek topik yang dipakai "
+                    "di scene itu."
+                ),
+            },
+            "per_scene_rule": (
+                "Baca narration scene satu per satu sebelum memilih props. Jika "
+                "narasi menyebut 'mencium bangkai', frame harus memperlihatkan "
+                "komodo dan bangkai/aroma, bukan komodo generik di savana. Jika "
+                "narasi menyebut laboratorium, kamar, laut, atau jalan, "
+                "environment dan ground harus mengikuti tempat itu. Jangan "
+                "memakai satu komposisi topik yang sama untuk semua scene."
+            ),
+            "example": {
+                "narration": (
+                    "Komodo bisa mencium bangkai dari jarak sepuluh kilometer."
+                ),
+                "context_anchor": (
+                    "mencium bangkai dari jarak sepuluh kilometer"
+                ),
+                "literal_visual": (
+                    "Komodo di savana mengangkat kepala, gelombang bau menuju "
+                    "bangkai yang tergeletak di kejauhan."
+                ),
+            },
+            "failure_rule": (
+                "Jika literal_visual bisa dipakai untuk scene lain tanpa "
+                "mengubah satu kata pun, visual itu terlalu generik. Tulis "
+                "ulang dengan detail yang hanya benar untuk scene ini."
+            ),
+        },
         "topic_visual_lock": {
             "main_rule": (
                 "Semua yang tampil harus lahir dari topik ini: subjek, latar, "
@@ -561,6 +614,43 @@ def visual_input(
     }
 
 
+def visual_repair_input(
+    visual: VisualDesignPlan,
+    script: ScriptDraft,
+    issues: list[str],
+) -> dict[str, Any]:
+    return {
+        "task": (
+            "Perbaiki VisualDesignPlan berikut. Pertahankan palet, topic_objects, "
+            "dan komposisi yang sudah baik; hanya perbaiki scene yang gagal "
+            "kontrak narasi-visual. Kembalikan seluruh VisualDesignPlan yang valid."
+        ),
+        "failures": issues,
+        "rules": {
+            "context_anchor": (
+                "Salin persis 3-16 kata dari narasi scene yang sama. Jangan "
+                "memparafrase dan jangan memakai anchor dari scene lain."
+            ),
+            "literal_visual": (
+                "Tulis apa yang benar-benar terlihat: subjek konkret + aksi + "
+                "objek pendukung + tempat. Wajib memakai kata yang sama dari "
+                "context_anchor untuk subjek/aksi/tempat (bukan sinonim) dan "
+                "menyebut objek topik yang dipakai."
+            ),
+            "visual_change": (
+                "Jika scene gagal, ubah props, environment, ground, camera, atau "
+                "posisi objek agar frame benar-benar menunjukkan konteks narasi. "
+                "Jangan hanya mengganti teks anchor."
+            ),
+        },
+        "script_scenes": [
+            {"index": scene.index, "narration": scene.narration}
+            for scene in script.scenes
+        ],
+        "previous_plan": visual.model_dump(mode="json"),
+    }
+
+
 def sound_input(storyboard: Storyboard) -> dict[str, Any]:
     return {
         "total_estimated_seconds": round(
@@ -591,11 +681,40 @@ def voice_input(script: ScriptDraft) -> dict[str, Any]:
     }
 
 
-def qa_input(bundle: ProductionBundle, issues: list[str]) -> dict[str, Any]:
+def qa_input(
+    bundle: ProductionBundle,
+    issues: list[str],
+    visual: VisualDesignPlan | None = None,
+) -> dict[str, Any]:
     template_counts: dict[str, int] = {}
     for scene in bundle.scenes:
         key = scene.scene_template.value
         template_counts[key] = template_counts.get(key, 0) + 1
+
+    visual_by_index = (
+        {scene.index: scene for scene in visual.scenes} if visual else {}
+    )
+    visual_context: list[dict[str, Any]] = []
+    for scene in bundle.scenes:
+        visual_scene = visual_by_index.get(scene.index)
+        if visual_scene is None:
+            continue
+        visual_context.append(
+            {
+                "index": scene.index,
+                "context_anchor": visual_scene.context_anchor,
+                "literal_visual": visual_scene.literal_visual,
+                "environment": visual_scene.diorama_environment.value,
+                "ground": visual_scene.diorama_ground.value,
+                "props": [
+                    {
+                        "kind": prop.kind.value,
+                        "object_id": prop.object_id,
+                    }
+                    for prop in visual_scene.diorama_props
+                ],
+            }
+        )
 
     return {
         "meta": bundle.meta.model_dump(mode="json"),
@@ -609,9 +728,11 @@ def qa_input(bundle: ProductionBundle, issues: list[str]) -> dict[str, Any]:
                 "word_count": word_count(scene.narration),
                 "word_timestamps": len(scene.words),
                 "headline": scene.headline,
+                "narration": scene.narration,
             }
             for scene in bundle.scenes
         ],
+        "visual_context": visual_context,
         "first_narration": bundle.scenes[0].narration,
         "last_narration": bundle.scenes[-1].narration,
         "social": {

@@ -27,8 +27,13 @@ Satu objek `QAReport` yang valid.
 7. Periksa tidak ada timestamp kata atau SFX di luar durasi scene.
 8. Periksa tidak ada maskot, `cio_intro`, atau adegan perkenalan.
 9. Periksa metadata sosial lengkap untuk tiga platform.
-10. `approved` hanya `true` jika tidak ada `blocking_issues`.
-11. Jangan menulis ulang naskah. Laporkan masalahnya saja.
+10. **Periksa kesesuaian visual dengan narasi.** Untuk setiap scene, baca
+    `narration` dan `visual_context`. `context_anchor` harus bagian dari
+    narasi, dan `literal_visual` harus menampilkan subjek/aksi/tempat yang
+    sama. Jika visual hanya diorama topik generik yang bisa dipakai untuk
+    scene lain, jadikan `blocking_issues`.
+11. `approved` hanya `true` jika tidak ada `blocking_issues`.
+12. Jangan menulis ulang naskah. Laporkan masalahnya saja.
 
 ## Checklist
 
@@ -37,6 +42,8 @@ Satu objek `QAReport` yang valid.
 - [ ] Jumlah kata valid.
 - [ ] Template lengkap dan urutan hook/CTA benar.
 - [ ] Word timestamps lengkap.
+- [ ] Setiap `context_anchor` berasal dari narasi scene yang sama.
+- [ ] Setiap `literal_visual` menampilkan konteks narasi, bukan diorama generik.
 - [ ] Tidak ada elemen terlarang.
 - [ ] Metadata sosial lengkap.
 - [ ] Output hanya JSON sesuai `QAReport`.
