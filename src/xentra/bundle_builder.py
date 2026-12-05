@@ -17,6 +17,7 @@ from .schemas import (
     DioramaGround,
     DioramaLighting,
     DioramaPropKind,
+    CartoonCharacterProfile,
     ProductionBundle,
     ResearchDossier,
     SceneVisual,
@@ -49,6 +50,7 @@ class BundleInputs:
     voice: VoicePlan
     speech: SpeechResult
     social: SocialMetadata
+    cartoon_enabled: bool = False
 
 
 def _validate_counts(inputs: BundleInputs) -> None:
@@ -258,6 +260,12 @@ def _scene_sfx(
 
 def build_bundle(inputs: BundleInputs) -> ProductionBundle:
     _validate_counts(inputs)
+    cartoon_by_index = {scene.index: scene for scene in inputs.visual.cartoon_scenes}
+    if inputs.cartoon_enabled:
+        if inputs.visual.character_profile is None:
+            raise BundleBuildError("cartoon mode requires Nadia character_profile")
+        if set(cartoon_by_index) != set(range(1, len(inputs.storyboard.scenes) + 1)):
+            raise BundleBuildError("cartoon mode requires one cartoon scene visual per storyboard scene")
 
     visual_by_index = {scene.index: scene for scene in inputs.visual.scenes}
     voice_by_index = {scene.index: scene for scene in inputs.voice.scenes}
@@ -339,6 +347,7 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                     "keywords": story.cta_keywords,
                 },
                 "diorama": _diorama_block(visual, palette, topic_objects),
+                **({"cartoon_visual": cartoon_by_index[story.index].model_dump(mode="json")} if inputs.cartoon_enabled else {}),
                 "sfx": _scene_sfx(inputs.sound, story.index, duration),
                 "words": words,
             }
@@ -402,6 +411,8 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
             "bottom_offset": 430,
         },
         "scenes": scenes,
+        "visual_mode": "cartoon_2d" if inputs.cartoon_enabled else "legacy_diorama",
+        **({"cartoon_character": inputs.visual.character_profile.model_dump(mode="json")} if inputs.cartoon_enabled and inputs.visual.character_profile else {}),
         "audio": {
             "voiceover_src": voiceover_src,
             "voiceover_volume": 1.0,
