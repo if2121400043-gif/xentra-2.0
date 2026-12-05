@@ -1926,6 +1926,55 @@ class DioramaConfig(FinalContract):
     props: list[DioramaProp] = Field(default_factory=list, max_length=6)
 
 
+
+class CharacterArchetype(str, Enum):
+    EDUCATOR = "educator"
+    RESEARCHER = "researcher"
+    CLINICIAN = "clinician"
+    FIELD_EXPLORER = "field_explorer"
+    ENGINEER = "engineer"
+    ANALYST = "analyst"
+    ARTISAN = "artisan"
+
+
+class CartoonCharacterProfile(FinalContract):
+    """Video-level character identity reused across every scene."""
+
+    archetype: CharacterArchetype = CharacterArchetype.EDUCATOR
+    consistency_key: Slug = "xentra-guide"
+    skin_color: HexColor = "#D99B72"
+    hair_color: HexColor = "#342B2A"
+    outfit_primary: HexColor = "#356B78"
+    outfit_secondary: HexColor = "#F2B65D"
+    accessory: Literal["none", "glasses", "lab_coat", "hat", "helmet", "scarf"] = "none"
+
+
+class CartoonStyle(FinalContract):
+    style_id: Literal["premium_vector_explainer_v1"] = "premium_vector_explainer_v1"
+    outline_color: HexColor = "#25313B"
+    outline_width: float = Field(default=8.0, ge=2.0, le=16.0)
+    shadow_strength: float = Field(default=0.22, ge=0.0, le=0.5)
+
+
+class CartoonSceneVisual(FinalContract):
+    pose: Literal[
+        "explaining", "pointing_left", "pointing_right", "thinking",
+        "surprised", "walking", "holding_prop", "listening", "celebrating",
+    ] = "explaining"
+    expression: Literal[
+        "neutral", "curious", "happy", "concerned", "surprised", "focused",
+    ] = "curious"
+    environment: Literal[
+        "studio", "classroom", "laboratory", "clinic", "city",
+        "forest", "workshop", "space", "abstract",
+    ] = "studio"
+    motion_preset: Literal[
+        "idle", "pop_in", "float", "point", "wave", "bounce",
+    ] = "idle"
+    prop_label: str = Field(default="", max_length=80)
+    context_anchor: str = Field(default="", max_length=160)
+
+
 class Scene(FinalContract):
     id: str = Field(pattern=r"^scene_[0-9]{2}$")
     index: int = Field(ge=1, le=MAX_SCENES)
@@ -1947,6 +1996,7 @@ class Scene(FinalContract):
     quote: QuoteBlock = Field(default_factory=QuoteBlock)
     cta: CtaBlock = Field(default_factory=CtaBlock)
     diorama: DioramaConfig = Field(default_factory=DioramaConfig)
+    cartoon_visual: CartoonSceneVisual | None = None
     sfx: list[SceneSfxCue] = Field(default_factory=list, max_length=6)
     words: list[WordTimestamp] = Field(default_factory=list)
 
@@ -2039,6 +2089,9 @@ class ProductionBundle(FinalContract):
     layout: LayoutConfig = Field(default_factory=LayoutConfig)
     subtitle: SubtitleStyle = Field(default_factory=SubtitleStyle)
     scenes: list[Scene] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
+    visual_mode: Literal["legacy_diorama", "cartoon_2d"] = "legacy_diorama"
+    cartoon_character: CartoonCharacterProfile | None = None
+    cartoon_style: CartoonStyle = Field(default_factory=CartoonStyle)
     audio: AudioConfig = Field(default_factory=AudioConfig)
     social: SocialMetadata
 
