@@ -6,10 +6,31 @@ from xentra.schemas import (
     MIN_WORDS,
     FactCheckItem,
     FactCheckReport,
+    ResearchDossier,
+    ResearchFact,
     ScriptDraft,
     ScriptScene,
 )
 from xentra.script_fit import fit_script_word_count, script_word_count
+
+
+def _research() -> ResearchDossier:
+    facts = [
+        ResearchFact(
+            claim=f"Fakta uji nomor {index} yang cukup panjang.",
+            explanation=f"Penjelasan uji nomor {index} yang cukup panjang.",
+            source_name="Sumber Uji",
+            confidence=0.9,
+        )
+        for index in range(1, 6)
+    ]
+    return ResearchDossier(
+        topic="Topik uji",
+        thesis="Tesis uji yang cukup panjang.",
+        surprising_insight="Insight uji yang cukup panjang.",
+        facts=facts,
+        hook_angles=["Angle satu", "Angle dua", "Angle tiga"],
+    )
 
 
 def _script_with_words(total_words: int, *, split_middle: bool = False) -> ScriptDraft:
@@ -77,16 +98,22 @@ def test_factcheck_revision_payload_includes_word_constraints() -> None:
             FactCheckItem(
                 claim="Klaim uji yang perlu diperbaiki.",
                 verdict="unsupported",
+                note="Ganti dengan fakta yang didukung riset.",
             )
         ],
+        risk_flags=["Konteks tambahan diperlukan."],
     )
 
-    payload = prompts.factcheck_revision_input(script, report)
+    payload = prompts.factcheck_revision_input(script, report, _research())
 
     constraints = payload["constraints"]
     assert constraints["scene_count"] == len(script.scenes)
     assert constraints["current_word_count"] == 271
     assert constraints["word_count_range"] == [MIN_WORDS, MAX_WORDS]
+    assert payload["must_fix"][0]["claim"] == "Klaim uji yang perlu diperbaiki."
+    assert payload["must_fix"][0]["verdict"] == "unsupported"
+    assert payload["risk_flags_to_address"] == ["Konteks tambahan diperlukan."]
+    assert len(payload["research_facts"]) == 5
 
 
 def test_script_revision_payload_includes_word_count() -> None:

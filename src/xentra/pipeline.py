@@ -57,6 +57,8 @@ from .utils.text import slugify
 
 logger = logging.getLogger(__name__)
 
+MAX_FACTCHECK_REVISIONS = 3
+
 
 class PipelineError(RuntimeError):
     """Raised when a production run cannot complete safely."""
@@ -302,18 +304,22 @@ class Pipeline:
     ) -> ScriptDraft:
         current_script = script
         current_report = report
-        for attempt in range(1, 3):
-            if current_report.approved:
-                return current_script
+        for attempt in range(1, MAX_FACTCHECK_REVISIONS + 1):
+            if self._factcheck_passed(current_report):
+                return self._ensure_script_words(
+                    run_dir,
+                    current_script,
+                    stage="post_factcheck",
+                    deterministic=True,
+                )
             current_script = self._role(
                 run_dir,
                 "scriptwriter",
-                prompts.factcheck_revision_input(current_script, current_report),
+                prompts.factcheck_revision_input(
+                    current_script, current_report, research
+                ),
                 ScriptDraft,
                 artifact_name=f"script_factcheck_revision_{attempt}",
-            )
-            current_script = self._ensure_script_words(
-                run_dir, current_script, stage=f"factcheck_{attempt}"
             )
             current_report = self._role(
                 run_dir,
@@ -322,12 +328,53 @@ class Pipeline:
                 FactCheckReport,
                 artifact_name=f"factcheck_revision_{attempt}",
             )
-        if not current_report.approved:
-            raise PipelineError(
-                "fact check still rejected the script after 2 revisions: "
-                + "; ".join(current_report.risk_flags or ["no risk flags"])
+
+        if self._factcheck_passed(current_report):
+            return self._ensure_script_words(
+                run_dir,
+                current_script,
+                stage="post_factcheck",
+                deterministic=True,
             )
-        return current_script
+
+        # A true claim that only lacks nuance should not burn the whole run.
+        # Unsupported claims still fail: those are the dangerous ones.
+        if current_report.only_needs_context:
+            logger.warning(
+                "Fact check still has needs_context items after %s revisions; "
+                "accepting with advisory risk flags: %s",
+                MAX_FACTCHECK_REVISIONS,
+                "; ".join(current_report.risk_flags or ["no risk flags"]),
+            )
+            return self._ensure_script_words(
+                run_dir,
+                current_script,
+                stage="post_factcheck",
+                deterministic=True,
+            )
+
+        blockers = current_report.blocking_items
+        details = [
+            f"{item.verdict}: {item.claim}" for item in blockers[:3]
+        ] or current_report.risk_flags or ["no blocking claim text"]
+        raise PipelineError(
+            "fact check still rejected the script after "
+            f"{MAX_FACTCHECK_REVISIONS} revisions: " + "; ".join(details)
+        )
+
+    @staticmethod
+    def _factcheck_passed(report: FactCheckReport) -> bool:
+        """Approval is about unresolved claims; risk flags are advisory."""
+        if report.approved:
+            return True
+        if not report.blocking_items:
+            logger.warning(
+                "Fact check not approved but has no unsupported/needs_context "
+                "items; accepting with advisory risk flags: %s",
+                "; ".join(report.risk_flags or ["none"]),
+            )
+            return True
+        return False
 
     def _ensure_script_words(
         self,
@@ -335,6 +382,7 @@ class Pipeline:
         script: ScriptDraft,
         *,
         stage: str,
+        deterministic: bool = False,
     ) -> ScriptDraft:
         """Keep the draft inside 280-310 words before spending TTS quota."""
         words = script_word_count(script)
@@ -354,6 +402,24 @@ class Pipeline:
                 return fitted
             raise PipelineError(
                 f"script {stage} has {words} words and could not be padded into "
+                f"the {MIN_WORDS}-{MAX_WORDS} range"
+            )
+
+        if deterministic:
+            # After fact-check approval, do not ask the LLM for another rewrite:
+            # dropping whole sentences cannot introduce a new claim.
+            fitted = fit_script_word_count(script)
+            fitted_words = script_word_count(fitted)
+            if MIN_WORDS <= fitted_words <= MAX_WORDS:
+                logger.warning(
+                    "Script %s trimmed deterministically from %s to %s words",
+                    stage,
+                    words,
+                    fitted_words,
+                )
+                return fitted
+            raise PipelineError(
+                f"script {stage} has {words} words and could not be trimmed into "
                 f"the {MIN_WORDS}-{MAX_WORDS} range"
             )
 

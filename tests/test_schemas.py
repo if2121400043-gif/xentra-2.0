@@ -76,3 +76,34 @@ def test_factcheck_rejects_approved_with_unsupported_claim() -> None:
                 )
             ],
         )
+
+
+def test_factcheck_blocking_items_exclude_verified_claims() -> None:
+    report = FactCheckReport(
+        approved=False,
+        items=[
+            FactCheckItem(claim="Klaim yang sudah benar.", verdict="verified"),
+            FactCheckItem(
+                claim="Klaim yang perlu konteks.",
+                verdict="needs_context",
+                note="Tambahkan kondisi khusus.",
+            ),
+        ],
+        risk_flags=["Flag advisory saja."],
+    )
+
+    assert len(report.blocking_items) == 1
+    assert report.blocking_items[0].claim == "Klaim yang perlu konteks."
+    assert report.only_needs_context is True
+
+
+def test_factcheck_unsupported_is_not_only_needs_context() -> None:
+    report = FactCheckReport(
+        approved=False,
+        items=[
+            FactCheckItem(claim="Klaim tanpa dasar.", verdict="unsupported"),
+        ],
+    )
+
+    assert len(report.blocking_items) == 1
+    assert report.only_needs_context is False

@@ -159,6 +159,29 @@ def factcheck_input(
             ],
             "sources": research.sources,
         },
+        "review_policy": {
+            "approval_rule": (
+                "approved=true hanya jika tidak ada item unsupported atau "
+                "needs_context."
+            ),
+            "risk_flags": (
+                "risk_flags bersifat advisory. Jangan membuat approved=false "
+                "hanya karena risk_flags."
+            ),
+            "needs_context": (
+                "Pakai needs_context hanya jika tanpa kualifikasi tambahan klaim "
+                "berubah makna atau menyesatkan. Jika riset mendukung dan naskah "
+                "sudah jelas, pakai verified."
+            ),
+            "sensational_topics": (
+                "Topik yang mengejutkan tetap boleh verified selama riset "
+                "mendukung. Nilai akurasi, bukan sensasionalnya."
+            ),
+            "corrected": (
+                "Pakai corrected jika klaim perlu versi yang lebih akurat; tulis "
+                "versi benar di note."
+            ),
+        },
     }
 
 
@@ -327,9 +350,32 @@ def script_revision_input(
 
 
 def factcheck_revision_input(
-    script: ScriptDraft, report: FactCheckReport
+    script: ScriptDraft,
+    report: FactCheckReport,
+    research: ResearchDossier,
 ) -> dict[str, Any]:
+    must_fix: list[dict[str, Any]] = []
+    for item in report.blocking_items:
+        must_fix.append(
+            {
+                "claim": item.claim,
+                "verdict": item.verdict,
+                "required_fix": item.note
+                or (
+                    "Tambahkan konteks yang membuat klaim ini akurat."
+                    if item.verdict == "needs_context"
+                    else "Ganti dengan fakta yang didukung riset atau hapus klaim ini."
+                ),
+                "source": item.source,
+            }
+        )
+
     return {
+        "task": (
+            "Revisi naskah agar semua item must_fix selesai. Jangan menulis "
+            "naskah baru dari nol. Pertahankan jumlah adegan, urutan, hook, "
+            "dan pertanyaan penutup."
+        ),
         "previous_script": {
             "title": script.title,
             "hook": script.hook,
@@ -346,6 +392,7 @@ def factcheck_revision_input(
                     "claim": item.claim,
                     "verdict": item.verdict,
                     "note": item.note,
+                    "source": item.source,
                 }
                 for item in report.items
             ],
@@ -353,6 +400,17 @@ def factcheck_revision_input(
             "risk_flags": report.risk_flags,
             "reviewer_note": report.reviewer_note,
         },
+        "must_fix": must_fix,
+        "risk_flags_to_address": report.risk_flags,
+        "research_facts": [
+            {
+                "claim": fact.claim,
+                "explanation": fact.explanation,
+                "source_name": fact.source_name,
+                "confidence": fact.confidence,
+            }
+            for fact in research.facts
+        ],
         "constraints": {
             "scene_count": len(script.scenes),
             "word_count_range": [MIN_WORDS, MAX_WORDS],
@@ -360,10 +418,13 @@ def factcheck_revision_input(
                 word_count(scene.narration) for scene in script.scenes
             ),
             "instruction": (
-                "Pertahankan jumlah adegan dan panjang naskah 280-310 kata. "
-                "Jangan menggabungkan atau menghapus adegan. Jika perlu menambah "
-                "kata, gunakan kalimat transisi atau penjelasan dari fakta yang "
-                "sudah ada, bukan klaim baru."
+                "Wajib: (1) selesaikan setiap must_fix; (2) pertahankan jumlah "
+                "adegan dan 280-310 kata; (3) untuk needs_context, tambahkan "
+                "kualifikasi dari note atau research_facts tanpa menghapus "
+                "adegan; (4) untuk unsupported, ganti klaim dengan fakta dari "
+                "research_facts atau hapus kalimat klaim itu; (5) jangan "
+                "menambahkan fakta baru di luar research_facts; (6) jika "
+                "risk_flags meminta konteks, tambahkan konteks itu juga."
             ),
         },
         "format": format_spec(),

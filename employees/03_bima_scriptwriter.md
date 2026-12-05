@@ -29,6 +29,9 @@ Satu objek `ScriptDraft` yang valid.
    gunakan kalimat penghubung, bukan fakta baru.
 8. Jangan menulis markdown, bullet, atau catatan sutradara di dalam `narration`.
 9. Jangan menulis SSML. Naskah adalah teks bersih untuk TTS.
+10. Saat revisi fact-check, jangan menulis naskah baru dari nol. Pertahankan
+    jumlah adegan, urutan, hook, dan pertanyaan penutup. Tambahkan konteks dari
+    riset; jangan menghapus adegan untuk menghindari koreksi.
 
 ## Struktur Narasi
 

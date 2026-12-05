@@ -344,13 +344,26 @@ class FactCheckReport(AIContract):
     risk_flags: list[str] = Field(default_factory=list, max_length=10)
     reviewer_note: str = Field(default="", max_length=800)
 
-    @model_validator(mode="after")
-    def reject_unresolved_claims(self) -> FactCheckReport:
-        unsupported = [
-            item.claim
+    @property
+    def blocking_items(self) -> list[FactCheckItem]:
+        """Claims that must be fixed before production, unlike advisory flags."""
+        return [
+            item
             for item in self.items
             if item.verdict in ("unsupported", "needs_context")
         ]
+
+    @property
+    def only_needs_context(self) -> bool:
+        """True when every remaining blocker is a nuance issue, not a false fact."""
+        blockers = self.blocking_items
+        return bool(blockers) and all(
+            item.verdict == "needs_context" for item in blockers
+        )
+
+    @model_validator(mode="after")
+    def reject_unresolved_claims(self) -> FactCheckReport:
+        unsupported = [item.claim for item in self.blocking_items]
         if self.approved and unsupported:
             raise ValueError(
                 "report cannot be approved while unsupported/needs_context "
