@@ -321,6 +321,7 @@ class Pipeline:
                     voice=voice,
                     speech=speech,
                     social=social,
+                    cartoon_enabled=self.settings.cartoon_enabled,
                 )
             )
         except (BundleBuildError, NormalizationError) as exc:
