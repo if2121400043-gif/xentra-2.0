@@ -220,3 +220,19 @@ Keep Rina, Bima, Sinta, Ayu, Raka, Kevin, and Fajar responsibilities unchanged. 
 ## 10. Definition of done
 
 The migration is ready for default use when a topic can pass through the existing pipeline and produce a complete 2D cartoon video with one adaptive but consistent protagonist, narration-specific scene illustrations, premium motion, synchronised subtitles/audio, and a passing E2E verification—without changing the pipeline's core orchestration or publishing to `main`.
+
+
+## Implementation progress
+
+### Phase 1 — renderer foundation (in progress)
+
+The first implementation slice now exists on `feat/2d-cartoon-engine`:
+- Python final-contract models for `CartoonCharacterProfile`, `CartoonStyle`, and `CartoonSceneVisual`.
+- Additive `ProductionBundle.visual_mode`, `cartoon_character`, and `cartoon_style` fields; each scene has optional `cartoon_visual`.
+- Legacy bundles default to `visual_mode=legacy_diorama`. Selecting `cartoon_2d` requires one video-level character profile and a visual plan on every scene.
+- TypeScript mirrors and a Remotion runtime guard enforce the same contract.
+- `CharacterRig` provides a reusable SVG character with allowlisted expression, pose and accessory variants.
+- `CartoonStage` adds layered 2D backgrounds and frame-deterministic entrance/idle motion.
+- `Video.tsx` switches between legacy DioramaStage and the optional CartoonStage without changing audio, subtitles, timeline, or the seven scene templates.
+
+This slice deliberately does **not** switch the production default, change the AI role orchestration, or remove Three.js. Nadia's AI prompt and bundle-builder mapping are a subsequent integration step after the renderer contract is proven.
