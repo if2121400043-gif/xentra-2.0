@@ -9,6 +9,8 @@ from xentra.schemas import (
     STORYBOARD_TEMPLATE_CAP,
     FactCheckItem,
     FactCheckReport,
+    CartoonCharacterProfile,
+    CartoonSceneVisual,
     IconName,
     ProductionBundle,
     SceneTemplate,
@@ -412,3 +414,94 @@ def test_storyboard_overuse_error_reports_counts() -> None:
 
     with pytest.raises(ValidationError, match="data_counter=5"):
         Storyboard(scenes=scenes)
+
+
+def test_cartoon_profile_is_video_level_and_uses_allowlisted_archetype() -> None:
+    profile = CartoonCharacterProfile(
+        archetype="researcher",
+        consistency_key="science-guide",
+        accessory="glasses",
+    )
+
+    assert profile.archetype.value == "researcher"
+    assert profile.consistency_key == "science-guide"
+    assert profile.accessory == "glasses"
+
+
+def test_cartoon_scene_visual_accepts_only_allowlisted_pose_and_motion() -> None:
+    visual = CartoonSceneVisual(
+        index=1,
+        pose="pointing_right",
+        expression="curious",
+        environment="laboratory",
+        motion_preset="point",
+        context_anchor="peneliti mengamati sampel",
+    )
+
+    assert visual.pose == "pointing_right"
+    assert visual.motion_preset == "point"
+
+
+def test_cartoon_scene_visual_rejects_unknown_pose() -> None:
+    with pytest.raises(ValidationError):
+        CartoonSceneVisual(pose="invented_pose")
+
+
+def test_production_bundle_keeps_legacy_renderer_as_default(
+    dummy_bundle: ProductionBundle,
+) -> None:
+    assert dummy_bundle.visual_mode == "legacy_diorama"
+    assert dummy_bundle.cartoon_character is None
+    assert dummy_bundle.cartoon_style.style_id == "premium_vector_explainer_v1"
+
+
+def test_cartoon_bundle_requires_profile_and_scene_visuals(
+    dummy_bundle: ProductionBundle,
+) -> None:
+    payload = dummy_bundle.model_dump(mode="json")
+    payload["visual_mode"] = "cartoon_2d"
+    payload["cartoon_character"] = CartoonCharacterProfile().model_dump(mode="json")
+    with pytest.raises(ValidationError, match="cartoon_visual for every scene"):
+        ProductionBundle.model_validate(payload)
+
+    for index, scene in enumerate(payload["scenes"], start=1):
+        scene["cartoon_visual"] = CartoonSceneVisual(index=index).model_dump(mode="json")
+    validated = ProductionBundle.model_validate(payload)
+    assert validated.visual_mode == "cartoon_2d"
+    assert validated.scenes[0].cartoon_visual is not None
+
+
+
+def test_visual_plan_accepts_video_level_cartoon_profile_and_scene_visuals() -> None:
+    from xentra.schemas import CartoonCharacterProfile
+
+    plan = VisualDesignPlan(
+        topic_objects=[_topic_object()],
+        scenes=[_visual_scene(index, "Brain") for index in range(1, 16)],
+        character_profile=CartoonCharacterProfile(
+            archetype="researcher",
+            consistency_key="sleep-research-guide",
+            accessory="glasses",
+        ),
+        cartoon_scenes=[
+            CartoonSceneVisual(
+                index=index,
+                pose="thinking" if index % 2 else "pointing_right",
+                expression="curious",
+                environment="laboratory",
+                motion_preset="idle",
+                context_anchor="otak menyimpan ingatan",
+            )
+            for index in range(1, 16)
+        ],
+    )
+
+    assert plan.character_profile is not None
+    assert plan.character_profile.archetype.value == "researcher"
+    assert len(plan.cartoon_scenes) == 15
+    assert plan.cartoon_scenes[1].pose == "pointing_right"
+
+
+def test_cartoon_visual_scene_indices_are_required() -> None:
+    with pytest.raises(ValidationError):
+        CartoonSceneVisual.model_validate({"pose": "thinking"})

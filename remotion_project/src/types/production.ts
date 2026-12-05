@@ -393,6 +393,60 @@ export interface DioramaConfig {
   props: DioramaProp[];
 }
 
+
+export const CHARACTER_ARCHETYPES = [
+  'educator', 'researcher', 'clinician', 'field_explorer',
+  'engineer', 'analyst', 'artisan',
+] as const;
+export type CharacterArchetype = (typeof CHARACTER_ARCHETYPES)[number];
+
+export const CHARACTER_POSES = [
+  'explaining', 'pointing_left', 'pointing_right', 'thinking',
+  'surprised', 'walking', 'holding_prop', 'listening', 'celebrating',
+] as const;
+export type CharacterPose = (typeof CHARACTER_POSES)[number];
+
+export const CHARACTER_EXPRESSIONS = [
+  'neutral', 'curious', 'happy', 'concerned', 'surprised', 'focused',
+] as const;
+export type CharacterExpression = (typeof CHARACTER_EXPRESSIONS)[number];
+
+export const CARTOON_ENVIRONMENTS = [
+  'studio', 'classroom', 'laboratory', 'clinic', 'city',
+  'forest', 'workshop', 'space', 'abstract',
+] as const;
+
+export const CARTOON_MOTION_PRESETS = [
+  'idle', 'pop_in', 'float', 'point', 'wave', 'bounce',
+] as const;
+
+export interface CartoonCharacterProfile {
+  archetype: CharacterArchetype;
+  consistency_key: string;
+  skin_color: string;
+  hair_color: string;
+  outfit_primary: string;
+  outfit_secondary: string;
+  accessory: 'none' | 'glasses' | 'lab_coat' | 'hat' | 'helmet' | 'scarf';
+}
+
+export interface CartoonStyle {
+  style_id: 'premium_vector_explainer_v1';
+  outline_color: string;
+  outline_width: number;
+  shadow_strength: number;
+}
+
+export interface CartoonSceneVisual {
+  index: number;
+  pose: CharacterPose;
+  expression: CharacterExpression;
+  environment: (typeof CARTOON_ENVIRONMENTS)[number];
+  motion_preset: (typeof CARTOON_MOTION_PRESETS)[number];
+  prop_label: string;
+  context_anchor: string;
+}
+
 export interface Scene {
   id: string;
   index: number;
@@ -414,6 +468,7 @@ export interface Scene {
   quote: QuoteBlock;
   cta: CtaBlock;
   diorama: DioramaConfig;
+  cartoon_visual: CartoonSceneVisual | null;
   sfx: SceneSfxCue[];
   words: WordTimestamp[];
 }
@@ -506,6 +561,9 @@ export interface ProductionBundle {
   layout: LayoutConfig;
   subtitle: SubtitleStyle;
   scenes: Scene[];
+  visual_mode: 'legacy_diorama' | 'cartoon_2d';
+  cartoon_character: CartoonCharacterProfile | null;
+  cartoon_style: CartoonStyle;
   audio: AudioConfig;
   social: SocialMetadata;
 }
@@ -523,6 +581,14 @@ export function assertProductionBundle(value: unknown): asserts value is Product
   const bundle = value as Partial<ProductionBundle>;
   if (!bundle.meta || !bundle.render || !bundle.theme || !bundle.audio || !bundle.social) {
     throw new Error('production_bundle.json: missing meta/render/theme/audio/social');
+  }
+  if (bundle.visual_mode === 'cartoon_2d') {
+    if (!bundle.cartoon_character || !bundle.cartoon_style) {
+      throw new Error('production_bundle.json: cartoon_2d requires character and style');
+    }
+    if (!Array.isArray(bundle.scenes) || bundle.scenes.some((scene) => !scene.cartoon_visual || !Number.isInteger(scene.cartoon_visual.index) || scene.cartoon_visual.index !== scene.index)) {
+      throw new Error('production_bundle.json: cartoon_2d requires cartoon_visual for every scene');
+    }
   }
   if (!Array.isArray(bundle.scenes)) {
     throw new Error('production_bundle.json: scenes must be an array');

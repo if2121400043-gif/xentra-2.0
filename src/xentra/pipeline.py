@@ -276,7 +276,10 @@ class Pipeline:
         visual = self._role(
             run_dir,
             "visual",
-            prompts.visual_input(brief, research, script, storyboard),
+            prompts.visual_input(
+                brief, research, script, storyboard,
+                cartoon_enabled=self.settings.cartoon_enabled,
+            ),
             VisualDesignPlan,
         )
         visual = self._ensure_visual_context(run_dir, visual, script)
@@ -321,6 +324,7 @@ class Pipeline:
                     voice=voice,
                     speech=speech,
                     social=social,
+                    cartoon_enabled=self.settings.cartoon_enabled,
                 )
             )
         except (BundleBuildError, NormalizationError) as exc:
