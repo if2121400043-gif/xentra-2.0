@@ -430,6 +430,7 @@ def test_cartoon_profile_is_video_level_and_uses_allowlisted_archetype() -> None
 
 def test_cartoon_scene_visual_accepts_only_allowlisted_pose_and_motion() -> None:
     visual = CartoonSceneVisual(
+        index=1,
         pose="pointing_right",
         expression="curious",
         environment="laboratory",
@@ -463,8 +464,8 @@ def test_cartoon_bundle_requires_profile_and_scene_visuals(
     with pytest.raises(ValidationError, match="cartoon_visual for every scene"):
         ProductionBundle.model_validate(payload)
 
-    for scene in payload["scenes"]:
-        scene["cartoon_visual"] = CartoonSceneVisual().model_dump(mode="json")
+    for index, scene in enumerate(payload["scenes"], start=1):
+        scene["cartoon_visual"] = CartoonSceneVisual(index=index).model_dump(mode="json")
     validated = ProductionBundle.model_validate(payload)
     assert validated.visual_mode == "cartoon_2d"
     assert validated.scenes[0].cartoon_visual is not None
