@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+from collections import Counter
+
 import pytest
 from pydantic import ValidationError
 
 from xentra.schemas import (
+    STORYBOARD_TEMPLATE_CAP,
     FactCheckItem,
     FactCheckReport,
     IconName,
@@ -12,7 +15,9 @@ from xentra.schemas import (
     SceneVisual,
     ScriptDraft,
     ScriptScene,
+    Storyboard,
     VisualDesignPlan,
+    storyboard_template_budget,
     word_count,
 )
 
@@ -164,3 +169,113 @@ def test_factcheck_unsupported_is_not_only_needs_context() -> None:
     assert len(report.blocking_items) == 1
     assert report.only_needs_context is False
     assert report.only_nuance_issues is False
+
+
+def _storyboard_scene(index: int, template: SceneTemplate) -> dict:
+    scene: dict = {
+        "index": index,
+        "scene_template": template.value,
+        "headline": f"Headline {index}",
+        "subheadline": f"Subheadline {index}",
+        "visual_intent": f"Visual intent untuk scene {index} yang cukup panjang.",
+        "estimated_seconds": 7.0,
+    }
+    if template == SceneTemplate.DATA_COUNTER:
+        scene.update(
+            stat_value="73",
+            stat_label="Angka penting",
+            stat_bars=[{"label": "Angka penting", "value": 73.0}],
+        )
+    elif template == SceneTemplate.SPLIT_COMPARE:
+        scene.update(
+            compare_left_title="Sisi kiri",
+            compare_left_points=["Poin kiri satu", "Poin kiri dua"],
+            compare_right_title="Sisi kanan",
+            compare_right_points=["Poin kanan satu", "Poin kanan dua"],
+        )
+    elif template == SceneTemplate.PROCESS_FLOW:
+        scene["process_steps"] = [
+            {"title": "Langkah satu"},
+            {"title": "Langkah dua"},
+        ]
+    elif template == SceneTemplate.CALLOUT_QUOTE:
+        scene["quote_text"] = "Kutipan penting."
+    elif template == SceneTemplate.DISCUSSION_CTA:
+        scene["cta_question"] = "Apa pendapatmu?"
+    return scene
+
+
+@pytest.mark.parametrize("scene_count", range(15, 19))
+def test_storyboard_template_budget_is_legal(scene_count: int) -> None:
+    budget = storyboard_template_budget(scene_count)
+
+    assert set(budget) == set(SceneTemplate)
+    assert sum(budget.values()) == scene_count
+    assert budget[SceneTemplate.HOOK_KINETIC] == 1
+    assert budget[SceneTemplate.DISCUSSION_CTA] == 1
+    assert max(budget.values()) <= STORYBOARD_TEMPLATE_CAP
+
+
+def test_storyboard_rebalances_overused_template() -> None:
+    sequence = [
+        SceneTemplate.HOOK_KINETIC,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.DISCUSSION_CTA,
+    ]
+    scenes = [
+        _storyboard_scene(index, template)
+        for index, template in enumerate(sequence, start=1)
+    ]
+
+    storyboard = Storyboard(scenes=scenes)
+    counts = Counter(scene.scene_template for scene in storyboard.scenes)
+
+    assert counts[SceneTemplate.HERO_SPOTLIGHT] == STORYBOARD_TEMPLATE_CAP
+    assert counts[SceneTemplate.CALLOUT_QUOTE] == 3
+    assert storyboard.scenes[9].scene_template == SceneTemplate.CALLOUT_QUOTE
+    assert storyboard.scenes[9].quote_text == "Headline 10"
+    assert max(counts.values()) <= STORYBOARD_TEMPLATE_CAP
+
+
+def test_storyboard_keeps_legal_template_distribution() -> None:
+    sequence = [
+        SceneTemplate.HOOK_KINETIC,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.DISCUSSION_CTA,
+    ]
+    scenes = [
+        _storyboard_scene(index, template)
+        for index, template in enumerate(sequence, start=1)
+    ]
+
+    storyboard = Storyboard(scenes=scenes)
+
+    assert [scene.scene_template for scene in storyboard.scenes] == sequence

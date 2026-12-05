@@ -15,12 +15,14 @@ from .roles import RoleSpec, load_role_sop
 from .schemas import (
     MAX_WORDS,
     MIN_WORDS,
+    STORYBOARD_TEMPLATE_CAP,
     ContentBrief,
     FactCheckReport,
     ProductionBundle,
     ResearchDossier,
     ScriptDraft,
     Storyboard,
+    storyboard_template_budget,
     word_count,
 )
 
@@ -208,6 +210,20 @@ def storyboard_input(
         "scene_count_rule": (
             "Return exactly required_scene_count scenes, one storyboard scene "
             "per script scene. Do not merge, split, add, or drop scenes."
+        ),
+        "template_budget": {
+            template.value: count
+            for template, count in storyboard_template_budget(
+                len(script.scenes)
+            ).items()
+        },
+        "template_budget_rule": (
+            "template_budget adalah target distribusi yang seimbang. Wajib: "
+            "ketujuh template terpakai, scene 1 hook_kinetic dan scene terakhir "
+            "discussion_cta masing-masing tepat satu kali, dan tidak ada template "
+            f"yang muncul lebih dari {STORYBOARD_TEMPLATE_CAP} kali. Jika konten "
+            "untuk sebuah template tidak tersedia, geser jatahnya ke "
+            "hero_spotlight atau callout_quote."
         ),
         "scenes": [
             {

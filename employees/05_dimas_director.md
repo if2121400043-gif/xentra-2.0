@@ -24,7 +24,10 @@ Satu objek `Storyboard` yang valid.
 4. **Gunakan ketujuh template** minimal satu kali:
    `hook_kinetic`, `hero_spotlight`, `data_counter`, `split_compare`,
    `process_flow`, `callout_quote`, `discussion_cta`.
-5. Tidak ada template yang muncul lebih dari **4 kali**.
+5. Pakai `template_budget` pada payload sebagai target distribusi. Totalnya
+   sama dengan jumlah adegan. Tidak ada template yang muncul lebih dari
+   **4 kali**. Jika konten sebuah template tidak tersedia, geser jatahnya ke
+   `hero_spotlight` atau `callout_quote`.
 6. `headline` maksimal **9 kata**. `subheadline` maksimal **14 kata**.
 7. Total `estimated_seconds` harus **105-125 detik**.
 8. Isi konten sesuai template:

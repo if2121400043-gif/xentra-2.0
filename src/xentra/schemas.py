@@ -19,7 +19,7 @@ import re
 from collections import Counter
 from datetime import UTC, datetime
 from enum import Enum
-from typing import Annotated, Literal, TypeVar
+from typing import Annotated, Any, Literal, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -842,10 +842,164 @@ class StoryboardScene(AIContract):
         return self
 
 
+STORYBOARD_TEMPLATE_CAP = 4
+
+_STORYBOARD_MIDDLE_TEMPLATES = (
+    SceneTemplate.HERO_SPOTLIGHT,
+    SceneTemplate.DATA_COUNTER,
+    SceneTemplate.SPLIT_COMPARE,
+    SceneTemplate.PROCESS_FLOW,
+    SceneTemplate.CALLOUT_QUOTE,
+)
+
+_STORYBOARD_REBALANCE_PREFERENCE = {
+    template: position
+    for position, template in enumerate(_STORYBOARD_MIDDLE_TEMPLATES)
+}
+
+
+def storyboard_template_budget(scene_count: int) -> dict[SceneTemplate, int]:
+    """Return a legal, balanced template budget for a storyboard.
+
+    Hook and discussion are fixed anchors. The remaining scenes are spread
+    evenly across the five middle templates, with any remainder going to the
+    most versatile templates first. The result always satisfies the schema:
+    every template is used and none exceeds ``STORYBOARD_TEMPLATE_CAP``.
+    """
+    if not MIN_SCENES <= scene_count <= MAX_SCENES:
+        raise ValueError(f"scene_count must be {MIN_SCENES}-{MAX_SCENES}")
+
+    remaining = scene_count - 2
+    base, extra = divmod(remaining, len(_STORYBOARD_MIDDLE_TEMPLATES))
+    budget = {
+        SceneTemplate.HOOK_KINETIC: 1,
+        SceneTemplate.DISCUSSION_CTA: 1,
+    }
+    for position, template in enumerate(_STORYBOARD_MIDDLE_TEMPLATES):
+        budget[template] = base + (1 if position < extra else 0)
+    return budget
+
+
+_STORYBOARD_REBALANCE_TARGETS = (
+    SceneTemplate.HERO_SPOTLIGHT,
+    SceneTemplate.CALLOUT_QUOTE,
+)
+
+
+def _storyboard_scene_can_absorb(
+    template: SceneTemplate, scene: dict[str, Any]
+) -> bool:
+    """Check whether a scene can switch templates without inventing facts."""
+    if template == SceneTemplate.HERO_SPOTLIGHT:
+        return True
+
+    if template == SceneTemplate.CALLOUT_QUOTE:
+        return bool(
+            str(scene.get("headline") or "").strip()
+            or str(scene.get("subheadline") or "").strip()
+        )
+
+    return False
+
+
+def _rebalance_storyboard_templates(data: Any) -> Any:
+    """Repair a storyboard that repeats one template too often.
+
+    This is a bounded, content-preserving repair: a scene only switches to a
+    template whose required content already exists, or to ``hero_spotlight`` /
+    ``callout_quote`` where existing copy can be reused verbatim. Anything
+    riskier is left for validation and the normal LLM repair loop.
+    """
+    if not isinstance(data, dict):
+        return data
+
+    scenes = data.get("scenes")
+    if not isinstance(scenes, list) or not MIN_SCENES <= len(scenes) <= MAX_SCENES:
+        return data
+
+    templates: list[SceneTemplate] = []
+    for scene in scenes:
+        if not isinstance(scene, dict):
+            return data
+        try:
+            templates.append(SceneTemplate(scene.get("scene_template")))
+        except (TypeError, ValueError):
+            return data
+
+    if templates[0] != SceneTemplate.HOOK_KINETIC:
+        return data
+    if templates[-1] != SceneTemplate.DISCUSSION_CTA:
+        return data
+
+    counts = Counter(templates)
+    if counts[SceneTemplate.HOOK_KINETIC] != 1:
+        return data
+    if counts[SceneTemplate.DISCUSSION_CTA] != 1:
+        return data
+    if any(template not in counts for template in SceneTemplate):
+        return data
+    if all(count <= STORYBOARD_TEMPLATE_CAP for count in counts.values()):
+        return data
+
+    adjusted = dict(data)
+    adjusted_scenes = [dict(scene) for scene in scenes]
+    adjusted["scenes"] = adjusted_scenes
+
+    # Reassign the latest occurrences first so earlier narrative beats keep
+    # their intended treatment. The anchors at index 0 and -1 are locked.
+    for index in range(len(adjusted_scenes) - 2, 0, -1):
+        template = templates[index]
+        if counts[template] <= STORYBOARD_TEMPLATE_CAP:
+            continue
+
+        candidates = [
+            target
+            for target in _STORYBOARD_REBALANCE_TARGETS
+            if counts[target] < STORYBOARD_TEMPLATE_CAP
+            and _storyboard_scene_can_absorb(target, adjusted_scenes[index])
+        ]
+        if not candidates:
+            continue
+
+        target = min(
+            candidates,
+            key=lambda item: (
+                counts[item],
+                _STORYBOARD_REBALANCE_PREFERENCE[item],
+            ),
+        )
+        counts[template] -= 1
+        counts[target] += 1
+
+        scene = adjusted_scenes[index]
+        scene["scene_template"] = target.value
+        if target == SceneTemplate.CALLOUT_QUOTE and not str(
+            scene.get("quote_text") or ""
+        ).strip():
+            scene["quote_text"] = str(
+                scene.get("headline") or scene.get("subheadline") or ""
+            )[:300]
+
+        logger.warning(
+            "Storyboard scene %s rebalanced from %s to %s to keep the "
+            "template budget balanced",
+            scene.get("index", index + 1),
+            template.value,
+            target.value,
+        )
+
+    return adjusted
+
+
 class Storyboard(AIContract):
     scenes: list[StoryboardScene] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
     visual_throughline: str = Field(default="", max_length=400)
     pacing_note: str = Field(default="", max_length=300)
+
+    @model_validator(mode="before")
+    @classmethod
+    def rebalance_template_counts(cls, data: Any) -> Any:
+        return _rebalance_storyboard_templates(data)
 
     @model_validator(mode="after")
     def validate_storyboard(self) -> Storyboard:
@@ -863,8 +1017,30 @@ class Storyboard(AIContract):
             raise ValueError("hook_kinetic must appear exactly once")
         if counts[SceneTemplate.DISCUSSION_CTA] != 1:
             raise ValueError("discussion_cta must appear exactly once")
-        if any(count > 4 for count in counts.values()):
-            raise ValueError("no scene template may appear more than 4 times")
+
+        overused = {
+            template.value: count
+            for template, count in counts.items()
+            if count > STORYBOARD_TEMPLATE_CAP
+        }
+        if overused:
+            found = ", ".join(
+                f"{template.value}={count}"
+                for template, count in sorted(
+                    counts.items(), key=lambda item: item[0].value
+                )
+            )
+            budget = ", ".join(
+                f"{template.value}={count}"
+                for template, count in storyboard_template_budget(
+                    len(self.scenes)
+                ).items()
+            )
+            raise ValueError(
+                "no scene template may appear more than "
+                f"{STORYBOARD_TEMPLATE_CAP} times; counts: {found}; "
+                f"recommended budget: {budget}"
+            )
 
         missing = [template.value for template in SceneTemplate if template not in counts]
         if missing:
