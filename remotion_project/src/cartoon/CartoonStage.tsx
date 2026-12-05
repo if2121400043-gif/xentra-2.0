@@ -22,6 +22,7 @@ const DEFAULT_PROFILE: CartoonCharacterProfile = {
 };
 
 const DEFAULT_VISUAL: CartoonSceneVisual = {
+  index: 1,
   pose: 'explaining',
   expression: 'curious',
   environment: 'studio',
