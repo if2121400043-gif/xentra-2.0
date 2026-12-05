@@ -24,7 +24,8 @@ Satu objek `VoicePlan` yang valid.
 5. `emphasis_words` maksimal 6 per adegan dan harus benar-benar ada di
    `speech_text`.
 6. `pause_after_ms` 180-500 ms. Gunakan jeda lebih panjang setelah fakta kuat.
-7. `rate` hanya: `-10%`, `-5%`, `+0%`, `+5%`, `+10%`.
+7. `rate` hanya: `-25%`, `-20%`, `-15%`, `-10%`, `-5%`, `+0%`, `+5%`,
+   `+10%`, `+15%`, `+20%`, `+25%`.
 8. `pitch` hanya: `-4Hz`, `-2Hz`, `+0Hz`, `+2Hz`, `+4Hz`.
 9. `pronunciation` berisi kata asing/singkatan dan cara bacanya, misalnya
    `{"REM": "rem"}`.

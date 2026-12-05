@@ -205,6 +205,10 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
   to three times if the measured duration is outside 110-120 seconds. The
   accepted voiceover is capped at 119.8s so the final scene's 200ms tail always
   fits inside the 7200-frame ceiling without shifting earlier scenes.
+- **Voice-plan duration fitting.** Before rewriting the script, the pipeline
+  adjusts SSML rate and pauses deterministically to pull the measured duration
+  toward 114.9s. Script revision is only the fallback when the rate/pause limits
+  are exhausted, which prevents the 135s -> 104s -> 142s oscillation.
 - **No `undefined` at frame 0.** The normalizer injects every nested content
   block before validation. Remotion also runs a small runtime guard on the JSON
   file so a hand-edited bundle fails with a clear message instead of crashing

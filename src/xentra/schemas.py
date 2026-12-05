@@ -139,6 +139,21 @@ class BackgroundVariant(str, Enum):
     SPOTLIGHT = "spotlight"
 
 
+SpeechRate = Literal[
+    "-25%",
+    "-20%",
+    "-15%",
+    "-10%",
+    "-5%",
+    "+0%",
+    "+5%",
+    "+10%",
+    "+15%",
+    "+20%",
+    "+25%",
+]
+
+
 class IconName(str, Enum):
     """Curated Lucide icon allowlist.
 
@@ -605,7 +620,7 @@ class VoiceScene(AIContract):
     speech_text: str = Field(min_length=10, max_length=600)
     emphasis_words: list[str] = Field(default_factory=list, max_length=6)
     pause_after_ms: int = Field(default=280, ge=120, le=800)
-    rate: Literal["-10%", "-5%", "+0%", "+5%", "+10%"] = "+0%"
+    rate: SpeechRate = "+0%"
     pitch: Literal["-4Hz", "-2Hz", "+0Hz", "+2Hz", "+4Hz"] = "+0Hz"
 
     @field_validator("speech_text")

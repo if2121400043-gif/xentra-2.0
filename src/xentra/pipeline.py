@@ -55,6 +55,7 @@ from .utils import (
     write_silence_wav,
 )
 from .utils.text import slugify
+from .voice_fit import fit_voice_plan_duration
 
 logger = logging.getLogger(__name__)
 
@@ -170,46 +171,67 @@ class Pipeline:
             VoicePlan,
         )
 
-        state: dict[str, ScriptDraft | VoicePlan] = {"script": script, "voice": voice}
+        current_script = script
+        current_voice = voice
         voice_max_seconds = min(
             float(self.settings.target_max_seconds),
             MAX_VOICEOVER_FRAMES / FPS,
         )
+        voice_center = (
+            self.settings.target_min_seconds + voice_max_seconds
+        ) / 2.0
 
         def revise(duration: float, attempt: int) -> tuple[ScriptDraft, VoicePlan]:
+            nonlocal current_script, current_voice
+
+            adjusted_voice = fit_voice_plan_duration(
+                current_voice,
+                duration_seconds=duration,
+                target_seconds=voice_center,
+            )
+            if adjusted_voice is not None:
+                logger.info(
+                    "Adjusting voice rate/pauses for attempt %s (%.1fs toward "
+                    "%.1fs)",
+                    attempt,
+                    duration,
+                    voice_center,
+                )
+                current_voice = adjusted_voice
+                return current_script, current_voice
+
             if duration < self.settings.target_min_seconds:
                 direction = "tambahkan kata atau satu ide pendek"
             else:
                 direction = "pangkas kata tanpa menghilangkan fakta utama"
             feedback = (
-                f"Narasi saat ini {duration:.1f} detik. Target {self.settings.target_min_seconds}-"
-                f"{voice_max_seconds:.1f} detik. {direction}. "
-                "Pertahankan jumlah adegan, urutan fakta, dan pertanyaan penutup."
+                f"Narasi saat ini {duration:.1f} detik. Target "
+                f"{self.settings.target_min_seconds}-{voice_max_seconds:.1f} "
+                f"detik. {direction}. Pertahankan jumlah adegan, urutan fakta, "
+                "dan pertanyaan penutup."
             )
-            revised_script = self._role(
+            current_script = self._role(
                 run_dir,
                 "scriptwriter",
                 prompts.script_revision_input(
-                    state["script"],  # type: ignore[arg-type]
+                    current_script,
                     feedback,
                     current_seconds=duration,
                 ),
                 ScriptDraft,
                 artifact_name=f"script_revision_{attempt}",
             )
-            revised_script = self._ensure_script_words(
-                run_dir, revised_script, stage=f"duration_{attempt}"
+            current_script = self._ensure_script_words(
+                run_dir, current_script, stage=f"duration_{attempt}"
             )
-            revised_voice = self._role(
+            current_voice = self._role(
                 run_dir,
                 "voice",
-                prompts.voice_input(revised_script),
+                prompts.voice_input(current_script),
                 VoicePlan,
                 artifact_name=f"voice_revision_{attempt}",
             )
-            state["script"] = revised_script
-            state["voice"] = revised_voice
-            return revised_script, revised_voice
+            return current_script, current_voice
 
         try:
             script, voice, speech = synthesize_with_revision(
