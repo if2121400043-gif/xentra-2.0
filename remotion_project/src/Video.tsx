@@ -5,6 +5,7 @@ import {KaraokeSubtitle} from './components/KaraokeSubtitle';
 import {SceneTransition} from './components/SceneTransition';
 import {TopProgressHeader} from './components/TopProgressHeader';
 import {DioramaStage} from './components/diorama/DioramaStage';
+import {CartoonStage} from './cartoon/CartoonStage';
 import {FONT_FAMILY} from './config/font';
 import {withAlpha} from './config/theme';
 import {SceneRenderer} from './scenes/SceneRenderer';
@@ -35,7 +36,7 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
 
       <AudioMixer bundle={bundle} />
 
-      <DioramaStage bundle={bundle} />
+      {bundle.visual_mode === 'legacy_diorama' ? <DioramaStage bundle={bundle} /> : null}
 
       {bundle.scenes.map((scene) => (
         <Sequence
@@ -50,9 +51,18 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
             durationInFrames={scene.duration_in_frames}
             instantEnter={scene.index === 1}
           >
-            <AbsoluteFill
-              style={{
-                paddingTop: bundle.layout.safe_area_top + 86,
+            <AbsoluteFill>
+              {bundle.visual_mode === 'cartoon_2d' ? (
+                <CartoonStage
+                  profile={bundle.cartoon_character}
+                  style={bundle.cartoon_style}
+                  visual={scene.cartoon_visual}
+                  theme={bundle.theme}
+                />
+              ) : null}
+              <AbsoluteFill
+                style={{
+                  paddingTop: bundle.layout.safe_area_top + 86,
                 paddingBottom: bundle.layout.safe_area_bottom + 240,
                 paddingLeft: bundle.layout.side_padding,
                 paddingRight: bundle.layout.side_padding,
@@ -63,6 +73,7 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
                 theme={bundle.theme}
                 layout={bundle.layout}
               />
+              </AbsoluteFill>
             </AbsoluteFill>
           </SceneTransition>
 
