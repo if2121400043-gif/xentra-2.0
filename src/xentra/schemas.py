@@ -1548,6 +1548,8 @@ class VisualDesignPlan(AIContract):
     visual_bible: VisualBible = Field(default_factory=VisualBible)
     topic_objects: list[TopicObject] = Field(min_length=1, max_length=4)
     scenes: list[SceneVisual] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
+    character_profile: CartoonCharacterProfile | None = None
+    cartoon_scenes: list[CartoonSceneVisual] = Field(default_factory=list, max_length=MAX_SCENES)
     typography_note: str = Field(default="", max_length=300)
 
     @model_validator(mode="before")
@@ -1956,7 +1958,8 @@ class CartoonStyle(FinalContract):
     shadow_strength: float = Field(default=0.22, ge=0.0, le=0.5)
 
 
-class CartoonSceneVisual(FinalContract):
+class CartoonSceneVisual(AIContract):
+    index: int = Field(ge=1, le=MAX_SCENES)
     pose: Literal[
         "explaining", "pointing_left", "pointing_right", "thinking",
         "surprised", "walking", "holding_prop", "listening", "celebrating",
