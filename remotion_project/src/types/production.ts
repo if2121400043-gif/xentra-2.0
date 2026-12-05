@@ -438,6 +438,7 @@ export interface CartoonStyle {
 }
 
 export interface CartoonSceneVisual {
+  index: number;
   pose: CharacterPose;
   expression: CharacterExpression;
   environment: (typeof CARTOON_ENVIRONMENTS)[number];
