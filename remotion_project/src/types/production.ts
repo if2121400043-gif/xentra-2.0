@@ -586,7 +586,7 @@ export function assertProductionBundle(value: unknown): asserts value is Product
     if (!bundle.cartoon_character || !bundle.cartoon_style) {
       throw new Error('production_bundle.json: cartoon_2d requires character and style');
     }
-    if (!Array.isArray(bundle.scenes) || bundle.scenes.some((scene) => !scene.cartoon_visual)) {
+    if (!Array.isArray(bundle.scenes) || bundle.scenes.some((scene) => !scene.cartoon_visual || !Number.isInteger(scene.cartoon_visual.index) || scene.cartoon_visual.index !== scene.index)) {
       throw new Error('production_bundle.json: cartoon_2d requires cartoon_visual for every scene');
     }
   }
