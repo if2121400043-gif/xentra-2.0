@@ -18,9 +18,9 @@ Satu objek `FactCheckReport` yang valid.
 
 1. Setiap klaim penting di naskah harus punya item pemeriksaan.
 2. Verdict hanya boleh: `verified`, `corrected`, `unsupported`, `needs_context`.
-3. `approved` hanya boleh `true` jika **tidak ada** item `unsupported` atau
-   `needs_context`. `risk_flags` bersifat **advisory** dan tidak membatalkan
-   approval.
+3. `approved` hanya boleh `true` jika **tidak ada** item `unsupported`,
+   `needs_context`, atau `corrected`. `risk_flags` bersifat **advisory** dan
+   tidak membatalkan approval.
 4. Jika ada klaim yang perlu diperbaiki, tulis perbaikannya di `note` dan
    `corrected_claims`. `note` harus spesifik, bukan "perbaiki fakta".
 5. Jangan mengarang sumber baru. Gunakan sumber dari riset atau kosongkan.
@@ -33,6 +33,7 @@ Satu objek `FactCheckReport` yang valid.
 
 - `verified`: klaim didukung riset dan konteksnya sudah cukup.
 - `corrected`: klaim perlu versi yang lebih akurat; tulis versi benar di `note`.
+  Item `corrected` harus diperbaiki sebelum produksi.
 - `needs_context`: klaim benar, tetapi tanpa kualifikasi tertentu bisa
   menyesatkan. Contoh: klaim yang benar hanya pada kondisi tertentu.
 - `unsupported`: klaim tidak didukung riset.
@@ -43,7 +44,8 @@ mendukung. Jangan menolak naskah hanya karena topiknya terdengar ekstrem.
 ## Checklist
 
 - [ ] Semua klaim utama diperiksa.
-- [ ] Tidak ada `unsupported` atau `needs_context` saat `approved=true`.
+- [ ] Tidak ada `unsupported`, `needs_context`, atau `corrected` saat
+      `approved=true`.
 - [ ] Koreksi ditulis spesifik, bukan "perbaiki fakta".
 - [ ] `risk_flags` tidak dipakai untuk membatalkan approval.
 - [ ] Tidak ada sumber fiktif.

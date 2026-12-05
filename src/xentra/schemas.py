@@ -350,7 +350,7 @@ class FactCheckReport(AIContract):
         return [
             item
             for item in self.items
-            if item.verdict in ("unsupported", "needs_context")
+            if item.verdict in ("unsupported", "needs_context", "corrected")
         ]
 
     @property
@@ -366,8 +366,8 @@ class FactCheckReport(AIContract):
         unsupported = [item.claim for item in self.blocking_items]
         if self.approved and unsupported:
             raise ValueError(
-                "report cannot be approved while unsupported/needs_context "
-                f"claims remain: {unsupported[:3]}"
+                "report cannot be approved while blocking claims remain: "
+                f"{unsupported[:3]}"
             )
         return self
 

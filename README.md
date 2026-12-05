@@ -195,10 +195,11 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
   neutral transition sentences and long drafts lose whole sentences; the final
   `ProductionBundle` still enforces the strict 280-310 word range.
 - **Fact-check is claim-driven.** `approved` is decided by unresolved
-  `unsupported`/`needs_context` items, not by advisory `risk_flags`. Revisions
-  receive the exact claims, required fixes, and matching research context. After
-  three revisions, remaining `needs_context` items are accepted with a warning;
-  `unsupported` claims still stop the run.
+  `unsupported`, `needs_context`, and `corrected` items, not by advisory
+  `risk_flags`. Revisions receive the exact claims, required fixes, and matching
+  research context. After three revisions, remaining `needs_context` items are
+  accepted with a warning; `unsupported` or `corrected` claims still stop the
+  run.
 - **Per-scene TTS.** Each scene is synthesized separately, then concatenated.
   That makes word boundaries precise and lets the pipeline revise narration up
   to three times if the measured duration is outside 110-120 seconds. The

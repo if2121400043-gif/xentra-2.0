@@ -66,7 +66,7 @@ def test_script_requires_question_in_final_scene() -> None:
 
 
 def test_factcheck_rejects_approved_with_unsupported_claim() -> None:
-    with pytest.raises(ValidationError, match="unsupported"):
+    with pytest.raises(ValidationError, match="blocking claims"):
         FactCheckReport(
             approved=True,
             items=[
@@ -76,6 +76,22 @@ def test_factcheck_rejects_approved_with_unsupported_claim() -> None:
                 )
             ],
         )
+
+
+def test_factcheck_corrected_claim_blocks_approval() -> None:
+    report = FactCheckReport(
+        approved=False,
+        items=[
+            FactCheckItem(
+                claim="Komodo betina selalu bertelur sendiri.",
+                verdict="corrected",
+                note="Hanya terjadi pada kondisi tertentu, bukan selalu.",
+            )
+        ],
+    )
+
+    assert len(report.blocking_items) == 1
+    assert report.only_needs_context is False
 
 
 def test_factcheck_blocking_items_exclude_verified_claims() -> None:

@@ -161,8 +161,8 @@ def factcheck_input(
         },
         "review_policy": {
             "approval_rule": (
-                "approved=true hanya jika tidak ada item unsupported atau "
-                "needs_context."
+                "approved=true hanya jika tidak ada item unsupported, "
+                "needs_context, atau corrected."
             ),
             "risk_flags": (
                 "risk_flags bersifat advisory. Jangan membuat approved=false "
@@ -179,7 +179,8 @@ def factcheck_input(
             ),
             "corrected": (
                 "Pakai corrected jika klaim perlu versi yang lebih akurat; tulis "
-                "versi benar di note."
+                "versi benar di note. Item corrected harus diperbaiki sebelum "
+                "produksi."
             ),
         },
     }
@@ -356,16 +357,19 @@ def factcheck_revision_input(
 ) -> dict[str, Any]:
     must_fix: list[dict[str, Any]] = []
     for item in report.blocking_items:
+        if item.note:
+            required_fix = item.note
+        elif item.verdict == "needs_context":
+            required_fix = "Tambahkan konteks yang membuat klaim ini akurat."
+        elif item.verdict == "corrected":
+            required_fix = "Terapkan versi klaim yang benar dari laporan fact-check."
+        else:
+            required_fix = "Ganti dengan fakta yang didukung riset atau hapus klaim ini."
         must_fix.append(
             {
                 "claim": item.claim,
                 "verdict": item.verdict,
-                "required_fix": item.note
-                or (
-                    "Tambahkan konteks yang membuat klaim ini akurat."
-                    if item.verdict == "needs_context"
-                    else "Ganti dengan fakta yang didukung riset atau hapus klaim ini."
-                ),
+                "required_fix": required_fix,
                 "source": item.source,
             }
         )
@@ -421,8 +425,8 @@ def factcheck_revision_input(
                 "Wajib: (1) selesaikan setiap must_fix; (2) pertahankan jumlah "
                 "adegan dan 280-310 kata; (3) untuk needs_context, tambahkan "
                 "kualifikasi dari note atau research_facts tanpa menghapus "
-                "adegan; (4) untuk unsupported, ganti klaim dengan fakta dari "
-                "research_facts atau hapus kalimat klaim itu; (5) jangan "
+                "adegan; (4) untuk unsupported atau corrected, ganti klaim dengan "
+                "fakta dari research_facts atau versi benar dari note; (5) jangan "
                 "menambahkan fakta baru di luar research_facts; (6) jika "
                 "risk_flags meminta konteks, tambahkan konteks itu juga."
             ),
