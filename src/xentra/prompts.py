@@ -1,0 +1,351 @@
+"""Prompt construction and token-lean projections between roles.
+
+Each downstream role receives only the slice of upstream data it needs. This is
+the main defence against Azure OpenAI TPM 429s: the full ProductionBundle is
+never sent back through the model.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from .roles import RoleSpec, load_role_sop
+from .schemas import (
+    ContentBrief,
+    FactCheckReport,
+    ProductionBundle,
+    ResearchDossier,
+    ScriptDraft,
+    Storyboard,
+    word_count,
+)
+
+GLOBAL_RULES = """
+- Bahasa Indonesia natural, conversational, tidak menggurui.
+- 100% tanpa maskot, tanpa karakter kartun, tanpa cio_intro.
+- Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
+- Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
+- Target 110-120 detik, 15-18 adegan, 280-310 kata, 1080x1920, 60 FPS.
+- Fakta harus spesifik dan bisa dipertanggungjawabkan. Jangan mengarang sumber.
+- Output hanya JSON sesuai kontrak. Jangan menulis kode, markdown, atau komentar.
+""".strip()
+
+
+def format_spec() -> dict[str, Any]:
+    return {
+        "language": "id-ID",
+        "resolution": [1080, 1920],
+        "fps": 60,
+        "duration_seconds": [110, 120],
+        "total_frames": [6600, 7200],
+        "scene_count": [15, 18],
+        "word_count": [280, 310],
+        "mascot": False,
+        "intro_scene": False,
+    }
+
+
+def build_system_prompt(role: RoleSpec, employees_dir: Path | str) -> str:
+    sop = load_role_sop(role, employees_dir)
+    schema = json.dumps(
+        role.output_model.model_json_schema(),
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return (
+        f"{sop}\n\n"
+        f"=== XENTRA 2.0 GLOBAL RULES ===\n{GLOBAL_RULES}\n\n"
+        f"=== OUTPUT CONTRACT: {role.output_model.__name__} ===\n"
+        f"{schema}"
+    )
+
+
+def build_user_prompt(payload: dict[str, Any] | list[Any] | str) -> str:
+    if isinstance(payload, str):
+        return payload
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+def build_repair_prompt(raw: str, error_summary: str) -> str:
+    return (
+        "Perbaiki JSON berikut agar lolos kontrak. Kembalikan JSON lengkap, "
+        "bukan diff.\n\nERRORS:\n"
+        f"{error_summary}\n\nPREVIOUS JSON:\n{raw}"
+    )
+
+
+def brief_payload(brief: ContentBrief) -> dict[str, Any]:
+    return {
+        "topic": brief.topic,
+        "angle": brief.angle,
+        "target_audience": brief.target_audience,
+        "core_promise": brief.core_promise,
+        "tone": brief.tone,
+        "hook_direction": brief.hook_direction,
+        "must_include": brief.must_include,
+        "must_avoid": brief.must_avoid,
+        "content_pillars": brief.content_pillars,
+        "format": format_spec(),
+    }
+
+
+def research_input(brief: ContentBrief) -> dict[str, Any]:
+    return {"brief": brief_payload(brief), "format": format_spec()}
+
+
+def script_input(brief: ContentBrief, research: ResearchDossier) -> dict[str, Any]:
+    return {
+        "brief": brief_payload(brief),
+        "research": {
+            "thesis": research.thesis,
+            "surprising_insight": research.surprising_insight,
+            "facts": [
+                {
+                    "claim": fact.claim,
+                    "explanation": fact.explanation,
+                    "confidence": fact.confidence,
+                }
+                for fact in research.facts
+            ],
+            "stats": [
+                {
+                    "value": stat.value,
+                    "label": stat.label,
+                    "context": stat.context,
+                }
+                for stat in research.stats
+            ],
+            "misconceptions": [
+                {"myth": item.myth, "reality": item.reality}
+                for item in research.misconceptions
+            ],
+            "hook_angles": research.hook_angles,
+        },
+        "format": format_spec(),
+    }
+
+
+def factcheck_input(
+    script: ScriptDraft, research: ResearchDossier
+) -> dict[str, Any]:
+    return {
+        "script": {
+            "title": script.title,
+            "hook": script.hook,
+            "scenes": [
+                {"index": scene.index, "narration": scene.narration}
+                for scene in script.scenes
+            ],
+            "closing_question": script.closing_question,
+        },
+        "research": {
+            "facts": [
+                {
+                    "claim": fact.claim,
+                    "explanation": fact.explanation,
+                    "source_name": fact.source_name,
+                    "source_url": fact.source_url,
+                    "confidence": fact.confidence,
+                }
+                for fact in research.facts
+            ],
+            "stats": [
+                {"value": stat.value, "label": stat.label, "context": stat.context}
+                for stat in research.stats
+            ],
+            "sources": research.sources,
+        },
+    }
+
+
+def storyboard_input(
+    script: ScriptDraft, research: ResearchDossier
+) -> dict[str, Any]:
+    return {
+        "title": script.title,
+        "hook": script.hook,
+        "scenes": [
+            {
+                "index": scene.index,
+                "narration": scene.narration,
+                "purpose": scene.purpose,
+            }
+            for scene in script.scenes
+        ],
+        "closing_question": script.closing_question,
+        "available_stats": [
+            {
+                "value": stat.value,
+                "label": stat.label,
+                "context": stat.context,
+            }
+            for stat in research.stats
+        ],
+        "misconceptions": [
+            {"myth": item.myth, "reality": item.reality}
+            for item in research.misconceptions
+        ],
+        "key_facts": [fact.claim for fact in research.facts[:8]],
+        "format": format_spec(),
+    }
+
+
+def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
+    return {
+        "topic": topic,
+        "scenes": [
+            {
+                "index": scene.index,
+                "scene_template": scene.scene_template.value,
+                "headline": scene.headline,
+                "subheadline": scene.subheadline,
+                "visual_intent": scene.visual_intent,
+            }
+            for scene in storyboard.scenes
+        ],
+        "style_brief": {
+            "format": "vertical 1080x1920",
+            "mood": "cinematic 2.5D, premium, high contrast, tidak ramai",
+            "no_mascot": True,
+            "icon_allowlist_only": True,
+        },
+    }
+
+
+def sound_input(storyboard: Storyboard) -> dict[str, Any]:
+    return {
+        "total_estimated_seconds": round(
+            sum(scene.estimated_seconds for scene in storyboard.scenes), 2
+        ),
+        "scenes": [
+            {
+                "index": scene.index,
+                "scene_template": scene.scene_template.value,
+                "estimated_seconds": scene.estimated_seconds,
+                "transition_in": scene.transition_in.value,
+                "transition_out": scene.transition_out.value,
+            }
+            for scene in storyboard.scenes
+        ],
+    }
+
+
+def voice_input(script: ScriptDraft) -> dict[str, Any]:
+    return {
+        "title": script.title,
+        "scenes": [
+            {"index": scene.index, "narration": scene.narration}
+            for scene in script.scenes
+        ],
+        "closing_question": script.closing_question,
+        "voice": "id-ID-ArdiNeural",
+    }
+
+
+def qa_input(bundle: ProductionBundle, issues: list[str]) -> dict[str, Any]:
+    template_counts: dict[str, int] = {}
+    for scene in bundle.scenes:
+        key = scene.scene_template.value
+        template_counts[key] = template_counts.get(key, 0) + 1
+
+    return {
+        "meta": bundle.meta.model_dump(mode="json"),
+        "issues_from_normalizer": issues,
+        "template_counts": template_counts,
+        "scenes": [
+            {
+                "index": scene.index,
+                "scene_template": scene.scene_template.value,
+                "duration_in_frames": scene.duration_in_frames,
+                "word_count": word_count(scene.narration),
+                "word_timestamps": len(scene.words),
+                "headline": scene.headline,
+            }
+            for scene in bundle.scenes
+        ],
+        "first_narration": bundle.scenes[0].narration,
+        "last_narration": bundle.scenes[-1].narration,
+        "social": {
+            "youtube_title": bundle.social.youtube_shorts.title,
+            "tiktok_caption": bundle.social.tiktok.caption,
+            "hashtags": bundle.social.tiktok.hashtags,
+        },
+    }
+
+
+def social_input(
+    brief: ContentBrief,
+    research: ResearchDossier,
+    script: ScriptDraft,
+) -> dict[str, Any]:
+    return {
+        "topic": brief.topic,
+        "target_audience": brief.target_audience,
+        "tone": brief.tone,
+        "title": script.title,
+        "hook": script.hook,
+        "key_facts": [fact.claim for fact in research.facts[:5]],
+        "stats": [
+            {"value": stat.value, "label": stat.label}
+            for stat in research.stats[:3]
+        ],
+        "closing_question": script.closing_question,
+        "platforms": ["youtube_shorts", "tiktok", "instagram_reels"],
+    }
+
+
+def script_revision_input(
+    script: ScriptDraft,
+    feedback: str,
+    *,
+    current_seconds: float | None = None,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "previous_script": {
+            "title": script.title,
+            "hook": script.hook,
+            "scenes": [
+                {"index": scene.index, "narration": scene.narration}
+                for scene in script.scenes
+            ],
+            "closing_question": script.closing_question,
+        },
+        "feedback": feedback,
+        "format": format_spec(),
+    }
+    if current_seconds is not None:
+        payload["current_estimated_seconds"] = round(current_seconds, 2)
+    return payload
+
+
+def factcheck_revision_input(
+    script: ScriptDraft, report: FactCheckReport
+) -> dict[str, Any]:
+    return {
+        "previous_script": {
+            "title": script.title,
+            "hook": script.hook,
+            "scenes": [
+                {"index": scene.index, "narration": scene.narration}
+                for scene in script.scenes
+            ],
+            "closing_question": script.closing_question,
+        },
+        "fact_check": {
+            "approved": report.approved,
+            "items": [
+                {
+                    "claim": item.claim,
+                    "verdict": item.verdict,
+                    "note": item.note,
+                }
+                for item in report.items
+            ],
+            "corrected_claims": report.corrected_claims,
+            "risk_flags": report.risk_flags,
+            "reviewer_note": report.reviewer_note,
+        },
+        "format": format_spec(),
+    }

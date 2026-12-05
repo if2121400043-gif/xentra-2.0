@@ -1,0 +1,98 @@
+name: Produce Xentra Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topik video (contoh: Fakta tidur yang jarang disadari)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xentra-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    name: Generate, render, and verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
+      AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_API_VERSION: ${{ vars.AZURE_OPENAI_API_VERSION || '2024-12-01-preview' }}
+      AZURE_OPENAI_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT || 'gpt-4.1-mini' }}
+      AZURE_OPENAI_FALLBACK_DEPLOYMENT: ${{ vars.AZURE_OPENAI_FALLBACK_DEPLOYMENT || 'gpt-4o-mini' }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION || 'southeastasia' }}
+      VIDEO_TOPIC: ${{ inputs.topic }}
+      XENTRA_OUTPUT_DIR: output
+      XENTRA_RUNS_DIR: runs
+      REMOTION_CONCURRENCY: "2"
+      REMOTION_CRF: "18"
+      FFMPEG_BIN: ffmpeg
+      FFPROBE_BIN: ffprobe
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: remotion_project/package-lock.json
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Install Remotion dependencies
+        working-directory: remotion_project
+        run: npm ci
+
+      - name: Run Python tests
+        run: python -m pytest
+
+      - name: Type-check Remotion
+        working-directory: remotion_project
+        run: npx tsc --noEmit
+
+      - name: Produce video
+        run: python -m xentra --topic "$VIDEO_TOPIC" --log-level INFO
+
+      - name: Verify end-to-end output
+        run: python scripts/verify_e2e.py --ffprobe-bin ffprobe
+
+      - name: Upload video package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xentra-video-${{ github.run_id }}
+          path: |
+            output/final_video.mp4
+            output/social_metadata.json
+            output/production_bundle.json
+            output/qa_report.json
+            output/run_summary.json
+          if-no-files-found: warn
+          retention-days: 14

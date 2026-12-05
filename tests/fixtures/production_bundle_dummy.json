@@ -1,0 +1,3223 @@
+{
+  "meta": {
+    "schema_version": "2.0.0",
+    "pipeline_version": "2.0.0",
+    "topic": "Fakta tidur yang jarang disadari",
+    "title": "Tidurmu Menentukan Harimu",
+    "slug": "tidurmu-menentukan-harimu",
+    "language": "id-ID",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "total_duration_in_frames": 6600,
+    "total_duration_seconds": 110.0,
+    "scene_count": 16,
+    "word_count": 288,
+    "generated_at": "2026-12-04T20:20:35.530552Z"
+  },
+  "render": {
+    "composition_id": "XentraShort",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "crf": 18
+  },
+  "theme": {
+    "background": "#070B18",
+    "surface": "#101827",
+    "primary": "#6366F1",
+    "secondary": "#22D3EE",
+    "accent": "#F59E0B",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "success": "#34D399",
+    "gradient_start": "#0B1024",
+    "gradient_end": "#1E1B4B",
+    "font_family": "Plus Jakarta Sans"
+  },
+  "layout": {
+    "safe_area_top": 170,
+    "safe_area_bottom": 300,
+    "side_padding": 64
+  },
+  "subtitle": {
+    "active_color": "#FDE047",
+    "inactive_color": "#F8FAFC",
+    "stroke_color": "#020617",
+    "panel_color": "#020617B3",
+    "font_size": 54,
+    "max_words_per_line": 4,
+    "bottom_offset": 300
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "index": 1,
+      "scene_template": "hook_kinetic",
+      "start_frame": 0,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Tidurmu Menentukan Harimu",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Moon",
+      "accent_color": "#22D3EE",
+      "background_variant": "grid",
+      "transition_in": "slide_left",
+      "transition_out": "slide_up",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "index": 2,
+      "scene_template": "hero_spotlight",
+      "start_frame": 412,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 02",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Brain",
+      "accent_color": "#A78BFA",
+      "background_variant": "orb",
+      "transition_in": "slide_up",
+      "transition_out": "zoom",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "index": 3,
+      "scene_template": "data_counter",
+      "start_frame": 824,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 03",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Gauge",
+      "accent_color": "#34D399",
+      "background_variant": "particles",
+      "transition_in": "zoom",
+      "transition_out": "wipe",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "73%",
+        "label": "Responden merasa lebih fokus",
+        "caption": "Ilustrasi data untuk dummy bundle",
+        "bars": [
+          {
+            "label": "Fokus",
+            "value": 73.0,
+            "display_value": "73%"
+          },
+          {
+            "label": "Memori",
+            "value": 64.0,
+            "display_value": "64%"
+          },
+          {
+            "label": "Mood",
+            "value": 82.0,
+            "display_value": "82%"
+          }
+        ]
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "ding",
+          "frame": 90,
+          "volume": 0.35
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "index": 4,
+      "scene_template": "split_compare",
+      "start_frame": 1236,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 04",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Scale",
+      "accent_color": "#F59E0B",
+      "background_variant": "waves",
+      "transition_in": "wipe",
+      "transition_out": "fade",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "MITOS",
+          "title": "Tidur 4 jam cukup",
+          "points": [
+            "Terlihat produktif",
+            "Tidak butuh istirahat"
+          ]
+        },
+        "right": {
+          "label": "FAKTA",
+          "title": "7-9 jam dibutuhkan",
+          "points": [
+            "Memori lebih tajam",
+            "Mood lebih stabil"
+          ]
+        },
+        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "index": 5,
+      "scene_template": "process_flow",
+      "start_frame": 1648,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 05",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Clock",
+      "accent_color": "#22D3EE",
+      "background_variant": "nebula",
+      "transition_in": "fade",
+      "transition_out": "slide_left",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": [
+          {
+            "title": "Bangun rutinitas",
+            "description": "Tidur dan bangun di jam yang sama.",
+            "icon": "Clock"
+          },
+          {
+            "title": "Redupkan lampu",
+            "description": "Beri sinyal bahwa hari sudah selesai.",
+            "icon": "Moon"
+          },
+          {
+            "title": "Jauhi layar",
+            "description": "Beri otak waktu untuk melambat.",
+            "icon": "Smartphone"
+          }
+        ]
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "index": 6,
+      "scene_template": "callout_quote",
+      "start_frame": 2060,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 06",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Lightbulb",
+      "accent_color": "#A78BFA",
+      "background_variant": "spotlight",
+      "transition_in": "slide_left",
+      "transition_out": "slide_up",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "Otak membersihkan sampah metabolik saat kita tidur.",
+        "attribution": "Ilustrasi neuroscience",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "pop",
+          "frame": 60,
+          "volume": 0.3
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "index": 7,
+      "scene_template": "hero_spotlight",
+      "start_frame": 2472,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 07",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "HeartPulse",
+      "accent_color": "#34D399",
+      "background_variant": "aurora",
+      "transition_in": "slide_up",
+      "transition_out": "zoom",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "index": 8,
+      "scene_template": "data_counter",
+      "start_frame": 2884,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 08",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Activity",
+      "accent_color": "#F59E0B",
+      "background_variant": "grid",
+      "transition_in": "zoom",
+      "transition_out": "wipe",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "73%",
+        "label": "Responden merasa lebih fokus",
+        "caption": "Ilustrasi data untuk dummy bundle",
+        "bars": [
+          {
+            "label": "Fokus",
+            "value": 73.0,
+            "display_value": "73%"
+          },
+          {
+            "label": "Memori",
+            "value": 64.0,
+            "display_value": "64%"
+          },
+          {
+            "label": "Mood",
+            "value": 82.0,
+            "display_value": "82%"
+          }
+        ]
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "ding",
+          "frame": 90,
+          "volume": 0.35
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "index": 9,
+      "scene_template": "split_compare",
+      "start_frame": 3296,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 09",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "ShieldCheck",
+      "accent_color": "#22D3EE",
+      "background_variant": "orb",
+      "transition_in": "wipe",
+      "transition_out": "fade",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "MITOS",
+          "title": "Tidur 4 jam cukup",
+          "points": [
+            "Terlihat produktif",
+            "Tidak butuh istirahat"
+          ]
+        },
+        "right": {
+          "label": "FAKTA",
+          "title": "7-9 jam dibutuhkan",
+          "points": [
+            "Memori lebih tajam",
+            "Mood lebih stabil"
+          ]
+        },
+        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_10",
+      "index": 10,
+      "scene_template": "process_flow",
+      "start_frame": 3708,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 10",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Timer",
+      "accent_color": "#A78BFA",
+      "background_variant": "particles",
+      "transition_in": "fade",
+      "transition_out": "slide_left",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": [
+          {
+            "title": "Bangun rutinitas",
+            "description": "Tidur dan bangun di jam yang sama.",
+            "icon": "Clock"
+          },
+          {
+            "title": "Redupkan lampu",
+            "description": "Beri sinyal bahwa hari sudah selesai.",
+            "icon": "Moon"
+          },
+          {
+            "title": "Jauhi layar",
+            "description": "Beri otak waktu untuk melambat.",
+            "icon": "Smartphone"
+          }
+        ]
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_11",
+      "index": 11,
+      "scene_template": "callout_quote",
+      "start_frame": 4120,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 11",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Sparkles",
+      "accent_color": "#34D399",
+      "background_variant": "waves",
+      "transition_in": "slide_left",
+      "transition_out": "slide_up",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "Otak membersihkan sampah metabolik saat kita tidur.",
+        "attribution": "Ilustrasi neuroscience",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "pop",
+          "frame": 60,
+          "volume": 0.3
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_12",
+      "index": 12,
+      "scene_template": "hero_spotlight",
+      "start_frame": 4532,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 12",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "BookOpen",
+      "accent_color": "#F59E0B",
+      "background_variant": "nebula",
+      "transition_in": "slide_up",
+      "transition_out": "zoom",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_13",
+      "index": 13,
+      "scene_template": "data_counter",
+      "start_frame": 4944,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 13",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "TrendingUp",
+      "accent_color": "#22D3EE",
+      "background_variant": "spotlight",
+      "transition_in": "zoom",
+      "transition_out": "wipe",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "73%",
+        "label": "Responden merasa lebih fokus",
+        "caption": "Ilustrasi data untuk dummy bundle",
+        "bars": [
+          {
+            "label": "Fokus",
+            "value": 73.0,
+            "display_value": "73%"
+          },
+          {
+            "label": "Memori",
+            "value": 64.0,
+            "display_value": "64%"
+          },
+          {
+            "label": "Mood",
+            "value": 82.0,
+            "display_value": "82%"
+          }
+        ]
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "ding",
+          "frame": 90,
+          "volume": 0.35
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_14",
+      "index": 14,
+      "scene_template": "split_compare",
+      "start_frame": 5356,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 14",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Coffee",
+      "accent_color": "#A78BFA",
+      "background_variant": "aurora",
+      "transition_in": "wipe",
+      "transition_out": "fade",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "MITOS",
+          "title": "Tidur 4 jam cukup",
+          "points": [
+            "Terlihat produktif",
+            "Tidak butuh istirahat"
+          ]
+        },
+        "right": {
+          "label": "FAKTA",
+          "title": "7-9 jam dibutuhkan",
+          "points": [
+            "Memori lebih tajam",
+            "Mood lebih stabil"
+          ]
+        },
+        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_15",
+      "index": 15,
+      "scene_template": "process_flow",
+      "start_frame": 5768,
+      "duration_in_frames": 412,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Fakta Tidur 15",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "Sun",
+      "accent_color": "#34D399",
+      "background_variant": "grid",
+      "transition_in": "fade",
+      "transition_out": "slide_left",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": [
+          {
+            "title": "Bangun rutinitas",
+            "description": "Tidur dan bangun di jam yang sama.",
+            "icon": "Clock"
+          },
+          {
+            "title": "Redupkan lampu",
+            "description": "Beri sinyal bahwa hari sudah selesai.",
+            "icon": "Moon"
+          },
+          {
+            "title": "Jauhi layar",
+            "description": "Beri otak waktu untuk melambat.",
+            "icon": "Smartphone"
+          }
+        ]
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "",
+        "prompt": "",
+        "keywords": []
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 383,
+          "start_frame": 0,
+          "end_frame": 22
+        },
+        {
+          "word": "yang",
+          "start_ms": 383,
+          "end_ms": 767,
+          "start_frame": 23,
+          "end_frame": 45
+        },
+        {
+          "word": "cukup",
+          "start_ms": 767,
+          "end_ms": 1150,
+          "start_frame": 46,
+          "end_frame": 68
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1150,
+          "end_ms": 1533,
+          "start_frame": 69,
+          "end_frame": 91
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1533,
+          "end_ms": 1917,
+          "start_frame": 92,
+          "end_frame": 114
+        },
+        {
+          "word": "otak",
+          "start_ms": 1917,
+          "end_ms": 2300,
+          "start_frame": 115,
+          "end_frame": 137
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2300,
+          "end_ms": 2683,
+          "start_frame": 138,
+          "end_frame": 160
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2683,
+          "end_ms": 3067,
+          "start_frame": 161,
+          "end_frame": 183
+        },
+        {
+          "word": "dan",
+          "start_ms": 3067,
+          "end_ms": 3450,
+          "start_frame": 184,
+          "end_frame": 206
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3450,
+          "end_ms": 3833,
+          "start_frame": 207,
+          "end_frame": 229
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3833,
+          "end_ms": 4217,
+          "start_frame": 230,
+          "end_frame": 252
+        },
+        {
+          "word": "hati",
+          "start_ms": 4217,
+          "end_ms": 4600,
+          "start_frame": 253,
+          "end_frame": 275
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4600,
+          "end_ms": 4983,
+          "start_frame": 276,
+          "end_frame": 298
+        },
+        {
+          "word": "lebih",
+          "start_ms": 4983,
+          "end_ms": 5367,
+          "start_frame": 299,
+          "end_frame": 321
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5367,
+          "end_ms": 5750,
+          "start_frame": 322,
+          "end_frame": 344
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5750,
+          "end_ms": 6133,
+          "start_frame": 345,
+          "end_frame": 367
+        },
+        {
+          "word": "hari",
+          "start_ms": 6133,
+          "end_ms": 6500,
+          "start_frame": 368,
+          "end_frame": 389
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6500,
+          "end_ms": 6867,
+          "start_frame": 390,
+          "end_frame": 411
+        }
+      ]
+    },
+    {
+      "id": "scene_16",
+      "index": 16,
+      "scene_template": "discussion_cta",
+      "start_frame": 6180,
+      "duration_in_frames": 420,
+      "narration": "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga suasana hati tetap lebih stabil setiap hari baik.",
+      "headline": "Jam Berapa Kamu Tidur?",
+      "subheadline": "Kebiasaan kecil, dampak besar.",
+      "icon": "MessageCircle",
+      "accent_color": "#F59E0B",
+      "background_variant": "orb",
+      "transition_in": "slide_left",
+      "transition_out": "slide_up",
+      "bullets": [
+        "Memori lebih tajam",
+        "Mood lebih stabil"
+      ],
+      "stat": {
+        "value": "",
+        "label": "",
+        "caption": "",
+        "bars": []
+      },
+      "comparison": {
+        "left": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "right": {
+          "label": "",
+          "title": "",
+          "points": []
+        },
+        "verdict": ""
+      },
+      "process": {
+        "steps": []
+      },
+      "quote": {
+        "text": "",
+        "attribution": "",
+        "stamp": "FAKTA"
+      },
+      "cta": {
+        "question": "Menurutmu, jam berapa waktu tidur terbaik?",
+        "prompt": "Tulis jawabanmu di komentar.",
+        "keywords": [
+          "tidur",
+          "kesehatan",
+          "kebiasaan"
+        ]
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "frame": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "impact",
+          "frame": 30,
+          "volume": 0.35
+        }
+      ],
+      "words": [
+        {
+          "word": "Tidur",
+          "start_ms": 0,
+          "end_ms": 400,
+          "start_frame": 0,
+          "end_frame": 23
+        },
+        {
+          "word": "yang",
+          "start_ms": 400,
+          "end_ms": 800,
+          "start_frame": 24,
+          "end_frame": 47
+        },
+        {
+          "word": "cukup",
+          "start_ms": 800,
+          "end_ms": 1200,
+          "start_frame": 48,
+          "end_frame": 71
+        },
+        {
+          "word": "ternyata",
+          "start_ms": 1200,
+          "end_ms": 1600,
+          "start_frame": 72,
+          "end_frame": 95
+        },
+        {
+          "word": "membantu",
+          "start_ms": 1600,
+          "end_ms": 2000,
+          "start_frame": 96,
+          "end_frame": 119
+        },
+        {
+          "word": "otak",
+          "start_ms": 2000,
+          "end_ms": 2400,
+          "start_frame": 120,
+          "end_frame": 143
+        },
+        {
+          "word": "menyimpan",
+          "start_ms": 2400,
+          "end_ms": 2783,
+          "start_frame": 144,
+          "end_frame": 166
+        },
+        {
+          "word": "ingatan",
+          "start_ms": 2783,
+          "end_ms": 3167,
+          "start_frame": 167,
+          "end_frame": 189
+        },
+        {
+          "word": "dan",
+          "start_ms": 3167,
+          "end_ms": 3550,
+          "start_frame": 190,
+          "end_frame": 212
+        },
+        {
+          "word": "menjaga",
+          "start_ms": 3550,
+          "end_ms": 3933,
+          "start_frame": 213,
+          "end_frame": 235
+        },
+        {
+          "word": "suasana",
+          "start_ms": 3933,
+          "end_ms": 4317,
+          "start_frame": 236,
+          "end_frame": 258
+        },
+        {
+          "word": "hati",
+          "start_ms": 4317,
+          "end_ms": 4700,
+          "start_frame": 259,
+          "end_frame": 281
+        },
+        {
+          "word": "tetap",
+          "start_ms": 4700,
+          "end_ms": 5083,
+          "start_frame": 282,
+          "end_frame": 304
+        },
+        {
+          "word": "lebih",
+          "start_ms": 5083,
+          "end_ms": 5467,
+          "start_frame": 305,
+          "end_frame": 327
+        },
+        {
+          "word": "stabil",
+          "start_ms": 5467,
+          "end_ms": 5850,
+          "start_frame": 328,
+          "end_frame": 350
+        },
+        {
+          "word": "setiap",
+          "start_ms": 5850,
+          "end_ms": 6233,
+          "start_frame": 351,
+          "end_frame": 373
+        },
+        {
+          "word": "hari",
+          "start_ms": 6233,
+          "end_ms": 6617,
+          "start_frame": 374,
+          "end_frame": 396
+        },
+        {
+          "word": "baik.",
+          "start_ms": 6617,
+          "end_ms": 7000,
+          "start_frame": 397,
+          "end_frame": 419
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover_src": "audio/voiceover.wav",
+    "voiceover_volume": 1.0,
+    "bgm_src": "bgm/curious.wav",
+    "bgm_volume": 0.18,
+    "bgm_ducked_volume": 0.06,
+    "duck_fade_frames": 18,
+    "duration_ms": 110000
+  },
+  "social": {
+    "youtube_shorts": {
+      "title": "Tidurmu Menentukan Harimu",
+      "caption": "Ternyata tidur bukan cuma soal lelah. Simak sampai habis.",
+      "hashtags": [
+        "#tidur",
+        "#kesehatan",
+        "#fakta",
+        "#edukasi",
+        "#otak"
+      ]
+    },
+    "tiktok": {
+      "title": "Fakta tidur",
+      "caption": "Jam berapa kamu tidur semalam? Jawab di komentar.",
+      "hashtags": [
+        "#tidur",
+        "#faktaunik",
+        "#kesehatan",
+        "#edukasi"
+      ]
+    },
+    "instagram_reels": {
+      "title": "Fakta tidur",
+      "caption": "Kebiasaan kecil yang menentukan harimu.",
+      "hashtags": [
+        "#tidur",
+        "#wellness",
+        "#fakta",
+        "#edukasi"
+      ]
+    },
+    "thumbnail_text": "Tidurmu Menentukan Harimu",
+    "pinned_comment": "Menurutmu, jam berapa waktu tidur terbaik?"
+  }
+}

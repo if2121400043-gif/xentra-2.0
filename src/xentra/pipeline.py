@@ -1,0 +1,595 @@
+"""End-to-end orchestration for Xentra 2.0."""
+
+from __future__ import annotations
+
+import logging
+import shutil
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from . import prompts
+from .bundle_builder import BundleBuildError, BundleInputs, build_bundle
+from .config import Settings
+from .llm_client import AzureLLMClient, LLMResult
+from .normalizer import (
+    NormalizationError,
+    normalization_issues,
+    normalize_bundle,
+)
+from .roles import get_role
+from .schemas import (
+    FPS,
+    MAX_TOTAL_FRAMES,
+    MAX_VOICEOVER_FRAMES,
+    MAX_WORDS,
+    MIN_TOTAL_FRAMES,
+    MIN_WORDS,
+    ContentBrief,
+    FactCheckReport,
+    ProductionBundle,
+    QACheck,
+    QAReport,
+    ResearchDossier,
+    ScriptDraft,
+    SocialMetadata,
+    SoundDesignPlan,
+    Storyboard,
+    VisualDesignPlan,
+    VoicePlan,
+)
+from .tts_azure import (
+    AzureSpeechSynthesizer,
+    SpeechResult,
+    TTSDurationError,
+    synthesize_with_revision,
+)
+from .utils import (
+    make_run_id,
+    read_json,
+    utc_now_iso,
+    write_json,
+    write_silence_wav,
+)
+from .utils.text import slugify
+
+logger = logging.getLogger(__name__)
+
+
+class PipelineError(RuntimeError):
+    """Raised when a production run cannot complete safely."""
+
+
+@dataclass(frozen=True, slots=True)
+class PipelineResult:
+    run_id: str
+    run_dir: Path
+    bundle: ProductionBundle
+    bundle_path: Path
+    social_path: Path
+    qa_report: QAReport
+    video_path: Path | None
+    dry_run: bool
+
+    def summary(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "dry_run": self.dry_run,
+            "topic": self.bundle.meta.topic,
+            "title": self.bundle.meta.title,
+            "duration_seconds": self.bundle.meta.total_duration_seconds,
+            "total_frames": self.bundle.meta.total_duration_in_frames,
+            "scenes": self.bundle.meta.scene_count,
+            "words": self.bundle.meta.word_count,
+            "qa_approved": self.qa_report.approved,
+            "bundle_path": str(self.bundle_path),
+            "social_path": str(self.social_path),
+            "video_path": str(self.video_path) if self.video_path else None,
+            "run_dir": str(self.run_dir),
+        }
+
+
+class Pipeline:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        llm: AzureLLMClient | None = None,
+        tts: AzureSpeechSynthesizer | None = None,
+    ) -> None:
+        self.settings = settings
+        self.llm = llm or AzureLLMClient(settings)
+        self.tts = tts or AzureSpeechSynthesizer(settings)
+        self._system_prompts: dict[str, str] = {}
+
+    def run(
+        self,
+        topic: str | None = None,
+        *,
+        dry_run: bool | None = None,
+        skip_render: bool | None = None,
+    ) -> PipelineResult:
+        dry_run = self.settings.dry_run if dry_run is None else dry_run
+        skip_render = self.settings.skip_render if skip_render is None else skip_render
+        selected_topic = (topic or self.settings.video_topic).strip()
+
+        if dry_run:
+            selected_topic = selected_topic or "Fakta tidur yang jarang disadari"
+        elif not selected_topic:
+            raise PipelineError("a topic is required (--topic or VIDEO_TOPIC)")
+
+        self.settings.ensure_directories()
+        run_id = make_run_id(selected_topic)
+        run_dir = self.settings.runs_dir / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+
+        if dry_run:
+            return self._run_dry(run_id, run_dir, selected_topic, skip_render)
+
+        self.settings.require_azure()
+        logger.info("Starting Xentra run %s for topic %r", run_id, selected_topic)
+
+        brief = self._role(
+            run_dir,
+            "cio",
+            {"topic": selected_topic, "format": prompts.format_spec()},
+            ContentBrief,
+        )
+        research = self._role(
+            run_dir,
+            "researcher",
+            prompts.research_input(brief),
+            ResearchDossier,
+        )
+        script = self._role(
+            run_dir,
+            "scriptwriter",
+            prompts.script_input(brief, research),
+            ScriptDraft,
+        )
+        factcheck = self._role(
+            run_dir,
+            "factchecker",
+            prompts.factcheck_input(script, research),
+            FactCheckReport,
+        )
+
+        script = self._resolve_factcheck(run_dir, script, research, factcheck)
+        voice = self._role(
+            run_dir,
+            "voice",
+            prompts.voice_input(script),
+            VoicePlan,
+        )
+
+        state: dict[str, ScriptDraft | VoicePlan] = {"script": script, "voice": voice}
+        voice_max_seconds = min(
+            float(self.settings.target_max_seconds),
+            MAX_VOICEOVER_FRAMES / FPS,
+        )
+
+        def revise(duration: float, attempt: int) -> tuple[ScriptDraft, VoicePlan]:
+            if duration < self.settings.target_min_seconds:
+                direction = "tambahkan kata atau satu ide pendek"
+            else:
+                direction = "pangkas kata tanpa menghilangkan fakta utama"
+            feedback = (
+                f"Narasi saat ini {duration:.1f} detik. Target {self.settings.target_min_seconds}-"
+                f"{voice_max_seconds:.1f} detik. {direction}. "
+                "Pertahankan jumlah adegan, urutan fakta, dan pertanyaan penutup."
+            )
+            revised_script = self._role(
+                run_dir,
+                "scriptwriter",
+                prompts.script_revision_input(
+                    state["script"],  # type: ignore[arg-type]
+                    feedback,
+                    current_seconds=duration,
+                ),
+                ScriptDraft,
+                artifact_name=f"script_revision_{attempt}",
+            )
+            revised_voice = self._role(
+                run_dir,
+                "voice",
+                prompts.voice_input(revised_script),
+                VoicePlan,
+                artifact_name=f"voice_revision_{attempt}",
+            )
+            state["script"] = revised_script
+            state["voice"] = revised_voice
+            return revised_script, revised_voice
+
+        try:
+            script, voice, speech = synthesize_with_revision(
+                self.settings,
+                script,
+                voice,
+                run_dir / "tts",
+                revision_fn=revise,
+                max_revisions=3,
+                target_min_seconds=self.settings.target_min_seconds,
+                target_max_seconds=self.settings.target_max_seconds,
+                hard_max_seconds=voice_max_seconds,
+                synthesizer=self.tts,
+            )
+        except TTSDurationError as exc:
+            raise PipelineError(str(exc)) from exc
+
+        storyboard = self._role(
+            run_dir,
+            "director",
+            prompts.storyboard_input(script, research),
+            Storyboard,
+        )
+        visual = self._role(
+            run_dir,
+            "visual",
+            prompts.visual_input(storyboard, selected_topic),
+            VisualDesignPlan,
+        )
+        sound = self._role(
+            run_dir,
+            "sound",
+            prompts.sound_input(storyboard),
+            SoundDesignPlan,
+        )
+        social = self._role(
+            run_dir,
+            "social",
+            prompts.social_input(brief, research, script),
+            SocialMetadata,
+        )
+
+        sound = self._ensure_sound_assets(sound)
+
+        try:
+            bundle = build_bundle(
+                BundleInputs(
+                    topic=selected_topic,
+                    brief=brief,
+                    research=research,
+                    script=script,
+                    storyboard=storyboard,
+                    visual=visual,
+                    sound=sound,
+                    voice=voice,
+                    speech=speech,
+                    social=social,
+                )
+            )
+        except (BundleBuildError, NormalizationError) as exc:
+            raise PipelineError(f"bundle assembly failed: {exc}") from exc
+
+        issues = normalization_issues(bundle)
+        qa = self._role(
+            run_dir,
+            "qa",
+            prompts.qa_input(bundle, issues),
+            QAReport,
+            artifact_name="qa_report",
+        )
+        if not qa.approved:
+            raise PipelineError(
+                "QA rejected the bundle: "
+                + "; ".join(qa.blocking_issues or ["no blocking issue text"])
+            )
+
+        return self._finalize(
+            run_id=run_id,
+            run_dir=run_dir,
+            bundle=bundle,
+            speech=speech,
+            qa=qa,
+            skip_render=skip_render,
+            dry_run=False,
+        )
+
+    def _resolve_factcheck(
+        self,
+        run_dir: Path,
+        script: ScriptDraft,
+        research: ResearchDossier,
+        report: FactCheckReport,
+    ) -> ScriptDraft:
+        current_script = script
+        current_report = report
+        for attempt in range(1, 3):
+            if current_report.approved:
+                return current_script
+            current_script = self._role(
+                run_dir,
+                "scriptwriter",
+                prompts.factcheck_revision_input(current_script, current_report),
+                ScriptDraft,
+                artifact_name=f"script_factcheck_revision_{attempt}",
+            )
+            current_report = self._role(
+                run_dir,
+                "factchecker",
+                prompts.factcheck_input(current_script, research),
+                FactCheckReport,
+                artifact_name=f"factcheck_revision_{attempt}",
+            )
+        if not current_report.approved:
+            raise PipelineError(
+                "fact check still rejected the script after 2 revisions: "
+                + "; ".join(current_report.risk_flags or ["no risk flags"])
+            )
+        return current_script
+
+    def _ensure_sound_assets(self, sound: SoundDesignPlan) -> SoundDesignPlan:
+        bgm_dir = self.settings.remotion_public_dir / "bgm"
+        sfx_dir = self.settings.remotion_public_dir / "sfx"
+
+        track = sound.bgm_track
+        if not (bgm_dir / track).exists():
+            fallback = "curious.wav"
+            logger.warning(
+                "BGM %s is missing; falling back to %s", track, fallback
+            )
+            sound = sound.model_copy(update={"bgm_track": fallback})
+
+        existing = {
+            path.stem
+            for path in sfx_dir.glob("*")
+            if path.suffix.lower() in {".wav", ".mp3"}
+        }
+        cues = [cue for cue in sound.sfx_cues if cue.sfx.value in existing]
+        if len(cues) != len(sound.sfx_cues):
+            logger.warning(
+                "Dropped %s SFX cues with missing assets",
+                len(sound.sfx_cues) - len(cues),
+            )
+        return sound.model_copy(update={"sfx_cues": cues})
+
+    def _role(
+        self,
+        run_dir: Path,
+        role_key: str,
+        payload: dict[str, Any] | str,
+        expected_type: type[Any],
+        *,
+        artifact_name: str | None = None,
+    ) -> Any:
+        spec = get_role(role_key)
+        if role_key not in self._system_prompts:
+            self._system_prompts[role_key] = prompts.build_system_prompt(
+                spec, self.settings.employees_dir
+            )
+
+        logger.info("Running %s", spec.display_name)
+        result: LLMResult[Any] = self.llm.complete_json(
+            system_prompt=self._system_prompts[role_key],
+            user_payload=payload,
+            schema=spec.output_model,
+            max_repairs=2,
+            max_output_tokens=spec.max_output_tokens,
+            temperature=spec.temperature,
+        )
+        if not isinstance(result.model, expected_type):
+            raise PipelineError(
+                f"{spec.display_name} returned {type(result.model).__name__}, "
+                f"expected {expected_type.__name__}"
+            )
+
+        artifact_dir = run_dir / "artifacts"
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        write_json(
+            artifact_dir / f"{artifact_name or role_key}.json",
+            result.model,
+        )
+        logger.info(
+            "%s finished in %s attempt(s), usage=%s",
+            spec.display_name,
+            result.attempts,
+            result.usage,
+        )
+        return result.model
+
+    def _run_dry(
+        self,
+        run_id: str,
+        run_dir: Path,
+        topic: str,
+        skip_render: bool,
+    ) -> PipelineResult:
+        fixture = self.settings.project_root / "tests" / "fixtures" / "production_bundle_dummy.json"
+        if not fixture.exists():
+            raise PipelineError(
+                f"dry-run fixture not found: {fixture}. "
+                "Run scripts/make_dummy_bundle.py first."
+            )
+        raw = read_json(fixture)
+        raw.setdefault("meta", {})["topic"] = topic
+        raw["meta"]["title"] = raw["meta"].get("title") or topic
+        raw["meta"]["slug"] = slugify(raw["meta"]["title"])
+        bundle = normalize_bundle(raw)
+
+        voiceover = self.settings.remotion_public_dir / "audio" / "voiceover.wav"
+        if not voiceover.exists():
+            write_silence_wav(voiceover, 110_000)
+            logger.info("Created silent dummy voiceover at %s", voiceover)
+
+        issues = normalization_issues(bundle)
+        qa = local_qa(bundle, issues)
+        return self._finalize(
+            run_id=run_id,
+            run_dir=run_dir,
+            bundle=bundle,
+            speech=None,
+            qa=qa,
+            skip_render=skip_render,
+            dry_run=True,
+        )
+
+    def _finalize(
+        self,
+        *,
+        run_id: str,
+        run_dir: Path,
+        bundle: ProductionBundle,
+        speech: SpeechResult | None,
+        qa: QAReport,
+        skip_render: bool,
+        dry_run: bool,
+    ) -> PipelineResult:
+        if speech is not None:
+            self._publish_voiceover(speech)
+
+        write_json(run_dir / "production_bundle.json", bundle)
+        write_json(self.settings.bundle_path, bundle)
+        write_json(run_dir / "qa_report.json", qa)
+        write_json(run_dir / "social_metadata.json", bundle.social)
+
+        self.settings.output_dir.mkdir(parents=True, exist_ok=True)
+        social_path = write_json(
+            self.settings.output_dir / "social_metadata.json",
+            bundle.social,
+        )
+        write_json(self.settings.output_dir / "production_bundle.json", bundle)
+        write_json(self.settings.output_dir / "qa_report.json", qa)
+
+        video_path: Path | None = None
+        if not skip_render:
+            video_path = self.settings.output_dir / "final_video.mp4"
+            self._render(video_path)
+
+        summary = {
+            "run_id": run_id,
+            "finished_at": utc_now_iso(),
+            "dry_run": dry_run,
+            "topic": bundle.meta.topic,
+            "title": bundle.meta.title,
+            "duration_seconds": bundle.meta.total_duration_seconds,
+            "total_frames": bundle.meta.total_duration_in_frames,
+            "scenes": bundle.meta.scene_count,
+            "words": bundle.meta.word_count,
+            "qa_approved": qa.approved,
+            "video_path": str(video_path) if video_path else None,
+        }
+        write_json(run_dir / "run_summary.json", summary)
+        write_json(self.settings.output_dir / "run_summary.json", summary)
+
+        return PipelineResult(
+            run_id=run_id,
+            run_dir=run_dir,
+            bundle=bundle,
+            bundle_path=self.settings.bundle_path,
+            social_path=social_path,
+            qa_report=qa,
+            video_path=video_path,
+            dry_run=dry_run,
+        )
+
+    def _publish_voiceover(self, speech: SpeechResult) -> None:
+        audio_dir = self.settings.remotion_public_dir / "audio"
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        if speech.mp3_path and speech.mp3_path.exists():
+            target = audio_dir / "voiceover.mp3"
+            shutil.copy2(speech.mp3_path, target)
+            logger.info("Published %s", target)
+            return
+        target = audio_dir / "voiceover.wav"
+        shutil.copy2(speech.wav_path, target)
+        logger.info("Published %s", target)
+
+    def _render(self, output_path: Path) -> None:
+        npx = shutil.which("npx")
+        if npx is None:
+            raise PipelineError("npx was not found on PATH")
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        command = [
+            npx,
+            "--no-install",
+            "remotion",
+            "render",
+            "src/index.ts",
+            self.settings.composition_id,
+            str(output_path),
+            "--codec=h264",
+            f"--crf={self.settings.remotion_crf}",
+            f"--concurrency={self.settings.remotion_concurrency}",
+            "--overwrite",
+        ]
+        logger.info("Rendering: %s", " ".join(command))
+        result = subprocess.run(
+            command,
+            cwd=self.settings.remotion_dir,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise PipelineError(
+                "Remotion render failed:\n"
+                f"stdout: {result.stdout[-4000:]}\n"
+                f"stderr: {result.stderr[-4000:]}"
+            )
+        logger.info("Rendered %s", output_path)
+
+
+def local_qa(bundle: ProductionBundle, issues: list[str]) -> QAReport:
+    checks: list[QACheck] = []
+
+    def check(name: str, passed: bool, detail: str = "") -> None:
+        checks.append(QACheck(name=name, passed=passed, detail=detail))
+
+    check(
+        "duration",
+        MIN_TOTAL_FRAMES <= bundle.meta.total_duration_in_frames <= MAX_TOTAL_FRAMES,
+        f"{bundle.meta.total_duration_in_frames} frames",
+    )
+    check(
+        "scene_count",
+        15 <= bundle.meta.scene_count <= 18,
+        str(bundle.meta.scene_count),
+    )
+    check(
+        "word_count",
+        MIN_WORDS <= bundle.meta.word_count <= MAX_WORDS,
+        str(bundle.meta.word_count),
+    )
+    check(
+        "hook_first",
+        bundle.scenes[0].scene_template.value == "hook_kinetic",
+    )
+    check(
+        "cta_last",
+        bundle.scenes[-1].scene_template.value == "discussion_cta",
+    )
+    templates = {scene.scene_template.value for scene in bundle.scenes}
+    check("all_templates", len(templates) == 7, ", ".join(sorted(templates)))
+    check(
+        "word_timestamps",
+        all(scene.words for scene in bundle.scenes),
+    )
+    check(
+        "no_mascot",
+        all("maskot" not in scene.narration.lower() for scene in bundle.scenes),
+    )
+    check(
+        "social_hashtags",
+        all(
+            len(platform.hashtags) >= 3
+            for platform in (
+                bundle.social.youtube_shorts,
+                bundle.social.tiktok,
+                bundle.social.instagram_reels,
+            )
+        ),
+    )
+
+    blocking = [issue for issue in issues]
+    blocking.extend(
+        f"{check_item.name}: {check_item.detail}"
+        for check_item in checks
+        if not check_item.passed
+    )
+    return QAReport(
+        approved=not blocking,
+        checks=checks,
+        blocking_issues=blocking,
+        warnings=[],
+    )

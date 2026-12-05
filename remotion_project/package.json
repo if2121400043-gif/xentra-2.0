@@ -1,0 +1,30 @@
+{
+  "name": "xentra-remotion",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Xentra 2.0 locked, data-driven Remotion renderer.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts XentraShort ../output/final_video.mp4 --codec=h264 --crf=18 --concurrency=2 --overwrite",
+    "still": "remotion still src/index.ts XentraShort ../output/preview.png --frame=0 --overwrite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "@remotion/lottie": "^4.0.0",
+    "@remotion/media-utils": "^4.0.0",
+    "@remotion/paths": "^4.0.0",
+    "lottie-web": "^5.12.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
+  }
+}

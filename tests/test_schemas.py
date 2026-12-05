@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import pytest
+from pydantic import ValidationError
+
+from xentra.schemas import (
+    FactCheckItem,
+    FactCheckReport,
+    ProductionBundle,
+    SceneTemplate,
+    ScriptDraft,
+    ScriptScene,
+    word_count,
+)
+
+
+def _scene(index: int, narration: str) -> ScriptScene:
+    return ScriptScene(index=index, narration=narration)
+
+
+def _script_with(narration: str, last: str) -> ScriptDraft:
+    scenes = [_scene(index, narration) for index in range(1, 15)]
+    scenes.append(_scene(15, last))
+    return ScriptDraft(
+        title="Tidur dan Otak Manusia",
+        hook="Tidur bukan waktu yang terbuang.",
+        scenes=scenes,
+        closing_question="Jam berapa kamu biasanya tidur?",
+    )
+
+
+def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:
+    assert 15 <= len(dummy_bundle.scenes) <= 18
+    assert 6600 <= dummy_bundle.meta.total_duration_in_frames <= 7200
+    assert 280 <= dummy_bundle.meta.word_count <= 310
+    assert dummy_bundle.scenes[0].scene_template == SceneTemplate.HOOK_KINETIC
+    assert dummy_bundle.scenes[-1].scene_template == SceneTemplate.DISCUSSION_CTA
+    assert len({scene.scene_template for scene in dummy_bundle.scenes}) == 7
+    assert all(scene.words for scene in dummy_bundle.scenes)
+
+
+def test_word_count_ignores_punctuation() -> None:
+    assert word_count("Tidur, otak, dan ingatan!") == 4
+    assert word_count("k-a-t-a") == 1
+
+
+def test_script_rejects_greeting_opening() -> None:
+    with pytest.raises(ValidationError, match="hook"):
+        _script_with(
+            "Halo semuanya, hari ini kita akan membahas tidur dan otak manusia "
+            "dengan cara yang sederhana dan menyenangkan untuk semua orang.",
+            "Tidur yang cukup membantu otak menyimpan ingatan setiap hari dan "
+            "menjaga suasana hati tetap stabil. Menurutmu, jam berapa waktu "
+            "tidur terbaik?",
+        )
+
+
+def test_script_requires_question_in_final_scene() -> None:
+    with pytest.raises(ValidationError, match="question"):
+        _script_with(
+            "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga "
+            "suasana hati tetap lebih stabil setiap hari dengan baik sekali pagi.",
+            "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga "
+            "suasana hati tetap lebih stabil setiap hari dengan baik sekali pagi.",
+        )
+
+
+def test_factcheck_rejects_approved_with_unsupported_claim() -> None:
+    with pytest.raises(ValidationError, match="unsupported"):
+        FactCheckReport(
+            approved=True,
+            items=[
+                FactCheckItem(
+                    claim="Tidur delapan jam menyembuhkan semua penyakit.",
+                    verdict="unsupported",
+                )
+            ],
+        )
