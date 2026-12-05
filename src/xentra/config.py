@@ -126,6 +126,7 @@ class Settings:
     target_max_seconds: int
     dry_run: bool
     skip_render: bool
+    cartoon_enabled: bool
 
     composition_id: str
     remotion_concurrency: int
@@ -260,6 +261,7 @@ class Settings:
             "target_seconds": [self.target_min_seconds, self.target_max_seconds],
             "dry_run": self.dry_run,
             "skip_render": self.skip_render,
+            "cartoon_enabled": self.cartoon_enabled,
             "composition_id": self.composition_id,
             "format": [WIDTH, HEIGHT, FPS],
         }
