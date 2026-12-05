@@ -54,9 +54,9 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
             <AbsoluteFill>
               {bundle.visual_mode === 'cartoon_2d' ? (
                 <CartoonStage
-                  profile={bundle.cartoon_character}
+                  profile={bundle.cartoon_character!}
                   style={bundle.cartoon_style}
-                  visual={scene.cartoon_visual}
+                  visual={scene.cartoon_visual!}
                   theme={bundle.theme}
                 />
               ) : null}
