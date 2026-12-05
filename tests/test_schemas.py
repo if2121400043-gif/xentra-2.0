@@ -279,3 +279,32 @@ def test_storyboard_keeps_legal_template_distribution() -> None:
     storyboard = Storyboard(scenes=scenes)
 
     assert [scene.scene_template for scene in storyboard.scenes] == sequence
+
+
+def test_storyboard_overuse_error_reports_counts() -> None:
+    sequence = [
+        SceneTemplate.HOOK_KINETIC,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.DISCUSSION_CTA,
+    ]
+    scenes = [
+        _storyboard_scene(index, template)
+        for index, template in enumerate(sequence, start=1)
+    ]
+
+    with pytest.raises(ValidationError, match="data_counter=5"):
+        Storyboard(scenes=scenes)
