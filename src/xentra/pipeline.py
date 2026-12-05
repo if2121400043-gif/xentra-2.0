@@ -12,6 +12,7 @@ from typing import Any
 from . import prompts
 from .bundle_builder import BundleBuildError, BundleInputs, build_bundle
 from .config import Settings
+from .fact_repair import apply_factcheck_corrections
 from .llm_client import AzureLLMClient, LLMResult
 from .normalizer import (
     NormalizationError,
@@ -312,6 +313,25 @@ class Pipeline:
                     stage="post_factcheck",
                     deterministic=True,
                 )
+
+            repair = apply_factcheck_corrections(current_script, current_report)
+            if repair.applied:
+                logger.warning(
+                    "Applied %s deterministic fact-check correction(s); "
+                    "%s item(s) left for the scriptwriter",
+                    repair.applied,
+                    repair.skipped,
+                )
+                current_script = repair.script
+                current_report = self._role(
+                    run_dir,
+                    "factchecker",
+                    prompts.factcheck_input(current_script, research),
+                    FactCheckReport,
+                    artifact_name=f"factcheck_repair_{attempt}",
+                )
+                continue
+
             current_script = self._role(
                 run_dir,
                 "scriptwriter",
@@ -337,11 +357,12 @@ class Pipeline:
                 deterministic=True,
             )
 
-        # A true claim that only lacks nuance should not burn the whole run.
-        # Unsupported claims still fail: those are the dangerous ones.
-        if current_report.only_needs_context:
+        # A true claim that only lacks nuance or an exact number should not
+        # burn the whole run. Unsupported claims still fail: those are the
+        # dangerous ones.
+        if current_report.only_nuance_issues:
             logger.warning(
-                "Fact check still has needs_context items after %s revisions; "
+                "Fact check still has nuance/correction items after %s revisions; "
                 "accepting with advisory risk flags: %s",
                 MAX_FACTCHECK_REVISIONS,
                 "; ".join(current_report.risk_flags or ["no risk flags"]),
@@ -369,8 +390,8 @@ class Pipeline:
             return True
         if not report.blocking_items:
             logger.warning(
-                "Fact check not approved but has no unsupported/needs_context "
-                "items; accepting with advisory risk flags: %s",
+                "Fact check not approved but has no blocking claims; "
+                "accepting with advisory risk flags: %s",
                 "; ".join(report.risk_flags or ["none"]),
             )
             return True

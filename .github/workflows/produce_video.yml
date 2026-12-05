@@ -94,5 +94,6 @@ jobs:
             output/production_bundle.json
             output/qa_report.json
             output/run_summary.json
+            runs/**/*.json
           if-no-files-found: warn
           retention-days: 14

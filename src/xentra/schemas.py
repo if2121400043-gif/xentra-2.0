@@ -335,6 +335,8 @@ class FactCheckItem(AIContract):
     verdict: Literal["verified", "corrected", "unsupported", "needs_context"]
     note: str = Field(default="", max_length=500)
     source: str = Field(default="", max_length=300)
+    scene_index: int | None = Field(default=None, ge=1, le=MAX_SCENES)
+    corrected_text: str = Field(default="", max_length=600)
 
 
 class FactCheckReport(AIContract):
@@ -359,6 +361,14 @@ class FactCheckReport(AIContract):
         blockers = self.blocking_items
         return bool(blockers) and all(
             item.verdict == "needs_context" for item in blockers
+        )
+
+    @property
+    def only_nuance_issues(self) -> bool:
+        """True when no remaining blocker is an unsupported claim."""
+        blockers = self.blocking_items
+        return bool(blockers) and all(
+            item.verdict in ("needs_context", "corrected") for item in blockers
         )
 
     @model_validator(mode="after")

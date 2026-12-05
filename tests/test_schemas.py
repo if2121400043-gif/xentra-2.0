@@ -92,6 +92,7 @@ def test_factcheck_corrected_claim_blocks_approval() -> None:
 
     assert len(report.blocking_items) == 1
     assert report.only_needs_context is False
+    assert report.only_nuance_issues is True
 
 
 def test_factcheck_blocking_items_exclude_verified_claims() -> None:
@@ -123,3 +124,4 @@ def test_factcheck_unsupported_is_not_only_needs_context() -> None:
 
     assert len(report.blocking_items) == 1
     assert report.only_needs_context is False
+    assert report.only_nuance_issues is False

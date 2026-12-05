@@ -31,7 +31,8 @@ Satu objek `ScriptDraft` yang valid.
 9. Jangan menulis SSML. Naskah adalah teks bersih untuk TTS.
 10. Saat revisi fact-check, jangan menulis naskah baru dari nol. Pertahankan
     jumlah adegan, urutan, hook, dan pertanyaan penutup. Tambahkan konteks dari
-    riset; jangan menghapus adegan untuk menghindari koreksi.
+    riset; jangan menghapus adegan untuk menghindari koreksi. Jika ada
+    `corrected_text`, gunakan kalimat itu persis dan jangan memparafrase angka.
 
 ## Struktur Narasi
 

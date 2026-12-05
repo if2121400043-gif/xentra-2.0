@@ -179,8 +179,19 @@ def factcheck_input(
             ),
             "corrected": (
                 "Pakai corrected jika klaim perlu versi yang lebih akurat; tulis "
-                "versi benar di note. Item corrected harus diperbaiki sebelum "
-                "produksi."
+                "versi benar di corrected_text. Item corrected harus diperbaiki "
+                "sebelum produksi."
+            ),
+            "numeric_tolerance": (
+                "Jika angka di naskah berada dalam rentang yang didukung riset, "
+                "atau merupakan pembulatan wajar, gunakan verified. Jangan "
+                "menuntut angka persis jika riset memberi rentang."
+            ),
+            "correction_format": (
+                "Untuk corrected atau needs_context, isi corrected_text dengan "
+                "satu kalimat lengkap pengganti, isi claim dengan kalimat lengkap "
+                "dari naskah, dan isi scene_index jika tahu adegannya. Urutkan "
+                "corrected_claims sejajar dengan item corrected/needs_context."
             ),
         },
     }
@@ -356,7 +367,7 @@ def factcheck_revision_input(
     research: ResearchDossier,
 ) -> dict[str, Any]:
     must_fix: list[dict[str, Any]] = []
-    for item in report.blocking_items:
+    for index, item in enumerate(report.blocking_items):
         if item.note:
             required_fix = item.note
         elif item.verdict == "needs_context":
@@ -365,12 +376,19 @@ def factcheck_revision_input(
             required_fix = "Terapkan versi klaim yang benar dari laporan fact-check."
         else:
             required_fix = "Ganti dengan fakta yang didukung riset atau hapus klaim ini."
+
+        corrected_text = item.corrected_text
+        if not corrected_text and index < len(report.corrected_claims):
+            corrected_text = report.corrected_claims[index]
+
         must_fix.append(
             {
                 "claim": item.claim,
                 "verdict": item.verdict,
                 "required_fix": required_fix,
                 "source": item.source,
+                "scene_index": item.scene_index,
+                "corrected_text": corrected_text,
             }
         )
 
@@ -424,11 +442,13 @@ def factcheck_revision_input(
             "instruction": (
                 "Wajib: (1) selesaikan setiap must_fix; (2) pertahankan jumlah "
                 "adegan dan 280-310 kata; (3) untuk needs_context, tambahkan "
-                "kualifikasi dari note atau research_facts tanpa menghapus "
-                "adegan; (4) untuk unsupported atau corrected, ganti klaim dengan "
-                "fakta dari research_facts atau versi benar dari note; (5) jangan "
-                "menambahkan fakta baru di luar research_facts; (6) jika "
-                "risk_flags meminta konteks, tambahkan konteks itu juga."
+                "kualifikasi dari note atau corrected_text tanpa menghapus "
+                "adegan; (4) untuk unsupported atau corrected, ganti klaim "
+                "dengan fakta dari research_facts atau corrected_text; (5) "
+                "jangan menambahkan fakta baru di luar research_facts; (6) jika "
+                "risk_flags meminta konteks, tambahkan konteks itu juga; (7) "
+                "jika corrected_text tersedia, gunakan kalimat itu persis dan "
+                "jangan memparafrase angka."
             ),
         },
         "format": format_spec(),

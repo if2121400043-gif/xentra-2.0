@@ -112,8 +112,27 @@ def test_factcheck_revision_payload_includes_word_constraints() -> None:
     assert constraints["word_count_range"] == [MIN_WORDS, MAX_WORDS]
     assert payload["must_fix"][0]["claim"] == "Klaim uji yang perlu diperbaiki."
     assert payload["must_fix"][0]["verdict"] == "unsupported"
+    assert payload["must_fix"][0]["corrected_text"] == ""
     assert payload["risk_flags_to_address"] == ["Konteks tambahan diperlukan."]
     assert len(payload["research_facts"]) == 5
+
+
+def test_factcheck_revision_payload_uses_corrected_claims_fallback() -> None:
+    script = _script_with_words(271)
+    report = FactCheckReport(
+        approved=False,
+        items=[
+            FactCheckItem(
+                claim="Klaim uji yang perlu diperbaiki.",
+                verdict="corrected",
+            )
+        ],
+        corrected_claims=["Kalimat pengganti yang benar."],
+    )
+
+    payload = prompts.factcheck_revision_input(script, report, _research())
+
+    assert payload["must_fix"][0]["corrected_text"] == "Kalimat pengganti yang benar."
 
 
 def test_script_revision_payload_includes_word_count() -> None:
