@@ -223,6 +223,12 @@ def visual_context_issues(
 
     issues: list[str] = []
     script_by_index = {scene.index: scene for scene in script.scenes}
+    visual_indices = {scene.index for scene in visual.scenes}
+    for missing_index in sorted(set(script_by_index) - visual_indices):
+        issues.append(
+            f"scene {missing_index}: visual plan is missing a scene for this narration"
+        )
+
     topic_by_id = {topic.id: topic for topic in visual.topic_objects}
     seen_anchors: dict[str, int] = {}
     seen_literals: dict[str, int] = {}

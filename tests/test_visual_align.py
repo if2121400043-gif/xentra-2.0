@@ -91,6 +91,15 @@ def test_visual_context_accepts_anchored_scenes() -> None:
     assert visual_context_issues(_visual_plan(), _script()) == []
 
 
+def test_visual_context_rejects_missing_visual_scene() -> None:
+    plan = _visual_plan()
+    plan = plan.model_copy(update={"scenes": plan.scenes[:-1]})
+
+    issues = visual_context_issues(plan, _script())
+
+    assert any("missing a scene" in issue for issue in issues)
+
+
 def test_visual_context_rejects_paraphrased_anchor() -> None:
     plan = _visual_plan()
     plan.scenes[0] = plan.scenes[0].model_copy(

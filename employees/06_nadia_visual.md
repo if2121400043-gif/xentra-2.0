@@ -63,7 +63,8 @@ Satu objek `VisualDesignPlan` yang valid.
     itu. Jangan memakai komposisi yang sama untuk semua scene.
 15. Jika `literal_visual` masih bisa dipakai untuk scene lain tanpa diubah,
     visual itu terlalu generik. Tambahkan detail yang hanya benar untuk scene
-    tersebut.
+    tersebut. Jangan memakai `context_anchor` atau `literal_visual` yang identik
+    di dua scene.
 
 ## Aturan Topic Object 3D
 

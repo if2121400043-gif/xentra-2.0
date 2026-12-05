@@ -593,6 +593,7 @@ class Pipeline:
             VisualDesignPlan,
             artifact_name="visual_context_repair",
         )
+        repaired = repair_context_anchors(repaired, script)
         remaining = visual_context_issues(repaired, script)
         if remaining:
             raise PipelineError(

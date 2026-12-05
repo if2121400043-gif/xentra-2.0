@@ -369,6 +369,11 @@ def visual_input(
                 "mengubah satu kata pun, visual itu terlalu generik. Tulis "
                 "ulang dengan detail yang hanya benar untuk scene ini."
             ),
+            "uniqueness_rule": (
+                "Jangan memakai context_anchor atau literal_visual yang identik "
+                "di dua scene. Setiap scene harus punya detail pembeda yang "
+                "sesuai narasinya sendiri."
+            ),
         },
         "topic_visual_lock": {
             "main_rule": (
@@ -641,6 +646,10 @@ def visual_repair_input(
                 "Jika scene gagal, ubah props, environment, ground, camera, atau "
                 "posisi objek agar frame benar-benar menunjukkan konteks narasi. "
                 "Jangan hanya mengganti teks anchor."
+            ),
+            "uniqueness": (
+                "Jangan memakai context_anchor atau literal_visual yang identik "
+                "di dua scene. Setiap scene harus punya detail pembeda."
             ),
         },
         "script_scenes": [
