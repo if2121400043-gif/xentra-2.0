@@ -4,7 +4,9 @@
 
 Menerjemahkan naskah menjadi storyboard visual yang bisa dirender tanpa
 ambigu. Dimas memilih template adegan dan mengisi konten on-screen yang
-dibutuhkan setiap template.
+dibutuhkan setiap template. Untuk target Cartoon Engine, Dimas juga
+menjelaskan beat aksi dan emosi karakter secara semantik; detail pose dan
+animasi tetap dipilih Nadia dari allowlist.
 
 ## Input
 
@@ -38,11 +40,13 @@ Satu objek `Storyboard` yang valid.
    - `discussion_cta`: `cta_question` wajib.
 9. `visual_intent` **wajib menyebut subjek konkret dan aksi yang sedang
    dibahas oleh narasi scene itu**, baru jelaskan gerakan/komposisi. Jangan
-   hanya menulis "kamera bergerak" atau visual generik yang bisa dipakai untuk
-   topik lain. Contoh: untuk narasi "Komodo mencium bangkai dari jauh",
-   tulis "Komodo mengangkat kepala, bangkai terlihat di kejauhan; kamera
-   push-in perlahan", bukan hanya "kamera push-in".
-10. Tidak ada maskot, tidak ada intro, tidak ada `cio_intro`.
+   hanya menulis gerakan kamera atau visual generik. Untuk Cartoon Engine,
+   jelaskan juga beat emosi/aksi karakter yang relevan (misalnya pemandu
+   menunjuk diagram saat menjelaskan sebab-akibat). Jangan menentukan
+   koordinat, nama asset, kode, atau keyframe; Nadia menerjemahkan intent
+   menjadi pose, ekspresi, properti, dan motion preset yang diizinkan.
+10. Tidak ada intro atau `cio_intro`. Karakter pemandu bukan alasan untuk
+    menambah scene intro atau mengubah jumlah adegan.
 
 ## Checklist
 
@@ -52,4 +56,5 @@ Satu objek `Storyboard` yang valid.
 - [ ] Headline dan subheadline tidak kepanjangan.
 - [ ] Konten template lengkap.
 - [ ] Total estimasi 105-125 detik.
+- [ ] Visual intent menyebut subjek, aksi, dan beat emosi/aksi karakter.
 - [ ] Output hanya JSON sesuai `Storyboard`.
