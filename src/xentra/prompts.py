@@ -281,11 +281,13 @@ def visual_input(
     research: ResearchDossier,
     script: ScriptDraft,
     storyboard: Storyboard,
+    *,
+    cartoon_enabled: bool = False,
 ) -> dict[str, Any]:
     return {
         "topic": brief.topic,
         "brief": brief_payload(brief),
-        "cartoon_mode": "Jika mode 2D diaktifkan, isi character_profile satu kali dan cartoon_scenes tepat satu per scene. Gunakan allowlist kontrak; jangan mengarang SVG, CSS, atau kode. Jika mode tidak aktif, field cartoon boleh tetap tersedia tetapi tidak mengubah renderer.",
+        "cartoon_mode": {"enabled": cartoon_enabled, "instructions": "Jika enabled=true, isi character_profile satu kali dan cartoon_scenes tepat satu per scene storyboard. Gunakan allowlist kontrak; jangan mengarang SVG, CSS, atau kode. Jika enabled=false, character_profile dan cartoon_scenes boleh dikosongkan."},
         "research": {
             "thesis": research.thesis,
             "surprising_insight": research.surprising_insight,
