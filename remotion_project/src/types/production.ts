@@ -581,6 +581,14 @@ export function assertProductionBundle(value: unknown): asserts value is Product
   if (!bundle.meta || !bundle.render || !bundle.theme || !bundle.audio || !bundle.social) {
     throw new Error('production_bundle.json: missing meta/render/theme/audio/social');
   }
+  if (bundle.visual_mode === 'cartoon_2d') {
+    if (!bundle.cartoon_character || !bundle.cartoon_style) {
+      throw new Error('production_bundle.json: cartoon_2d requires character and style');
+    }
+    if (!Array.isArray(bundle.scenes) || bundle.scenes.some((scene) => !scene.cartoon_visual)) {
+      throw new Error('production_bundle.json: cartoon_2d requires cartoon_visual for every scene');
+    }
+  }
   if (!Array.isArray(bundle.scenes)) {
     throw new Error('production_bundle.json: scenes must be an array');
   }
