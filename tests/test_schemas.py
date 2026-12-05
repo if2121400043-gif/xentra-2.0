@@ -468,3 +468,39 @@ def test_cartoon_bundle_requires_profile_and_scene_visuals(
     validated = ProductionBundle.model_validate(payload)
     assert validated.visual_mode == "cartoon_2d"
     assert validated.scenes[0].cartoon_visual is not None
+
+
+
+def test_visual_plan_accepts_video_level_cartoon_profile_and_scene_visuals() -> None:
+    from xentra.schemas import CartoonCharacterProfile
+
+    plan = VisualDesignPlan(
+        topic_objects=[_topic_object()],
+        scenes=[_visual_scene(index, "Brain") for index in range(1, 16)],
+        character_profile=CartoonCharacterProfile(
+            archetype="researcher",
+            consistency_key="sleep-research-guide",
+            accessory="glasses",
+        ),
+        cartoon_scenes=[
+            CartoonSceneVisual(
+                index=index,
+                pose="thinking" if index % 2 else "pointing_right",
+                expression="curious",
+                environment="laboratory",
+                motion_preset="idle",
+                context_anchor="otak menyimpan ingatan",
+            )
+            for index in range(1, 16)
+        ],
+    )
+
+    assert plan.character_profile is not None
+    assert plan.character_profile.archetype.value == "researcher"
+    assert len(plan.cartoon_scenes) == 15
+    assert plan.cartoon_scenes[1].pose == "pointing_right"
+
+
+def test_cartoon_visual_scene_indices_are_required() -> None:
+    with pytest.raises(ValidationError):
+        CartoonSceneVisual.model_validate({"pose": "thinking"})
