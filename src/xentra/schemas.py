@@ -1503,7 +1503,7 @@ class CartoonStyle(FinalContract):
     shadow_strength: float = Field(default=0.22, ge=0.0, le=0.5)
 
 
-class CartoonSceneVisual(AIContract):
+class CartoonSceneVisual(FinalContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     pose: Literal[
         "explaining", "pointing_left", "pointing_right", "thinking",
