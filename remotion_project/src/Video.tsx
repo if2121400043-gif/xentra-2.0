@@ -1,10 +1,10 @@
 import {AbsoluteFill, Sequence} from 'remotion';
 
 import {AudioMixer} from './components/AudioMixer';
-import {Backdrop25D} from './components/Backdrop25D';
 import {KaraokeSubtitle} from './components/KaraokeSubtitle';
 import {SceneTransition} from './components/SceneTransition';
 import {TopProgressHeader} from './components/TopProgressHeader';
+import {DioramaStage} from './components/diorama/DioramaStage';
 import {FONT_FAMILY} from './config/font';
 import {withAlpha} from './config/theme';
 import {SceneRenderer} from './scenes/SceneRenderer';
@@ -35,6 +35,8 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
 
       <AudioMixer bundle={bundle} />
 
+      <DioramaStage bundle={bundle} />
+
       {bundle.scenes.map((scene) => (
         <Sequence
           key={scene.id}
@@ -48,29 +50,19 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
             durationInFrames={scene.duration_in_frames}
             instantEnter={scene.index === 1}
           >
-            <AbsoluteFill>
-              <Backdrop25D
-                variant={scene.background_variant}
-                accent={scene.accent_color || bundle.theme.accent}
-                secondary={bundle.theme.secondary}
-                background={bundle.theme.background}
-                sceneIndex={scene.index}
+            <AbsoluteFill
+              style={{
+                paddingTop: bundle.layout.safe_area_top + 86,
+                paddingBottom: bundle.layout.safe_area_bottom + 240,
+                paddingLeft: bundle.layout.side_padding,
+                paddingRight: bundle.layout.side_padding,
+              }}
+            >
+              <SceneRenderer
+                scene={scene}
+                theme={bundle.theme}
+                layout={bundle.layout}
               />
-
-              <AbsoluteFill
-                style={{
-                  paddingTop: bundle.layout.safe_area_top + 86,
-                  paddingBottom: bundle.layout.safe_area_bottom + 240,
-                  paddingLeft: bundle.layout.side_padding,
-                  paddingRight: bundle.layout.side_padding,
-                }}
-              >
-                <SceneRenderer
-                  scene={scene}
-                  theme={bundle.theme}
-                  layout={bundle.layout}
-                />
-              </AbsoluteFill>
             </AbsoluteFill>
           </SceneTransition>
 
@@ -87,9 +79,9 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
       <AbsoluteFill
         style={{
           pointerEvents: 'none',
-          background: `radial-gradient(circle at 50% 50%, transparent 54%, ${withAlpha(
+          background: `radial-gradient(circle at 50% 50%, transparent 58%, ${withAlpha(
             '#020617',
-            0.42,
+            0.3,
           )} 100%)`,
         }}
       />

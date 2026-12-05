@@ -9,6 +9,9 @@ interface KaraokeSubtitleProps {
   theme: Theme;
 }
 
+const CLEAN_SHADOW =
+  '0 4px 18px rgba(0,0,0,0.72), 0 2px 4px rgba(0,0,0,0.88)';
+
 export const KaraokeSubtitle = ({
   scene,
   subtitle,
@@ -16,6 +19,84 @@ export const KaraokeSubtitle = ({
 }: KaraokeSubtitleProps) => {
   const frame = useCurrentFrame();
   const words = scene.words;
+
+  let activeIndex = 0;
+  for (let index = 0; index < words.length; index += 1) {
+    const word = words[index];
+    if (word && frame >= word.start_frame) {
+      activeIndex = index;
+    }
+  }
+
+  const chunkStart =
+    Math.floor(activeIndex / subtitle.max_words_per_line) *
+    subtitle.max_words_per_line;
+  const visible = words.slice(
+    chunkStart,
+    chunkStart + subtitle.max_words_per_line,
+  );
+  const activeColor =
+    subtitle.style === 'clean'
+      ? subtitle.active_color
+      : scene.accent_color || subtitle.active_color;
+
+  if (subtitle.style === 'clean') {
+    return (
+      <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
+        <div
+          style={{
+            position: 'absolute',
+            left: 54,
+            right: 54,
+            bottom: subtitle.bottom_offset,
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              maxWidth: 980,
+              color: subtitle.inactive_color,
+              fontSize: subtitle.font_size,
+              fontWeight: 700,
+              lineHeight: 1.16,
+              letterSpacing: -1.1,
+              textAlign: 'center',
+              textShadow: CLEAN_SHADOW,
+            }}
+          >
+            {words.length === 0
+              ? scene.narration
+              : visible.map((word, index) => {
+                  const absoluteIndex = chunkStart + index;
+                  const active = absoluteIndex === activeIndex;
+                  const past = absoluteIndex < activeIndex;
+                  return (
+                    <span
+                      key={`${word.start_frame}-${index}-${word.word}`}
+                      style={{
+                        display: 'inline-block',
+                        margin: '0 8px',
+                        color: active
+                          ? activeColor
+                          : past
+                            ? withAlpha(subtitle.inactive_color, 0.58)
+                            : subtitle.inactive_color,
+                        transform: active ? 'translateY(-2px) scale(1.04)' : 'none',
+                        textShadow: active
+                          ? `0 0 26px ${withAlpha(activeColor, 0.42)}, ${CLEAN_SHADOW}`
+                          : CLEAN_SHADOW,
+                      }}
+                    >
+                      {word.word}
+                    </span>
+                  );
+                })}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   if (words.length === 0) {
     return (
@@ -53,23 +134,6 @@ export const KaraokeSubtitle = ({
       </AbsoluteFill>
     );
   }
-
-  let activeIndex = 0;
-  for (let index = 0; index < words.length; index += 1) {
-    const word = words[index];
-    if (word && frame >= word.start_frame) {
-      activeIndex = index;
-    }
-  }
-
-  const chunkStart =
-    Math.floor(activeIndex / subtitle.max_words_per_line) *
-    subtitle.max_words_per_line;
-  const visible = words.slice(
-    chunkStart,
-    chunkStart + subtitle.max_words_per_line,
-  );
-  const activeColor = scene.accent_color || subtitle.active_color;
 
   return (
     <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
@@ -165,7 +229,6 @@ export const KaraokeSubtitle = ({
                     textShadow: active
                       ? textGlow(activeColor, 0.62)
                       : `0 2px 8px ${withAlpha('#000000', 0.45)}`,
-                    transition: 'none',
                   }}
                 >
                   {word.word}

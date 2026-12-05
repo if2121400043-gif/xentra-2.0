@@ -65,6 +65,70 @@ export const BACKGROUND_VARIANTS = [
   'spotlight',
 ] as const;
 
+export const DIORAMA_ENVIRONMENTS = [
+  'room',
+  'island',
+  'ocean_surface',
+  'ocean_floor',
+  'datacenter',
+  'space',
+  'abstract',
+] as const;
+
+export const DIORAMA_CAMERAS = [
+  'push_in',
+  'orbit',
+  'top_down',
+  'macro',
+  'pan_left',
+  'pan_right',
+  'rise',
+  'static',
+] as const;
+
+export const DIORAMA_LIGHTING = [
+  'day',
+  'sunset',
+  'underwater',
+  'studio',
+  'night',
+] as const;
+
+export const DIORAMA_GROUNDS = [
+  'grass',
+  'sand',
+  'seabed',
+  'concrete',
+  'water',
+  'none',
+] as const;
+
+export const DIORAMA_PROP_KINDS = [
+  'phone',
+  'package',
+  'package_stack',
+  'router',
+  'tower',
+  'building',
+  'cable',
+  'repeater',
+  'satellite',
+  'clock',
+  'server_rack',
+  'pixel_grid',
+  'tree',
+  'palm',
+  'rock',
+  'sign',
+  'boat',
+  'anchor',
+  'arrow',
+  'data_packet',
+  'number_card',
+  'heart',
+  'dna',
+] as const;
+
 export const ICON_NAMES = [
   'Activity',
   'AlarmClock',
@@ -139,6 +203,11 @@ export type TransitionType = (typeof TRANSITION_TYPES)[number];
 export type SfxName = (typeof SFX_NAMES)[number];
 export type BgmMood = (typeof BGM_MOODS)[number];
 export type BackgroundVariant = (typeof BACKGROUND_VARIANTS)[number];
+export type DioramaEnvironment = (typeof DIORAMA_ENVIRONMENTS)[number];
+export type DioramaCamera = (typeof DIORAMA_CAMERAS)[number];
+export type DioramaLighting = (typeof DIORAMA_LIGHTING)[number];
+export type DioramaGround = (typeof DIORAMA_GROUNDS)[number];
+export type DioramaPropKind = (typeof DIORAMA_PROP_KINDS)[number];
 export type IconName = (typeof ICON_NAMES)[number];
 
 export interface WordTimestamp {
@@ -202,6 +271,28 @@ export interface CtaBlock {
   keywords: string[];
 }
 
+export interface DioramaProp {
+  kind: DioramaPropKind;
+  x: number;
+  y: number;
+  z: number;
+  scale: number;
+  rotation_y: number;
+  emphasis: boolean;
+}
+
+export interface DioramaConfig {
+  environment: DioramaEnvironment;
+  camera: DioramaCamera;
+  lighting: DioramaLighting;
+  ground: DioramaGround;
+  fog: number;
+  sky_color: string;
+  ground_color: string;
+  accent_color: string;
+  props: DioramaProp[];
+}
+
 export interface Scene {
   id: string;
   index: number;
@@ -222,6 +313,7 @@ export interface Scene {
   process: ProcessBlock;
   quote: QuoteBlock;
   cta: CtaBlock;
+  diorama: DioramaConfig;
   sfx: SceneSfxCue[];
   words: WordTimestamp[];
 }
@@ -247,6 +339,7 @@ export interface LayoutConfig {
 }
 
 export interface SubtitleStyle {
+  style: 'clean' | 'panel';
   active_color: string;
   inactive_color: string;
   stroke_color: string;
@@ -349,6 +442,9 @@ export function assertProductionBundle(value: unknown): asserts value is Product
     }
     if (!scene.stat || !scene.comparison || !scene.process || !scene.quote || !scene.cta) {
       throw new Error(`production_bundle.json: ${scene.id} is missing a content block`);
+    }
+    if (!scene.diorama || !Array.isArray(scene.diorama.props)) {
+      throw new Error(`production_bundle.json: ${scene.id} is missing its diorama`);
     }
   }
 }

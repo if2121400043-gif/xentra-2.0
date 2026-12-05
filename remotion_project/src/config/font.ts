@@ -1,4 +1,4 @@
-import {loadFont} from '@remotion/google-fonts/PlusJakartaSans';
+import {loadFont} from '@remotion/google-fonts/Poppins';
 
 const loaded = loadFont('normal', {
   weights: ['400', '500', '600', '700', '800'],

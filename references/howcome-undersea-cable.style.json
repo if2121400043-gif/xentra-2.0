@@ -1,0 +1,118 @@
+{
+  "source": {
+    "url": "https://youtube.com/shorts/Tnm_-udDDhA",
+    "title": "Foto yang Kamu Kirim Itu Lewat Dasar Laut #shorts",
+    "channel": "How Come?",
+    "duration_seconds": 135.301,
+    "resolution": [1080, 1920],
+    "fps": 30,
+    "views_at_analysis": 1480088,
+    "upload_date": "2026-11-30"
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "shot_count_estimate": 30,
+    "average_shot_seconds": 4.5,
+    "hook_shot_seconds": 1.5,
+    "words_per_minute_estimate": 155,
+    "long_silences_over_0_4s": 3
+  },
+  "palette": {
+    "deep_navy": "#0E2230",
+    "ocean_teal": "#2E7D8C",
+    "sea_foam": "#9FD3D8",
+    "sand": "#D5CEC3",
+    "cream": "#EFE8DA",
+    "terracotta": "#B5533C",
+    "sunlight": "#F2C879",
+    "highlight_yellow": "#F5B942",
+    "ink": "#171414",
+    "off_white": "#FFFFFF"
+  },
+  "typography": {
+    "family": "Poppins",
+    "fallback": "Montserrat",
+    "weight": 700,
+    "case": "lowercase",
+    "size_px_range": [88, 112],
+    "fill": "#FFFFFF",
+    "shadow": "0 6px 18px rgba(0,0,0,0.55)",
+    "highlight_color": "#F5B942",
+    "position_y_percent_range": [64, 72],
+    "max_words_per_chunk": 4,
+    "panel": false,
+    "label_card": {
+      "background": "#0E2230",
+      "border": "#C9A227",
+      "text_case": "uppercase",
+      "letter_spacing_px": 2,
+      "corner_radius_px": 10
+    }
+  },
+  "visual_language": {
+    "style": "3D low-poly cinematic diorama",
+    "camera": [
+      "slow push-in",
+      "gentle orbit",
+      "macro detail",
+      "top-down isometric",
+      "cross-section reveal"
+    ],
+    "lighting": "warm directional sun, soft contact shadows, depth haze, shallow depth of field",
+    "transitions": ["hard cut", "match cut", "whip pan"],
+    "recurring_device": "a single host character moves through every environment",
+    "metaphors": [
+      "chat UI on a phone",
+      "packages with tracking numbers",
+      "router as an island map",
+      "fiber-optic cable cross-section",
+      "ocean depth cross-section",
+      "clock for sub-second latency"
+    ]
+  },
+  "narration": {
+    "person": "second-person",
+    "tone": "curious, conversational, zero jargon",
+    "devices": [
+      "rhetorical question",
+      "everyday analogy",
+      "one concrete number per beat",
+      "callback to the opening image"
+    ],
+    "wpm": 155,
+    "question_marks": 13,
+    "opening": "Kalau kamu ngirimin foto kucing ke teman...",
+    "ending": "Habis ini mau kita bongkar apa?"
+  },
+  "audio": {
+    "integrated_lufs": -14.2,
+    "true_peak_dbtp": -1.57,
+    "loudness_range_lu": 2.9,
+    "silence_over_0_4s": 3,
+    "bgm": "low, ducked, narration-dominant",
+    "sfx": "subtle whooshes on camera moves and object reveals"
+  },
+  "xentra_mapping": {
+    "adopt_now": [
+      "warm natural palette",
+      "Poppins-style lowercase kinetic text without a panel",
+      "subtitle at 64-72% height, 3-4 words per chunk",
+      "faster shot rhythm: 4-6s per visual beat",
+      "second-person narration with rhetorical questions",
+      "one concrete number per beat",
+      "hard cuts and match cuts instead of flashy wipes"
+    ],
+    "needs_new_renderer": [
+      "true 3D diorama environments",
+      "slow camera orbit and macro depth-of-field",
+      "cross-section reveals",
+      "recurring host character"
+    ],
+    "do_not_copy": [
+      "30 fps (Xentra requirement: 60 fps)",
+      "135 s runtime (Xentra requirement: 110-120 s)",
+      "mascot/host character (Xentra requirement: no mascot)",
+      "copyrighted footage, music, and character design"
+    ]
+  }
+}

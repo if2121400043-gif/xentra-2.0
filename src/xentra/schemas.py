@@ -19,7 +19,7 @@ import re
 from collections import Counter
 from datetime import UTC, datetime
 from enum import Enum
-from typing import Annotated, Literal
+from typing import Annotated, Literal, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -140,6 +140,70 @@ class BackgroundVariant(str, Enum):
     WAVES = "waves"
     NEBULA = "nebula"
     SPOTLIGHT = "spotlight"
+
+
+class DioramaEnvironment(str, Enum):
+    ROOM = "room"
+    ISLAND = "island"
+    OCEAN_SURFACE = "ocean_surface"
+    OCEAN_FLOOR = "ocean_floor"
+    DATACENTER = "datacenter"
+    SPACE = "space"
+    ABSTRACT = "abstract"
+
+
+class DioramaCamera(str, Enum):
+    PUSH_IN = "push_in"
+    ORBIT = "orbit"
+    TOP_DOWN = "top_down"
+    MACRO = "macro"
+    PAN_LEFT = "pan_left"
+    PAN_RIGHT = "pan_right"
+    RISE = "rise"
+    STATIC = "static"
+
+
+class DioramaLighting(str, Enum):
+    DAY = "day"
+    SUNSET = "sunset"
+    UNDERWATER = "underwater"
+    STUDIO = "studio"
+    NIGHT = "night"
+
+
+class DioramaGround(str, Enum):
+    GRASS = "grass"
+    SAND = "sand"
+    SEABED = "seabed"
+    CONCRETE = "concrete"
+    WATER = "water"
+    NONE = "none"
+
+
+class DioramaPropKind(str, Enum):
+    PHONE = "phone"
+    PACKAGE = "package"
+    PACKAGE_STACK = "package_stack"
+    ROUTER = "router"
+    TOWER = "tower"
+    BUILDING = "building"
+    CABLE = "cable"
+    REPEATER = "repeater"
+    SATELLITE = "satellite"
+    CLOCK = "clock"
+    SERVER_RACK = "server_rack"
+    PIXEL_GRID = "pixel_grid"
+    TREE = "tree"
+    PALM = "palm"
+    ROCK = "rock"
+    SIGN = "sign"
+    BOAT = "boat"
+    ANCHOR = "anchor"
+    ARROW = "arrow"
+    DATA_PACKET = "data_packet"
+    NUMBER_CARD = "number_card"
+    HEART = "heart"
+    DNA = "dna"
 
 
 SpeechRate = Literal[
@@ -292,6 +356,212 @@ def _coerce_icon(value: object) -> IconName:
     ]
     logger.warning("Unknown icon %r; falling back to %s", text, fallback.value)
     return fallback
+
+
+EnumT = TypeVar("EnumT", bound=Enum)
+
+
+def _coerce_enum(
+    value: object,
+    enum_cls: type[EnumT],
+    default: EnumT,
+    aliases: dict[str, str] | None = None,
+) -> EnumT:
+    """Normalize enum-like AI output instead of failing the whole role."""
+    if isinstance(value, enum_cls):
+        return value
+    key = re.sub(r"[^a-z0-9]+", "_", str(value or "").strip().lower()).strip("_")
+    if aliases and key in aliases:
+        key = aliases[key]
+    try:
+        return enum_cls(key)
+    except ValueError:
+        logger.warning(
+            "Invalid %s %r; using %s",
+            enum_cls.__name__,
+            value,
+            default.value,
+        )
+        return default
+
+
+_DIORAMA_ENV_ALIASES = {
+    "beach": "island",
+    "coast": "island",
+    "tropical": "island",
+    "ocean": "ocean_surface",
+    "sea": "ocean_surface",
+    "water": "ocean_surface",
+    "surface": "ocean_surface",
+    "underwater": "ocean_floor",
+    "sea_floor": "ocean_floor",
+    "seabed": "ocean_floor",
+    "deep_sea": "ocean_floor",
+    "data_center": "datacenter",
+    "server": "datacenter",
+    "server_room": "datacenter",
+    "cosmos": "space",
+    "galaxy": "space",
+    "sky": "space",
+    "studio": "room",
+    "indoor": "room",
+    "interior": "room",
+    "void": "abstract",
+    "minimal": "abstract",
+}
+
+_DIORAMA_CAMERA_ALIASES = {
+    "zoom": "push_in",
+    "zoom_in": "push_in",
+    "dolly_in": "push_in",
+    "rotate": "orbit",
+    "arc": "orbit",
+    "top": "top_down",
+    "aerial": "top_down",
+    "overhead": "top_down",
+    "isometric": "top_down",
+    "close_up": "macro",
+    "closeup": "macro",
+    "detail": "macro",
+    "pan": "pan_right",
+    "up": "rise",
+    "crane": "rise",
+    "tilt_up": "rise",
+    "still": "static",
+    "none": "static",
+}
+
+_DIORAMA_LIGHT_ALIASES = {
+    "golden_hour": "sunset",
+    "warm": "sunset",
+    "dusk": "sunset",
+    "under_water": "underwater",
+    "deep": "underwater",
+    "neutral": "studio",
+    "soft": "studio",
+    "indoor": "studio",
+    "daylight": "day",
+    "moon": "night",
+    "moonlight": "night",
+    "dark": "night",
+}
+
+_DIORAMA_GROUND_ALIASES = {
+    "beach": "sand",
+    "desert": "sand",
+    "sea": "seabed",
+    "ocean_floor": "seabed",
+    "underwater": "seabed",
+    "floor": "concrete",
+    "road": "concrete",
+    "studio": "concrete",
+    "datacenter": "concrete",
+    "grassland": "grass",
+    "field": "grass",
+    "ocean": "water",
+    "surface": "water",
+    "void": "none",
+    "air": "none",
+    "space": "none",
+}
+
+_DIORAMA_PROP_ALIASES = {
+    "cellphone": "phone",
+    "smartphone": "phone",
+    "mobile": "phone",
+    "box": "package",
+    "parcel": "package",
+    "boxes": "package_stack",
+    "stack": "package_stack",
+    "wifi": "router",
+    "modem": "router",
+    "antenna": "tower",
+    "cell_tower": "tower",
+    "city": "building",
+    "house": "building",
+    "wire": "cable",
+    "fiber": "cable",
+    "fiber_optic": "cable",
+    "relay": "repeater",
+    "station": "repeater",
+    "space_station": "satellite",
+    "dish": "satellite",
+    "time": "clock",
+    "timer": "clock",
+    "server": "server_rack",
+    "rack": "server_rack",
+    "pixels": "pixel_grid",
+    "grid": "pixel_grid",
+    "plant": "tree",
+    "forest": "tree",
+    "palm_tree": "palm",
+    "coconut": "palm",
+    "stone": "rock",
+    "boulder": "rock",
+    "board": "sign",
+    "label": "sign",
+    "ship": "boat",
+    "sailboat": "boat",
+    "hook": "anchor",
+    "pointer": "arrow",
+    "direction": "arrow",
+    "packet": "data_packet",
+    "data": "data_packet",
+    "card": "number_card",
+    "number": "number_card",
+    "love": "heart",
+    "helix": "dna",
+    "genetics": "dna",
+}
+
+
+def _coerce_diorama_prop(value: object) -> DioramaPropKind:
+    return _coerce_enum(
+        value,
+        DioramaPropKind,
+        DioramaPropKind.ROCK,
+        _DIORAMA_PROP_ALIASES,
+    )
+
+
+def coerce_diorama_environment(value: object) -> DioramaEnvironment:
+    return _coerce_enum(
+        value,
+        DioramaEnvironment,
+        DioramaEnvironment.ABSTRACT,
+        _DIORAMA_ENV_ALIASES,
+    )
+
+
+def coerce_diorama_camera(value: object) -> DioramaCamera:
+    return _coerce_enum(
+        value,
+        DioramaCamera,
+        DioramaCamera.PUSH_IN,
+        _DIORAMA_CAMERA_ALIASES,
+    )
+
+
+def coerce_diorama_lighting(value: object) -> DioramaLighting:
+    return _coerce_enum(
+        value,
+        DioramaLighting,
+        DioramaLighting.DAY,
+        _DIORAMA_LIGHT_ALIASES,
+    )
+
+
+def coerce_diorama_ground(value: object) -> DioramaGround:
+    return _coerce_enum(
+        value,
+        DioramaGround,
+        DioramaGround.NONE,
+        _DIORAMA_GROUND_ALIASES,
+    )
+
+
+def coerce_diorama_prop_kind(value: object) -> DioramaPropKind:
+    return _coerce_diorama_prop(value)
 
 
 # =============================================================================
@@ -630,6 +900,21 @@ class Palette(AIContract):
     gradient_end: HexColor = "#1E1B4B"
 
 
+class DioramaPropDraft(AIContract):
+    kind: DioramaPropKind = DioramaPropKind.ROCK
+    x: float = 0.0
+    y: float = 0.0
+    z: float = 0.0
+    scale: float = 1.0
+    rotation_y: float = 0.0
+    emphasis: bool = False
+
+    @field_validator("kind", mode="before")
+    @classmethod
+    def normalize_kind(cls, value: object) -> DioramaPropKind:
+        return _coerce_diorama_prop(value)
+
+
 class SceneVisual(AIContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     icon: IconName = IconName.LIGHTBULB
@@ -637,10 +922,59 @@ class SceneVisual(AIContract):
     background_variant: BackgroundVariant = BackgroundVariant.AURORA
     visual_metaphor: str = Field(default="", max_length=200)
 
+    # 3D low-poly diorama layer. All fields are optional so older role outputs
+    # still validate; the deterministic normalizer injects safe defaults.
+    diorama_environment: DioramaEnvironment = DioramaEnvironment.ABSTRACT
+    diorama_camera: DioramaCamera = DioramaCamera.PUSH_IN
+    diorama_lighting: DioramaLighting = DioramaLighting.DAY
+    diorama_ground: DioramaGround = DioramaGround.NONE
+    diorama_fog: float = 0.35
+    diorama_props: list[DioramaPropDraft] = Field(default_factory=list, max_length=6)
+
     @field_validator("icon", mode="before")
     @classmethod
     def normalize_icon(cls, value: object) -> IconName:
         return _coerce_icon(value)
+
+    @field_validator("diorama_environment", mode="before")
+    @classmethod
+    def normalize_diorama_environment(cls, value: object) -> DioramaEnvironment:
+        return _coerce_enum(
+            value,
+            DioramaEnvironment,
+            DioramaEnvironment.ABSTRACT,
+            _DIORAMA_ENV_ALIASES,
+        )
+
+    @field_validator("diorama_camera", mode="before")
+    @classmethod
+    def normalize_diorama_camera(cls, value: object) -> DioramaCamera:
+        return _coerce_enum(
+            value,
+            DioramaCamera,
+            DioramaCamera.PUSH_IN,
+            _DIORAMA_CAMERA_ALIASES,
+        )
+
+    @field_validator("diorama_lighting", mode="before")
+    @classmethod
+    def normalize_diorama_lighting(cls, value: object) -> DioramaLighting:
+        return _coerce_enum(
+            value,
+            DioramaLighting,
+            DioramaLighting.DAY,
+            _DIORAMA_LIGHT_ALIASES,
+        )
+
+    @field_validator("diorama_ground", mode="before")
+    @classmethod
+    def normalize_diorama_ground(cls, value: object) -> DioramaGround:
+        return _coerce_enum(
+            value,
+            DioramaGround,
+            DioramaGround.NONE,
+            _DIORAMA_GROUND_ALIASES,
+        )
 
 
 class VisualDesignPlan(AIContract):
@@ -848,6 +1182,30 @@ class CtaBlock(FinalContract):
     keywords: list[str] = Field(default_factory=list, max_length=6)
 
 
+class DioramaProp(FinalContract):
+    kind: DioramaPropKind
+    x: float = Field(ge=-7.0, le=7.0)
+    y: float = Field(ge=0.0, le=4.0)
+    z: float = Field(ge=-6.0, le=6.0)
+    scale: float = Field(ge=0.3, le=3.0)
+    rotation_y: float = Field(ge=-180.0, le=180.0)
+    emphasis: bool = False
+
+
+class DioramaConfig(FinalContract):
+    """The low-poly 3D stage rendered behind one scene."""
+
+    environment: DioramaEnvironment = DioramaEnvironment.ABSTRACT
+    camera: DioramaCamera = DioramaCamera.PUSH_IN
+    lighting: DioramaLighting = DioramaLighting.DAY
+    ground: DioramaGround = DioramaGround.NONE
+    fog: float = Field(default=0.35, ge=0.0, le=1.0)
+    sky_color: HexColor = "#0E2230"
+    ground_color: HexColor = "#D5CEC3"
+    accent_color: HexColor = "#F5B942"
+    props: list[DioramaProp] = Field(default_factory=list, max_length=6)
+
+
 class Scene(FinalContract):
     id: str = Field(pattern=r"^scene_[0-9]{2}$")
     index: int = Field(ge=1, le=MAX_SCENES)
@@ -868,22 +1226,23 @@ class Scene(FinalContract):
     process: ProcessBlock = Field(default_factory=ProcessBlock)
     quote: QuoteBlock = Field(default_factory=QuoteBlock)
     cta: CtaBlock = Field(default_factory=CtaBlock)
+    diorama: DioramaConfig = Field(default_factory=DioramaConfig)
     sfx: list[SceneSfxCue] = Field(default_factory=list, max_length=6)
     words: list[WordTimestamp] = Field(default_factory=list)
 
 
 class Theme(FinalContract):
-    background: HexColor = "#070B18"
-    surface: HexColor = "#101827"
-    primary: HexColor = "#6366F1"
-    secondary: HexColor = "#22D3EE"
-    accent: HexColor = "#F59E0B"
-    text: HexColor = "#F8FAFC"
-    muted: HexColor = "#94A3B8"
-    success: HexColor = "#34D399"
-    gradient_start: HexColor = "#0B1024"
-    gradient_end: HexColor = "#1E1B4B"
-    font_family: str = Field(default="Plus Jakarta Sans", max_length=80)
+    background: HexColor = "#0E2230"
+    surface: HexColor = "#173442"
+    primary: HexColor = "#2E7D8C"
+    secondary: HexColor = "#9FD3D8"
+    accent: HexColor = "#F5B942"
+    text: HexColor = "#F6F1E7"
+    muted: HexColor = "#A8BFC4"
+    success: HexColor = "#7FB685"
+    gradient_start: HexColor = "#0A1A24"
+    gradient_end: HexColor = "#1B3B47"
+    font_family: str = Field(default="Poppins", max_length=80)
 
 
 class LayoutConfig(FinalContract):
@@ -893,13 +1252,14 @@ class LayoutConfig(FinalContract):
 
 
 class SubtitleStyle(FinalContract):
-    active_color: HexColor = "#FDE047"
-    inactive_color: HexColor = "#F8FAFC"
-    stroke_color: HexColor = "#020617"
+    style: Literal["clean", "panel"] = "clean"
+    active_color: HexColor = "#F5B942"
+    inactive_color: HexColor = "#FFFFFF"
+    stroke_color: HexColor = "#0A0A0A"
     panel_color: HexColorAlpha = "#020617B3"
-    font_size: int = Field(default=54, ge=32, le=80)
+    font_size: int = Field(default=64, ge=32, le=80)
     max_words_per_line: int = Field(default=4, ge=2, le=6)
-    bottom_offset: int = Field(default=300, ge=100, le=600)
+    bottom_offset: int = Field(default=430, ge=100, le=600)
 
 
 class AudioConfig(FinalContract):

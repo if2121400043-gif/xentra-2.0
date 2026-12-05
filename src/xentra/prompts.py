@@ -26,6 +26,7 @@ from .schemas import (
 
 GLOBAL_RULES = """
 - Bahasa Indonesia natural, conversational, tidak menggurui.
+- Gaya referensi: narasi orang kedua yang penasaran, sesekali pertanyaan retoris, satu angka konkret per ide, dan analogi sehari-hari.
 - 100% tanpa maskot, tanpa karakter kartun, tanpa cio_intro.
 - Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
 - Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
@@ -249,9 +250,107 @@ def visual_input(storyboard: Storyboard, topic: str) -> dict[str, Any]:
         ],
         "style_brief": {
             "format": "vertical 1080x1920",
-            "mood": "cinematic 2.5D, premium, high contrast, tidak ramai",
+            "mood": (
+                "3D low-poly cinematic diorama, warm natural light, premium, "
+                "high contrast, tidak ramai"
+            ),
+            "render_style": "diorama",
             "no_mascot": True,
+            "no_people": True,
+            "no_text_inside_3d": True,
             "icon_allowlist_only": True,
+            "coordinates": {
+                "x": "-7..7 (kiri ke kanan)",
+                "y": "0..4 (0 = menyentuh tanah)",
+                "z": "-6..6 (jauh ke dekat)",
+                "scale": "0.3..3",
+                "rotation_y": "-180..180 derajat",
+            },
+            "prop_rule": (
+                "Isi 2-4 props per scene. Pilih props yang menjelaskan ide, "
+                "bukan dekorasi acak. Tandai maksimal satu prop dengan "
+                "emphasis=true sebagai fokus kamera."
+            ),
+            "composition": (
+                "Letakkan subjek utama di sepertiga atas atau samping. "
+                "Biarkan area 60-78% tinggi frame tetap lapang untuk subtitle."
+            ),
+            "recommended_palette": {
+                "background": "#0E2230",
+                "surface": "#173442",
+                "primary": "#2E7D8C",
+                "secondary": "#9FD3D8",
+                "accent": "#F5B942",
+                "text": "#F6F1E7",
+                "muted": "#A8BFC4",
+                "success": "#7FB685",
+                "gradient_start": "#0A1A24",
+                "gradient_end": "#1B3B47",
+            },
+            "environment_allowlist": [
+                "room",
+                "island",
+                "ocean_surface",
+                "ocean_floor",
+                "datacenter",
+                "space",
+                "abstract",
+            ],
+            "camera_allowlist": [
+                "push_in",
+                "orbit",
+                "top_down",
+                "macro",
+                "pan_left",
+                "pan_right",
+                "rise",
+                "static",
+            ],
+            "lighting_allowlist": [
+                "day",
+                "sunset",
+                "underwater",
+                "studio",
+                "night",
+            ],
+            "ground_allowlist": [
+                "grass",
+                "sand",
+                "seabed",
+                "concrete",
+                "water",
+                "none",
+            ],
+            "prop_allowlist": [
+                "phone",
+                "package",
+                "package_stack",
+                "router",
+                "tower",
+                "building",
+                "cable",
+                "repeater",
+                "satellite",
+                "clock",
+                "server_rack",
+                "pixel_grid",
+                "tree",
+                "palm",
+                "rock",
+                "sign",
+                "boat",
+                "anchor",
+                "arrow",
+                "data_packet",
+                "number_card",
+                "heart",
+                "dna",
+            ],
+            "palette_rule": (
+                "Gunakan recommended_palette sebagai dasar. Boleh menggeser "
+                "satu atau dua warna, tetapi pertahankan nuansa navy, teal, "
+                "pasir, dan emas."
+            ),
         },
     }
 

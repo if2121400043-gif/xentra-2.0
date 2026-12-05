@@ -13,7 +13,7 @@
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 288,
-    "generated_at": "2026-12-04T20:20:35.530552Z"
+    "generated_at": "2026-12-05T08:38:50.098406Z"
   },
   "render": {
     "composition_id": "XentraShort",
@@ -24,17 +24,17 @@
     "crf": 18
   },
   "theme": {
-    "background": "#070B18",
-    "surface": "#101827",
-    "primary": "#6366F1",
-    "secondary": "#22D3EE",
-    "accent": "#F59E0B",
-    "text": "#F8FAFC",
-    "muted": "#94A3B8",
-    "success": "#34D399",
-    "gradient_start": "#0B1024",
-    "gradient_end": "#1E1B4B",
-    "font_family": "Plus Jakarta Sans"
+    "background": "#0E2230",
+    "surface": "#173442",
+    "primary": "#2E7D8C",
+    "secondary": "#9FD3D8",
+    "accent": "#F5B942",
+    "text": "#F6F1E7",
+    "muted": "#A8BFC4",
+    "success": "#7FB685",
+    "gradient_start": "#0A1A24",
+    "gradient_end": "#1B3B47",
+    "font_family": "Poppins"
   },
   "layout": {
     "safe_area_top": 170,
@@ -42,13 +42,14 @@
     "side_padding": 64
   },
   "subtitle": {
-    "active_color": "#FDE047",
-    "inactive_color": "#F8FAFC",
-    "stroke_color": "#020617",
-    "panel_color": "#020617B3",
-    "font_size": 54,
+    "style": "clean",
+    "active_color": "#F5B942",
+    "inactive_color": "#FFFFFF",
+    "stroke_color": "#0A0A0A",
+    "panel_color": "#02061700",
+    "font_size": 64,
     "max_words_per_line": 4,
-    "bottom_offset": 300
+    "bottom_offset": 430
   },
   "scenes": [
     {
@@ -61,7 +62,7 @@
       "headline": "Tidurmu Menentukan Harimu",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Moon",
-      "accent_color": "#22D3EE",
+      "accent_color": "#9FD3D8",
       "background_variant": "grid",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
@@ -100,6 +101,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "room",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#9FD3D8",
+        "props": [
+          {
+            "kind": "phone",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.3,
+            "scale": 1.28,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "clock",
+            "x": -1.9,
+            "y": 0.0,
+            "z": -0.4,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "arrow",
+            "x": 1.7,
+            "y": 0.02,
+            "z": 0.8,
+            "scale": 0.9,
+            "rotation_y": -35.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -247,7 +287,7 @@
       "headline": "Fakta Tidur 02",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Brain",
-      "accent_color": "#A78BFA",
+      "accent_color": "#D5CEC3",
       "background_variant": "orb",
       "transition_in": "slide_up",
       "transition_out": "zoom",
@@ -286,6 +326,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "island",
+        "camera": "orbit",
+        "lighting": "day",
+        "ground": "sand",
+        "fog": 0.24,
+        "sky_color": "#9FD3D8",
+        "ground_color": "#D5CEC3",
+        "accent_color": "#D5CEC3",
+        "props": [
+          {
+            "kind": "palm",
+            "x": -2.6,
+            "y": 0.0,
+            "z": -0.7,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "rock",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.9,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "palm",
+            "x": 3.0,
+            "y": 0.0,
+            "z": -1.8,
+            "scale": 0.85,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -433,7 +512,7 @@
       "headline": "Fakta Tidur 03",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Gauge",
-      "accent_color": "#34D399",
+      "accent_color": "#7FB685",
       "background_variant": "particles",
       "transition_in": "zoom",
       "transition_out": "wipe",
@@ -488,6 +567,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "datacenter",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#7FB685",
+        "props": [
+          {
+            "kind": "server_rack",
+            "x": -1.8,
+            "y": 0.0,
+            "z": 0.2,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "server_rack",
+            "x": 1.8,
+            "y": 0.0,
+            "z": -0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "pixel_grid",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.6,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -640,7 +758,7 @@
       "headline": "Fakta Tidur 04",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Scale",
-      "accent_color": "#F59E0B",
+      "accent_color": "#F5B942",
       "background_variant": "waves",
       "transition_in": "wipe",
       "transition_out": "fade",
@@ -685,6 +803,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "room",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#F5B942",
+        "props": [
+          {
+            "kind": "package",
+            "x": -1.9,
+            "y": 0.0,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "package_stack",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 0.0,
+            "y": 0.02,
+            "z": 1.9,
+            "scale": 0.8,
+            "rotation_y": 90.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -832,7 +989,7 @@
       "headline": "Fakta Tidur 05",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Clock",
-      "accent_color": "#22D3EE",
+      "accent_color": "#9FD3D8",
       "background_variant": "nebula",
       "transition_in": "fade",
       "transition_out": "slide_left",
@@ -887,6 +1044,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "ocean_surface",
+        "camera": "pan_right",
+        "lighting": "sunset",
+        "ground": "water",
+        "fog": 0.34,
+        "sky_color": "#F2C879",
+        "ground_color": "#2E7D8C",
+        "accent_color": "#9FD3D8",
+        "props": [
+          {
+            "kind": "boat",
+            "x": -1.7,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 1.3,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 1.3,
+            "y": 0.02,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 90.0,
+            "emphasis": false
+          },
+          {
+            "kind": "repeater",
+            "x": 2.5,
+            "y": 0.0,
+            "z": -1.3,
+            "scale": 0.8,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -1034,7 +1230,7 @@
       "headline": "Fakta Tidur 06",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Lightbulb",
-      "accent_color": "#A78BFA",
+      "accent_color": "#D5CEC3",
       "background_variant": "spotlight",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
@@ -1073,6 +1269,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "space",
+        "camera": "rise",
+        "lighting": "night",
+        "ground": "none",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#0E2230",
+        "accent_color": "#D5CEC3",
+        "props": [
+          {
+            "kind": "satellite",
+            "x": -1.5,
+            "y": 0.35,
+            "z": 0.2,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "dna",
+            "x": 1.5,
+            "y": 0.2,
+            "z": -0.4,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "number_card",
+            "x": 0.0,
+            "y": 0.6,
+            "z": -2.4,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -1225,7 +1460,7 @@
       "headline": "Fakta Tidur 07",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "HeartPulse",
-      "accent_color": "#34D399",
+      "accent_color": "#7FB685",
       "background_variant": "aurora",
       "transition_in": "slide_up",
       "transition_out": "zoom",
@@ -1264,6 +1499,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "island",
+        "camera": "orbit",
+        "lighting": "day",
+        "ground": "sand",
+        "fog": 0.24,
+        "sky_color": "#9FD3D8",
+        "ground_color": "#D5CEC3",
+        "accent_color": "#7FB685",
+        "props": [
+          {
+            "kind": "palm",
+            "x": -2.6,
+            "y": 0.0,
+            "z": -0.7,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "rock",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.9,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "palm",
+            "x": 3.0,
+            "y": 0.0,
+            "z": -1.8,
+            "scale": 0.85,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -1411,7 +1685,7 @@
       "headline": "Fakta Tidur 08",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Activity",
-      "accent_color": "#F59E0B",
+      "accent_color": "#F5B942",
       "background_variant": "grid",
       "transition_in": "zoom",
       "transition_out": "wipe",
@@ -1466,6 +1740,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "datacenter",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#F5B942",
+        "props": [
+          {
+            "kind": "server_rack",
+            "x": -1.8,
+            "y": 0.0,
+            "z": 0.2,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "server_rack",
+            "x": 1.8,
+            "y": 0.0,
+            "z": -0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "pixel_grid",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.6,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -1618,7 +1931,7 @@
       "headline": "Fakta Tidur 09",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "ShieldCheck",
-      "accent_color": "#22D3EE",
+      "accent_color": "#9FD3D8",
       "background_variant": "orb",
       "transition_in": "wipe",
       "transition_out": "fade",
@@ -1663,6 +1976,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "room",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#9FD3D8",
+        "props": [
+          {
+            "kind": "package",
+            "x": -1.9,
+            "y": 0.0,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "package_stack",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 0.0,
+            "y": 0.02,
+            "z": 1.9,
+            "scale": 0.8,
+            "rotation_y": 90.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -1810,7 +2162,7 @@
       "headline": "Fakta Tidur 10",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Timer",
-      "accent_color": "#A78BFA",
+      "accent_color": "#D5CEC3",
       "background_variant": "particles",
       "transition_in": "fade",
       "transition_out": "slide_left",
@@ -1865,6 +2217,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "ocean_surface",
+        "camera": "pan_right",
+        "lighting": "sunset",
+        "ground": "water",
+        "fog": 0.34,
+        "sky_color": "#F2C879",
+        "ground_color": "#2E7D8C",
+        "accent_color": "#D5CEC3",
+        "props": [
+          {
+            "kind": "boat",
+            "x": -1.7,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 1.3,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 1.3,
+            "y": 0.02,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 90.0,
+            "emphasis": false
+          },
+          {
+            "kind": "repeater",
+            "x": 2.5,
+            "y": 0.0,
+            "z": -1.3,
+            "scale": 0.8,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2012,7 +2403,7 @@
       "headline": "Fakta Tidur 11",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Sparkles",
-      "accent_color": "#34D399",
+      "accent_color": "#7FB685",
       "background_variant": "waves",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
@@ -2051,6 +2442,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "space",
+        "camera": "rise",
+        "lighting": "night",
+        "ground": "none",
+        "fog": 0.46,
+        "sky_color": "#0A1420",
+        "ground_color": "#0E2230",
+        "accent_color": "#7FB685",
+        "props": [
+          {
+            "kind": "satellite",
+            "x": -1.5,
+            "y": 0.35,
+            "z": 0.2,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "dna",
+            "x": 1.5,
+            "y": 0.2,
+            "z": -0.4,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "number_card",
+            "x": 0.0,
+            "y": 0.6,
+            "z": -2.4,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2203,7 +2633,7 @@
       "headline": "Fakta Tidur 12",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "BookOpen",
-      "accent_color": "#F59E0B",
+      "accent_color": "#F5B942",
       "background_variant": "nebula",
       "transition_in": "slide_up",
       "transition_out": "zoom",
@@ -2242,6 +2672,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "island",
+        "camera": "orbit",
+        "lighting": "day",
+        "ground": "sand",
+        "fog": 0.24,
+        "sky_color": "#9FD3D8",
+        "ground_color": "#D5CEC3",
+        "accent_color": "#F5B942",
+        "props": [
+          {
+            "kind": "palm",
+            "x": -2.6,
+            "y": 0.0,
+            "z": -0.7,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "rock",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.9,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "palm",
+            "x": 3.0,
+            "y": 0.0,
+            "z": -1.8,
+            "scale": 0.85,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2389,7 +2858,7 @@
       "headline": "Fakta Tidur 13",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "TrendingUp",
-      "accent_color": "#22D3EE",
+      "accent_color": "#9FD3D8",
       "background_variant": "spotlight",
       "transition_in": "zoom",
       "transition_out": "wipe",
@@ -2444,6 +2913,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "datacenter",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#9FD3D8",
+        "props": [
+          {
+            "kind": "server_rack",
+            "x": -1.8,
+            "y": 0.0,
+            "z": 0.2,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "server_rack",
+            "x": 1.8,
+            "y": 0.0,
+            "z": -0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "pixel_grid",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.6,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2596,7 +3104,7 @@
       "headline": "Fakta Tidur 14",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Coffee",
-      "accent_color": "#A78BFA",
+      "accent_color": "#D5CEC3",
       "background_variant": "aurora",
       "transition_in": "wipe",
       "transition_out": "fade",
@@ -2641,6 +3149,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "room",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "concrete",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#3A4650",
+        "accent_color": "#D5CEC3",
+        "props": [
+          {
+            "kind": "package",
+            "x": -1.9,
+            "y": 0.0,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "package_stack",
+            "x": 1.9,
+            "y": 0.0,
+            "z": 0.4,
+            "scale": 1.1,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 0.0,
+            "y": 0.02,
+            "z": 1.9,
+            "scale": 0.8,
+            "rotation_y": 90.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2788,7 +3335,7 @@
       "headline": "Fakta Tidur 15",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Sun",
-      "accent_color": "#34D399",
+      "accent_color": "#7FB685",
       "background_variant": "grid",
       "transition_in": "fade",
       "transition_out": "slide_left",
@@ -2843,6 +3390,45 @@
         "question": "",
         "prompt": "",
         "keywords": []
+      },
+      "diorama": {
+        "environment": "ocean_surface",
+        "camera": "pan_right",
+        "lighting": "sunset",
+        "ground": "water",
+        "fog": 0.34,
+        "sky_color": "#F2C879",
+        "ground_color": "#2E7D8C",
+        "accent_color": "#7FB685",
+        "props": [
+          {
+            "kind": "boat",
+            "x": -1.7,
+            "y": 0.02,
+            "z": 0.2,
+            "scale": 1.3,
+            "rotation_y": 0.0,
+            "emphasis": true
+          },
+          {
+            "kind": "arrow",
+            "x": 1.3,
+            "y": 0.02,
+            "z": 0.6,
+            "scale": 1.2,
+            "rotation_y": 90.0,
+            "emphasis": false
+          },
+          {
+            "kind": "repeater",
+            "x": 2.5,
+            "y": 0.0,
+            "z": -1.3,
+            "scale": 0.8,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
+        ]
       },
       "sfx": [
         {
@@ -2990,7 +3576,7 @@
       "headline": "Jam Berapa Kamu Tidur?",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "MessageCircle",
-      "accent_color": "#F59E0B",
+      "accent_color": "#F5B942",
       "background_variant": "orb",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
@@ -3032,6 +3618,45 @@
           "tidur",
           "kesehatan",
           "kebiasaan"
+        ]
+      },
+      "diorama": {
+        "environment": "abstract",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "none",
+        "fog": 0.2,
+        "sky_color": "#1B2B36",
+        "ground_color": "#0E2230",
+        "accent_color": "#F5B942",
+        "props": [
+          {
+            "kind": "arrow",
+            "x": 0.0,
+            "y": 0.02,
+            "z": 0.4,
+            "scale": 1.4,
+            "rotation_y": 90.0,
+            "emphasis": true
+          },
+          {
+            "kind": "number_card",
+            "x": 1.9,
+            "y": 0.4,
+            "z": -0.6,
+            "scale": 1.0,
+            "rotation_y": 0.0,
+            "emphasis": false
+          },
+          {
+            "kind": "heart",
+            "x": -1.9,
+            "y": 0.3,
+            "z": -0.8,
+            "scale": 0.9,
+            "rotation_y": 0.0,
+            "emphasis": false
+          }
         ]
       },
       "sfx": [

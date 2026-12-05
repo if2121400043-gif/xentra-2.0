@@ -62,7 +62,87 @@ ICONS = [
 ]
 BACKGROUNDS = ["aurora", "grid", "orb", "particles", "waves", "nebula", "spotlight"]
 TRANSITIONS = ["fade", "slide_left", "slide_up", "zoom", "wipe"]
-ACCENTS = ["#F59E0B", "#22D3EE", "#A78BFA", "#34D399"]
+ACCENTS = ["#F5B942", "#9FD3D8", "#D5CEC3", "#7FB685"]
+
+DIORAMA_BY_TEMPLATE = {
+    "hook_kinetic": {
+        "environment": "room",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "phone", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.28, "emphasis": True},
+            {"kind": "clock", "x": -1.9, "y": 0.0, "z": -0.4, "scale": 0.9},
+            {"kind": "arrow", "x": 1.7, "y": 0.02, "z": 0.8, "scale": 0.9, "rotation_y": -35},
+        ],
+    },
+    "hero_spotlight": {
+        "environment": "island",
+        "camera": "orbit",
+        "lighting": "day",
+        "ground": "sand",
+        "props": [
+            {"kind": "palm", "x": -2.6, "y": 0.0, "z": -0.7, "scale": 1.0},
+            {"kind": "rock", "x": 1.9, "y": 0.0, "z": 0.9, "scale": 1.0, "emphasis": True},
+            {"kind": "palm", "x": 3.0, "y": 0.0, "z": -1.8, "scale": 0.85},
+        ],
+    },
+    "data_counter": {
+        "environment": "datacenter",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "server_rack", "x": -1.8, "y": 0.0, "z": 0.2, "scale": 1.2, "emphasis": True},
+            {"kind": "server_rack", "x": 1.8, "y": 0.0, "z": -0.4, "scale": 1.1},
+            {"kind": "pixel_grid", "x": 0.0, "y": 0.0, "z": 1.6, "scale": 1.0},
+        ],
+    },
+    "split_compare": {
+        "environment": "room",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "package", "x": -1.9, "y": 0.0, "z": 0.6, "scale": 1.2, "emphasis": True},
+            {"kind": "package_stack", "x": 1.9, "y": 0.0, "z": 0.4, "scale": 1.1, "emphasis": True},
+            {"kind": "arrow", "x": 0.0, "y": 0.02, "z": 1.9, "scale": 0.8, "rotation_y": 90},
+        ],
+    },
+    "process_flow": {
+        "environment": "ocean_surface",
+        "camera": "pan_right",
+        "lighting": "sunset",
+        "ground": "water",
+        "props": [
+            {"kind": "boat", "x": -1.7, "y": 0.02, "z": 0.2, "scale": 1.3, "emphasis": True},
+            {"kind": "arrow", "x": 1.3, "y": 0.02, "z": 0.6, "scale": 1.2, "rotation_y": 90},
+            {"kind": "repeater", "x": 2.5, "y": 0.0, "z": -1.3, "scale": 0.8},
+        ],
+    },
+    "callout_quote": {
+        "environment": "space",
+        "camera": "rise",
+        "lighting": "night",
+        "ground": "none",
+        "props": [
+            {"kind": "satellite", "x": -1.5, "y": 0.35, "z": 0.2, "scale": 1.2, "emphasis": True},
+            {"kind": "dna", "x": 1.5, "y": 0.2, "z": -0.4, "scale": 1.0},
+            {"kind": "number_card", "x": 0.0, "y": 0.6, "z": -2.4, "scale": 0.9},
+        ],
+    },
+    "discussion_cta": {
+        "environment": "abstract",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "none",
+        "props": [
+            {"kind": "arrow", "x": 0.0, "y": 0.02, "z": 0.4, "scale": 1.4, "rotation_y": 90, "emphasis": True},
+            {"kind": "number_card", "x": 1.9, "y": 0.4, "z": -0.6, "scale": 1.0},
+            {"kind": "heart", "x": -1.9, "y": 0.3, "z": -0.8, "scale": 0.9},
+        ],
+    },
+}
 
 
 def _words(duration: int) -> list[dict[str, Any]]:
@@ -127,6 +207,11 @@ def build_raw_bundle() -> dict[str, Any]:
             "cta": {"question": "", "prompt": "", "keywords": []},
             "sfx": [{"name": "whoosh", "frame": 0, "volume": 0.45}],
             "words": _words(duration),
+        }
+
+        scene["diorama"] = {
+            **DIORAMA_BY_TEMPLATE[template],
+            "accent_color": scene["accent_color"],
         }
 
         if template == "data_counter":
@@ -216,16 +301,16 @@ def build_raw_bundle() -> dict[str, Any]:
             "crf": 18,
         },
         "theme": {
-            "background": "#070B18",
-            "surface": "#101827",
-            "primary": "#6366F1",
-            "secondary": "#22D3EE",
-            "accent": "#F59E0B",
-            "text": "#F8FAFC",
-            "muted": "#94A3B8",
-            "success": "#34D399",
-            "gradient_start": "#0B1024",
-            "gradient_end": "#1E1B4B",
+            "background": "#0E2230",
+            "surface": "#173442",
+            "primary": "#2E7D8C",
+            "secondary": "#9FD3D8",
+            "accent": "#F5B942",
+            "text": "#F6F1E7",
+            "muted": "#A8BFC4",
+            "success": "#7FB685",
+            "gradient_start": "#0A1A24",
+            "gradient_end": "#1B3B47",
         },
         "layout": {
             "safe_area_top": 170,
@@ -233,13 +318,14 @@ def build_raw_bundle() -> dict[str, Any]:
             "side_padding": 64,
         },
         "subtitle": {
-            "active_color": "#FDE047",
-            "inactive_color": "#F8FAFC",
-            "stroke_color": "#020617",
-            "panel_color": "#020617B3",
-            "font_size": 54,
+            "style": "clean",
+            "active_color": "#F5B942",
+            "inactive_color": "#FFFFFF",
+            "stroke_color": "#0A0A0A",
+            "panel_color": "#02061700",
+            "font_size": 64,
             "max_words_per_line": 4,
-            "bottom_offset": 300,
+            "bottom_offset": 430,
         },
         "scenes": scenes,
         "audio": {

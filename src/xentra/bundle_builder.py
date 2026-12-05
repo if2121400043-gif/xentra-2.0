@@ -14,8 +14,11 @@ from .schemas import (
     MIN_WORDS,
     SCENE_TAIL_FRAMES,
     ContentBrief,
+    DioramaGround,
+    DioramaLighting,
     ProductionBundle,
     ResearchDossier,
+    SceneVisual,
     ScriptDraft,
     SocialMetadata,
     SoundDesignPlan,
@@ -125,6 +128,72 @@ def _fit_scene_durations(
     return durations
 
 
+def _mix_hex(start: str, end: str, amount: float) -> str:
+    """Blend two validated hex colors without pulling in a color library."""
+    span = max(0.0, min(1.0, amount))
+
+    def channels(value: str) -> tuple[int, int, int]:
+        raw = value.lstrip("#")
+        return tuple(int(raw[index : index + 2], 16) for index in (0, 2, 4))
+
+    left = channels(start)
+    right = channels(end)
+    return "#" + "".join(
+        f"{round(a + (b - a) * span):02X}"
+        for a, b in zip(left, right, strict=True)
+    )
+
+
+def _diorama_colors(
+    palette: Any,
+    lighting: DioramaLighting,
+    ground: DioramaGround,
+) -> tuple[str, str]:
+    if lighting == DioramaLighting.DAY:
+        sky = _mix_hex(palette.secondary, palette.background, 0.28)
+    elif lighting == DioramaLighting.SUNSET:
+        sky = _mix_hex(palette.accent, palette.gradient_start, 0.42)
+    elif lighting == DioramaLighting.UNDERWATER:
+        sky = _mix_hex(palette.background, palette.primary, 0.34)
+    elif lighting == DioramaLighting.NIGHT:
+        sky = _mix_hex(palette.background, "#020617", 0.42)
+    else:
+        sky = _mix_hex(palette.surface, palette.background, 0.45)
+
+    if ground == DioramaGround.SAND:
+        ground_color = "#D5CEC3"
+    elif ground == DioramaGround.GRASS:
+        ground_color = _mix_hex(palette.secondary, palette.success, 0.55)
+    elif ground == DioramaGround.SEABED:
+        ground_color = _mix_hex(palette.primary, palette.background, 0.5)
+    elif ground == DioramaGround.WATER:
+        ground_color = _mix_hex(palette.secondary, palette.primary, 0.45)
+    elif ground == DioramaGround.CONCRETE:
+        ground_color = _mix_hex(palette.surface, palette.background, 0.3)
+    else:
+        ground_color = palette.background
+    return sky, ground_color
+
+
+def _diorama_block(visual: SceneVisual, palette: Any) -> dict[str, Any]:
+    sky, ground_color = _diorama_colors(
+        palette, visual.diorama_lighting, visual.diorama_ground
+    )
+    return {
+        "environment": visual.diorama_environment.value,
+        "camera": visual.diorama_camera.value,
+        "lighting": visual.diorama_lighting.value,
+        "ground": visual.diorama_ground.value,
+        "fog": max(0.0, min(1.0, visual.diorama_fog)),
+        "sky_color": sky,
+        "ground_color": ground_color,
+        "accent_color": visual.accent_color,
+        "props": [
+            prop.model_dump(mode="json") for prop in visual.diorama_props
+        ],
+    }
+
+
 def _scene_sfx(
     sound: SoundDesignPlan,
     scene_index: int,
@@ -158,6 +227,7 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
     visual_by_index = {scene.index: scene for scene in inputs.visual.scenes}
     voice_by_index = {scene.index: scene for scene in inputs.voice.scenes}
     speech_by_index = inputs.speech.by_index()
+    palette = inputs.visual.palette
 
     audio_frames = [
         ms_to_frames(speech_by_index[scene.index].duration_ms)
@@ -230,6 +300,7 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                     "prompt": story.cta_prompt,
                     "keywords": story.cta_keywords,
                 },
+                "diorama": _diorama_block(visual, palette),
                 "sfx": _scene_sfx(inputs.sound, story.index, duration),
                 "words": words,
             }
@@ -246,7 +317,6 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
     voiceover_src = (
         "audio/voiceover.mp3" if inputs.speech.mp3_path else "audio/voiceover.wav"
     )
-    palette = inputs.visual.palette
 
     raw: dict[str, Any] = {
         "meta": {
@@ -284,13 +354,14 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
             "side_padding": 64,
         },
         "subtitle": {
-            "active_color": "#FDE047",
-            "inactive_color": "#F8FAFC",
-            "stroke_color": "#020617",
-            "panel_color": "#020617B3",
-            "font_size": 54,
+            "style": "clean",
+            "active_color": "#F5B942",
+            "inactive_color": "#FFFFFF",
+            "stroke_color": "#0A0A0A",
+            "panel_color": "#02061700",
+            "font_size": 64,
             "max_words_per_line": 4,
-            "bottom_offset": 300,
+            "bottom_offset": 430,
         },
         "scenes": scenes,
         "audio": {

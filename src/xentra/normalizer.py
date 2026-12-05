@@ -27,6 +27,10 @@ from .schemas import (
     BackgroundVariant,
     ComparisonBlock,
     CtaBlock,
+    DioramaCamera,
+    DioramaEnvironment,
+    DioramaGround,
+    DioramaLighting,
     IconName,
     LayoutConfig,
     ProcessBlock,
@@ -40,6 +44,11 @@ from .schemas import (
     SubtitleStyle,
     Theme,
     TransitionType,
+    coerce_diorama_camera,
+    coerce_diorama_environment,
+    coerce_diorama_ground,
+    coerce_diorama_lighting,
+    coerce_diorama_prop_kind,
     template_content_issues,
     word_count,
 )
@@ -394,6 +403,188 @@ def _normalize_cta(raw: Any, template: SceneTemplate) -> dict[str, Any]:
     return {"question": question, "prompt": prompt, "keywords": keywords}
 
 
+_DIORAMA_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
+    SceneTemplate.HOOK_KINETIC: {
+        "environment": "room",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "phone", "x": 0.0, "y": 1.9, "z": 0.3, "scale": 1.5, "emphasis": True},
+            {"kind": "arrow", "x": 1.7, "y": 1.2, "z": 0.8, "scale": 1.2, "rotation_y": -35.0},
+        ],
+    },
+    SceneTemplate.HERO_SPOTLIGHT: {
+        "environment": "island",
+        "camera": "orbit",
+        "lighting": "day",
+        "ground": "sand",
+        "props": [
+            {"kind": "palm", "x": -2.3, "y": 0.0, "z": 0.4, "scale": 1.5},
+            {"kind": "rock", "x": 1.9, "y": 0.0, "z": 1.0, "scale": 1.1},
+            {"kind": "palm", "x": 2.7, "y": 0.0, "z": -1.3, "scale": 1.1},
+        ],
+    },
+    SceneTemplate.DATA_COUNTER: {
+        "environment": "datacenter",
+        "camera": "push_in",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "server_rack", "x": -1.8, "y": 0.0, "z": 0.2, "scale": 1.2, "emphasis": True},
+            {"kind": "server_rack", "x": 1.8, "y": 0.0, "z": -0.4, "scale": 1.1},
+            {"kind": "pixel_grid", "x": 0.0, "y": 0.0, "z": 1.6, "scale": 1.0},
+        ],
+    },
+    SceneTemplate.SPLIT_COMPARE: {
+        "environment": "room",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "concrete",
+        "props": [
+            {"kind": "package", "x": -1.9, "y": 0.5, "z": 0.6, "scale": 1.2, "emphasis": True},
+            {"kind": "package_stack", "x": 1.9, "y": 0.0, "z": 0.4, "scale": 1.1, "emphasis": True},
+            {"kind": "arrow", "x": 0.0, "y": 0.2, "z": 1.9, "scale": 0.8},
+        ],
+    },
+    SceneTemplate.PROCESS_FLOW: {
+        "environment": "ocean_surface",
+        "camera": "pan_right",
+        "lighting": "sunset",
+        "ground": "water",
+        "props": [
+            {"kind": "boat", "x": -1.7, "y": 0.2, "z": 0.2, "scale": 1.3, "emphasis": True},
+            {"kind": "arrow", "x": 1.3, "y": 0.9, "z": 0.6, "scale": 1.2, "rotation_y": 90.0},
+            {"kind": "repeater", "x": 2.5, "y": 0.0, "z": -1.3, "scale": 0.8},
+        ],
+    },
+    SceneTemplate.CALLOUT_QUOTE: {
+        "environment": "space",
+        "camera": "rise",
+        "lighting": "night",
+        "ground": "none",
+        "props": [
+            {"kind": "satellite", "x": -1.5, "y": 1.6, "z": 0.2, "scale": 1.2, "emphasis": True},
+            {"kind": "arrow", "x": 1.3, "y": 1.0, "z": 0.6, "scale": 1.0},
+            {"kind": "number_card", "x": 0.0, "y": 2.5, "z": -1.7, "scale": 0.9},
+        ],
+    },
+    SceneTemplate.DISCUSSION_CTA: {
+        "environment": "abstract",
+        "camera": "static",
+        "lighting": "studio",
+        "ground": "none",
+        "props": [
+            {"kind": "arrow", "x": 0.0, "y": 1.0, "z": 0.4, "scale": 1.6, "emphasis": True},
+            {"kind": "number_card", "x": 1.9, "y": 1.4, "z": -0.6, "scale": 1.0},
+            {"kind": "heart", "x": -1.9, "y": 1.3, "z": -0.8, "scale": 0.9},
+        ],
+    },
+}
+
+_DIORAMA_FOG_DEFAULT = {
+    DioramaLighting.DAY: 0.24,
+    DioramaLighting.SUNSET: 0.34,
+    DioramaLighting.UNDERWATER: 0.62,
+    DioramaLighting.STUDIO: 0.20,
+    DioramaLighting.NIGHT: 0.46,
+}
+
+_DIORAMA_SKY_DEFAULT = {
+    DioramaLighting.DAY: "#9FD3D8",
+    DioramaLighting.SUNSET: "#F2C879",
+    DioramaLighting.UNDERWATER: "#0E3A4A",
+    DioramaLighting.STUDIO: "#1B2B36",
+    DioramaLighting.NIGHT: "#0A1420",
+}
+
+_DIORAMA_GROUND_DEFAULT = {
+    DioramaGround.GRASS: "#6E8B5A",
+    DioramaGround.SAND: "#D5CEC3",
+    DioramaGround.SEABED: "#3E5C5E",
+    DioramaGround.CONCRETE: "#3A4650",
+    DioramaGround.WATER: "#2E7D8C",
+    DioramaGround.NONE: "#0E2230",
+}
+
+
+def _normalize_diorama_prop(item: Any) -> dict[str, Any] | None:
+    if isinstance(item, str):
+        item = {"kind": item}
+    if not isinstance(item, Mapping):
+        return None
+    return {
+        "kind": coerce_diorama_prop_kind(item.get("kind")).value,
+        "x": max(-7.0, min(7.0, _as_float(item.get("x"), 0.0))),
+        "y": max(0.0, min(4.0, _as_float(item.get("y"), 0.0))),
+        "z": max(-6.0, min(6.0, _as_float(item.get("z"), 0.0))),
+        "scale": max(0.3, min(3.0, _as_float(item.get("scale"), 1.0))),
+        "rotation_y": max(
+            -180.0, min(180.0, _as_float(item.get("rotation_y"), 0.0))
+        ),
+        "emphasis": bool(item.get("emphasis", False)),
+    }
+
+
+def _normalize_diorama(
+    raw: Any,
+    template: SceneTemplate,
+    accent: str,
+) -> dict[str, Any]:
+    data = _as_dict(raw)
+    defaults = _DIORAMA_DEFAULTS[template]
+
+    environment = coerce_diorama_environment(
+        data.get("environment") or defaults["environment"]
+    )
+    camera = coerce_diorama_camera(data.get("camera") or defaults["camera"])
+    lighting = coerce_diorama_lighting(
+        data.get("lighting") or defaults["lighting"]
+    )
+    ground = coerce_diorama_ground(data.get("ground") or defaults["ground"])
+
+    props: list[dict[str, Any]] = []
+    raw_props = _as_list(data.get("props")) or defaults["props"]
+    for item in raw_props[:6]:
+        prop = _normalize_diorama_prop(item)
+        if prop is not None:
+            props.append(prop)
+    if not props:
+        props = [
+            {
+                "kind": "rock",
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "scale": 1.0,
+                "rotation_y": 0.0,
+                "emphasis": False,
+            }
+        ]
+
+    return {
+        "environment": environment.value,
+        "camera": camera.value,
+        "lighting": lighting.value,
+        "ground": ground.value,
+        "fog": max(
+            0.0,
+            min(
+                1.0,
+                _as_float(data.get("fog"), _DIORAMA_FOG_DEFAULT[lighting]),
+            ),
+        ),
+        "sky_color": _safe_color(
+            data.get("sky_color"), _DIORAMA_SKY_DEFAULT[lighting]
+        ),
+        "ground_color": _safe_color(
+            data.get("ground_color"), _DIORAMA_GROUND_DEFAULT[ground]
+        ),
+        "accent_color": _safe_color(data.get("accent_color"), accent),
+        "props": props,
+    }
+
+
 def _normalize_scene(
     raw: Any,
     index: int,
@@ -456,6 +647,11 @@ def _normalize_scene(
         ),
         "quote": _normalize_quote(data.get("quote"), template, headline),
         "cta": _normalize_cta(data.get("cta"), template),
+        "diorama": _normalize_diorama(
+            data.get("diorama"),
+            template,
+            _safe_color(data.get("accent_color"), default_accent),
+        ),
         "sfx": _normalize_sfx(data.get("sfx"), duration),
         "words": _normalize_words(data.get("words"), narration, duration),
     }
@@ -491,17 +687,19 @@ def _normalize_layout(raw: Any) -> dict[str, Any]:
 def _normalize_subtitle(raw: Any) -> dict[str, Any]:
     defaults = SubtitleStyle().model_dump(mode="json")
     data = _as_dict(raw)
+    style = _as_str(data.get("style"), str(defaults["style"])).lower()
+    defaults["style"] = style if style in {"clean", "panel"} else "clean"
     for key in ("active_color", "inactive_color", "stroke_color"):
         defaults[key] = _safe_color(data.get(key), str(defaults[key]))
     defaults["panel_color"] = _safe_color_alpha(
         data.get("panel_color"), str(defaults["panel_color"])
     )
-    defaults["font_size"] = max(32, min(80, _as_int(data.get("font_size"), 54)))
+    defaults["font_size"] = max(32, min(80, _as_int(data.get("font_size"), 64)))
     defaults["max_words_per_line"] = max(
         2, min(6, _as_int(data.get("max_words_per_line"), 4))
     )
     defaults["bottom_offset"] = max(
-        100, min(600, _as_int(data.get("bottom_offset"), 300))
+        100, min(600, _as_int(data.get("bottom_offset"), 430))
     )
     return defaults
 
