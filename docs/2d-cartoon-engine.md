@@ -250,3 +250,11 @@ A repository-level audit after the renderer slice identified the remaining produ
 **Verification status:** GitHub does not currently report a workflow run for the latest branch commit. Neither pytest nor Remotion typecheck has been executed in this environment. Do not treat Phase 1 as complete until those checks and a deterministic render pass.
 
 **Next implementation order:** (1) extend Nadia's Pydantic output contract with a video-level profile and per-scene cartoon visuals, (2) add mode-aware visual prompt instructions, (3) map those fields into ProductionBundle in bundle_builder, (4) add unit tests and a silent render fixture, then (5) convert the seven templates to compositions that respect the cartoon stage and text/subtitle safe areas.
+
+
+### Opt-in Nadia-to-bundle wiring
+- `VisualDesignPlan` now carries an optional video-level `character_profile` and per-scene `cartoon_scenes`, while retaining the legacy visual fields for backward compatibility.
+- Nadia receives an explicit `cartoon_mode.enabled` instruction from the pipeline.
+- `XENTRA_CARTOON_2D=true` opts into the cartoon bundle; the default remains legacy diorama. The bundle builder requires one valid profile and a scene visual for every storyboard scene before enabling the renderer.
+- The TypeScript contract now checks that each cartoon visual index matches its parent scene.
+- This wiring has not yet been verified by pytest, typecheck, or an actual Remotion render. The flag must remain off for production until those checks pass.
