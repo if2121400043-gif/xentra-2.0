@@ -14,6 +14,7 @@ Design rules
 
 from __future__ import annotations
 
+import logging
 import re
 from collections import Counter
 from datetime import UTC, datetime
@@ -27,6 +28,8 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+logger = logging.getLogger(__name__)
 
 # =============================================================================
 # Production constants
@@ -186,6 +189,7 @@ class IconName(str, Enum):
     CREDIT_CARD = "CreditCard"
     DROPLETS = "Droplets"
     DUMBBELL = "Dumbbell"
+    EGG = "Egg"
     EYE = "Eye"
     FLAME = "Flame"
     FLASK = "FlaskConical"
@@ -226,6 +230,68 @@ class IconName(str, Enum):
     WIFI = "Wifi"
     WIND = "Wind"
     ZAP = "Zap"
+
+
+_ICON_FALLBACKS = (
+    IconName.SPARKLES,
+    IconName.LIGHTBULB,
+    IconName.TARGET,
+    IconName.EYE,
+    IconName.ZAP,
+    IconName.HEART,
+)
+
+# Common model choices that are not in the curated allowlist. Mapping them is
+# safer than failing the whole run after the visual role has already succeeded.
+_ICON_SYNONYMS: dict[str, IconName] = {
+    "baby": IconName.HEART,
+    "birth": IconName.EGG,
+    "bug": IconName.ACTIVITY,
+    "dna": IconName.ATOM,
+    "fish": IconName.DROPLETS,
+    "footprint": IconName.MAP_PIN,
+    "footprints": IconName.MAP_PIN,
+    "gender": IconName.HEART,
+    "lizard": IconName.ACTIVITY,
+    "microscope": IconName.FLASK,
+    "mountain": IconName.GLOBE,
+    "paw": IconName.HEART,
+    "pawprint": IconName.HEART,
+    "reptile": IconName.ACTIVITY,
+    "ruler": IconName.SCALE,
+    "stethoscope": IconName.HEART_PULSE,
+    "tree": IconName.LEAF,
+    "treepine": IconName.LEAF,
+    "utensils": IconName.COFFEE,
+    "weight": IconName.SCALE,
+    "worm": IconName.ACTIVITY,
+}
+
+
+def _icon_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+_ICON_BY_KEY = {_icon_key(member.value): member for member in IconName}
+
+
+def _coerce_icon(value: object) -> IconName:
+    """Keep valid icons, map common synonyms, and never fail on a stray name."""
+    if isinstance(value, IconName):
+        return value
+    text = str(value or "").strip()
+    key = _icon_key(text)
+    if key in _ICON_BY_KEY:
+        return _ICON_BY_KEY[key]
+    synonym = _ICON_SYNONYMS.get(key)
+    if synonym is not None:
+        logger.warning("Mapped unknown icon %r to %s", text, synonym.value)
+        return synonym
+    fallback = _ICON_FALLBACKS[
+        sum(ord(char) for char in key) % len(_ICON_FALLBACKS)
+    ]
+    logger.warning("Unknown icon %r; falling back to %s", text, fallback.value)
+    return fallback
 
 
 # =============================================================================
@@ -413,6 +479,11 @@ class ProcessStepDraft(AIContract):
     description: str = Field(default="", max_length=180)
     icon: IconName = IconName.LIGHTBULB
 
+    @field_validator("icon", mode="before")
+    @classmethod
+    def normalize_icon(cls, value: object) -> IconName:
+        return _coerce_icon(value)
+
 
 class StoryboardScene(AIContract):
     index: int = Field(ge=1, le=MAX_SCENES)
@@ -565,6 +636,11 @@ class SceneVisual(AIContract):
     accent_color: HexColor = "#F59E0B"
     background_variant: BackgroundVariant = BackgroundVariant.AURORA
     visual_metaphor: str = Field(default="", max_length=200)
+
+    @field_validator("icon", mode="before")
+    @classmethod
+    def normalize_icon(cls, value: object) -> IconName:
+        return _coerce_icon(value)
 
 
 class VisualDesignPlan(AIContract):

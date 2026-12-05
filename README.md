@@ -217,3 +217,5 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
   match exactly. There is no mapping layer to drift.
 - **Locked visual system.** AI selects from an icon allowlist and a fixed set of
   background variants. It cannot write React, CSS, or arbitrary asset names.
+  A stray icon name is mapped to a safe synonym or fallback with a warning
+  instead of failing a run after the expensive audio and storyboard stages.

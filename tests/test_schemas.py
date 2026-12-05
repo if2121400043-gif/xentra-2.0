@@ -6,10 +6,13 @@ from pydantic import ValidationError
 from xentra.schemas import (
     FactCheckItem,
     FactCheckReport,
+    IconName,
     ProductionBundle,
     SceneTemplate,
+    SceneVisual,
     ScriptDraft,
     ScriptScene,
+    VisualDesignPlan,
     word_count,
 )
 
@@ -27,6 +30,42 @@ def _script_with(narration: str, last: str) -> ScriptDraft:
         scenes=scenes,
         closing_question="Jam berapa kamu biasanya tidur?",
     )
+
+
+def test_scene_visual_accepts_egg_icon() -> None:
+    visual = SceneVisual(index=1, icon="Egg")
+
+    assert visual.icon is IconName.EGG
+
+
+def test_scene_visual_normalizes_icon_spelling() -> None:
+    assert SceneVisual(index=1, icon="alarm clock").icon is IconName.ALARM_CLOCK
+    assert SceneVisual(index=1, icon="check_circle_2").icon is IconName.CHECK_CIRCLE
+
+
+def test_scene_visual_maps_common_unknown_icons() -> None:
+    assert SceneVisual(index=1, icon="Dna").icon is IconName.ATOM
+    assert SceneVisual(index=1, icon="ruler").icon is IconName.SCALE
+    assert SceneVisual(index=1, icon="PawPrint").icon is IconName.HEART
+
+
+def test_scene_visual_never_fails_on_stray_icon() -> None:
+    visual = SceneVisual(index=1, icon="DefinitelyNotAnIcon")
+
+    assert visual.icon in set(IconName)
+
+
+def test_visual_plan_accepts_egg_scenes() -> None:
+    icons = ["Eye", "Brain", "Egg", "Egg", "Flame"] + ["Sparkles"] * 10
+    plan = VisualDesignPlan(
+        scenes=[
+            SceneVisual(index=index, icon=icon)
+            for index, icon in enumerate(icons, start=1)
+        ]
+    )
+
+    assert plan.scenes[2].icon is IconName.EGG
+    assert plan.scenes[3].icon is IconName.EGG
 
 
 def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:

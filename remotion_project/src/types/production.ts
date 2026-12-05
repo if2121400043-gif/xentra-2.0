@@ -91,6 +91,7 @@ export const ICON_NAMES = [
   'CreditCard',
   'Droplets',
   'Dumbbell',
+  'Egg',
   'Eye',
   'Flame',
   'FlaskConical',
