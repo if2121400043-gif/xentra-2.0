@@ -1474,6 +1474,56 @@ class DioramaPropDraft(AIContract):
         return self
 
 
+class CharacterArchetype(str, Enum):
+    EDUCATOR = "educator"
+    RESEARCHER = "researcher"
+    CLINICIAN = "clinician"
+    FIELD_EXPLORER = "field_explorer"
+    ENGINEER = "engineer"
+    ANALYST = "analyst"
+    ARTISAN = "artisan"
+
+
+class CartoonCharacterProfile(FinalContract):
+    """Video-level character identity reused across every scene."""
+
+    archetype: CharacterArchetype = CharacterArchetype.EDUCATOR
+    consistency_key: Slug = "xentra-guide"
+    skin_color: HexColor = "#D99B72"
+    hair_color: HexColor = "#342B2A"
+    outfit_primary: HexColor = "#356B78"
+    outfit_secondary: HexColor = "#F2B65D"
+    accessory: Literal["none", "glasses", "lab_coat", "hat", "helmet", "scarf"] = "none"
+
+
+class CartoonStyle(FinalContract):
+    style_id: Literal["premium_vector_explainer_v1"] = "premium_vector_explainer_v1"
+    outline_color: HexColor = "#25313B"
+    outline_width: float = Field(default=8.0, ge=2.0, le=16.0)
+    shadow_strength: float = Field(default=0.22, ge=0.0, le=0.5)
+
+
+class CartoonSceneVisual(AIContract):
+    index: int = Field(ge=1, le=MAX_SCENES)
+    pose: Literal[
+        "explaining", "pointing_left", "pointing_right", "thinking",
+        "surprised", "walking", "holding_prop", "listening", "celebrating",
+    ] = "explaining"
+    expression: Literal[
+        "neutral", "curious", "happy", "concerned", "surprised", "focused",
+    ] = "curious"
+    environment: Literal[
+        "studio", "classroom", "laboratory", "clinic", "city",
+        "forest", "workshop", "space", "abstract",
+    ] = "studio"
+    motion_preset: Literal[
+        "idle", "pop_in", "float", "point", "wave", "bounce",
+    ] = "idle"
+    prop_label: str = Field(default="", max_length=80)
+    context_anchor: str = Field(default="", max_length=160)
+
+
+
 class SceneVisual(AIContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     icon: IconName = IconName.LIGHTBULB
@@ -1927,55 +1977,6 @@ class DioramaConfig(FinalContract):
     accent_color: HexColor = "#F5B942"
     props: list[DioramaProp] = Field(default_factory=list, max_length=6)
 
-
-
-class CharacterArchetype(str, Enum):
-    EDUCATOR = "educator"
-    RESEARCHER = "researcher"
-    CLINICIAN = "clinician"
-    FIELD_EXPLORER = "field_explorer"
-    ENGINEER = "engineer"
-    ANALYST = "analyst"
-    ARTISAN = "artisan"
-
-
-class CartoonCharacterProfile(FinalContract):
-    """Video-level character identity reused across every scene."""
-
-    archetype: CharacterArchetype = CharacterArchetype.EDUCATOR
-    consistency_key: Slug = "xentra-guide"
-    skin_color: HexColor = "#D99B72"
-    hair_color: HexColor = "#342B2A"
-    outfit_primary: HexColor = "#356B78"
-    outfit_secondary: HexColor = "#F2B65D"
-    accessory: Literal["none", "glasses", "lab_coat", "hat", "helmet", "scarf"] = "none"
-
-
-class CartoonStyle(FinalContract):
-    style_id: Literal["premium_vector_explainer_v1"] = "premium_vector_explainer_v1"
-    outline_color: HexColor = "#25313B"
-    outline_width: float = Field(default=8.0, ge=2.0, le=16.0)
-    shadow_strength: float = Field(default=0.22, ge=0.0, le=0.5)
-
-
-class CartoonSceneVisual(AIContract):
-    index: int = Field(ge=1, le=MAX_SCENES)
-    pose: Literal[
-        "explaining", "pointing_left", "pointing_right", "thinking",
-        "surprised", "walking", "holding_prop", "listening", "celebrating",
-    ] = "explaining"
-    expression: Literal[
-        "neutral", "curious", "happy", "concerned", "surprised", "focused",
-    ] = "curious"
-    environment: Literal[
-        "studio", "classroom", "laboratory", "clinic", "city",
-        "forest", "workshop", "space", "abstract",
-    ] = "studio"
-    motion_preset: Literal[
-        "idle", "pop_in", "float", "point", "wave", "bounce",
-    ] = "idle"
-    prop_label: str = Field(default="", max_length=80)
-    context_anchor: str = Field(default="", max_length=160)
 
 
 class Scene(FinalContract):
