@@ -55,6 +55,7 @@ from .utils import (
     write_silence_wav,
 )
 from .utils.text import slugify
+from .voice_align import align_voice_plan
 from .voice_fit import fit_voice_plan_duration
 
 logger = logging.getLogger(__name__)
@@ -170,6 +171,12 @@ class Pipeline:
             prompts.voice_input(script),
             VoicePlan,
         )
+        voice = align_voice_plan(script, voice)
+        logger.info(
+            "Voice plan has %s scenes (script has %s)",
+            len(voice.scenes),
+            len(script.scenes),
+        )
 
         current_script = script
         current_voice = voice
@@ -231,6 +238,7 @@ class Pipeline:
                 VoicePlan,
                 artifact_name=f"voice_revision_{attempt}",
             )
+            current_voice = align_voice_plan(current_script, current_voice)
             return current_script, current_voice
 
         try:
@@ -261,6 +269,11 @@ class Pipeline:
             prompts.visual_input(storyboard, selected_topic),
             VisualDesignPlan,
         )
+        logger.info(
+            "Storyboard has %s scenes; visual plan has %s",
+            len(storyboard.scenes),
+            len(visual.scenes),
+        )
         sound = self._role(
             run_dir,
             "sound",
@@ -276,6 +289,14 @@ class Pipeline:
 
         sound = self._ensure_sound_assets(sound)
 
+        logger.info(
+            "Bundle inputs: script=%s storyboard=%s visual=%s voice=%s speech=%s",
+            len(script.scenes),
+            len(storyboard.scenes),
+            len(visual.scenes),
+            len(voice.scenes),
+            len(speech.scenes),
+        )
         try:
             bundle = build_bundle(
                 BundleInputs(

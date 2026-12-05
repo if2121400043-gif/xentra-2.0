@@ -209,6 +209,9 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
   adjusts SSML rate and pauses deterministically to pull the measured duration
   toward 114.9s. Script revision is only the fallback when the rate/pause limits
   are exhausted, which prevents the 135s -> 104s -> 142s oscillation.
+- **Voice scenes follow the script.** Ayu supplies prosody only. The pipeline
+  rebuilds exactly one voice scene per fact-checked script scene, so a model
+  that splits or merges scenes cannot break the bundle after TTS has run.
 - **No `undefined` at frame 0.** The normalizer injects every nested content
   block before validation. Remotion also runs a small runtime guard on the JSON
   file so a hand-edited bundle fails with a clear message instead of crashing

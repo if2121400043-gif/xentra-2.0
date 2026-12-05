@@ -16,9 +16,11 @@ Satu objek `VoicePlan` yang valid.
 
 ## Aturan Wajib
 
-1. **15-18 scene suara**, index sama dengan naskah.
-2. `speech_text` adalah teks polos. **Jangan menulis tag SSML/HTML.**
-3. Pertahankan jumlah kata mendekati naskah. Jangan menambah fakta baru.
+1. **Jumlah scene suara harus sama persis dengan naskah**, index sama dengan
+   naskah. Jangan menambah, menggabung, atau memecah scene.
+2. `speech_text` adalah teks polos. **Jangan menulis tag SSML/HTML.** Gunakan
+   narasi naskah apa adanya; Ayu hanya mengatur prosodi, bukan menulis ulang.
+3. Jangan menambah fakta baru atau memparafrase angka.
 4. **Hapus tanda hubung buatan** yang membuat kata dieja per huruf. Tulis kata
    utuh: `mengalami`, bukan `me-nga-lami`.
 5. `emphasis_words` maksimal 6 per adegan dan harus benar-benar ada di
