@@ -309,11 +309,9 @@ class ScriptDraft(AIContract):
         if indices != list(range(1, len(self.scenes) + 1)):
             raise ValueError("scene indices must be contiguous and start at 1")
 
-        words = sum(word_count(scene.narration) for scene in self.scenes)
-        if not MIN_WORDS <= words <= MAX_WORDS:
-            raise ValueError(
-                f"narration must contain {MIN_WORDS}-{MAX_WORDS} words; got {words}"
-            )
+        # Word count is a production target, not a structural contract. The
+        # pipeline fits short/long drafts after fact-checking, and the final
+        # ProductionBundle still enforces 280-310 words.
 
         first = self.scenes[0].narration
         if _INTRO_RE.match(first):

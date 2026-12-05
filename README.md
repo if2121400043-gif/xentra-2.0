@@ -190,6 +190,10 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
   defaults) so a model can recover with a repair pass. `ProductionBundle` is
   strict (`extra="forbid"`) and validates contiguous scene frames, IDs, word
   timestamps, SFX placement, word counts, and template order.
+- **Script word-count fitting.** The AI-facing `ScriptDraft` contract does not
+  hard-fail on a few missing words. After fact-check, short drafts receive
+  neutral transition sentences and long drafts lose whole sentences; the final
+  `ProductionBundle` still enforces the strict 280-310 word range.
 - **Per-scene TTS.** Each scene is synthesized separately, then concatenated.
   That makes word boundaries precise and lets the pipeline revise narration up
   to three times if the measured duration is outside 110-120 seconds. The

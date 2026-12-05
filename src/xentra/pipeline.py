@@ -39,6 +39,7 @@ from .schemas import (
     VisualDesignPlan,
     VoicePlan,
 )
+from .script_fit import fit_script_word_count, script_word_count
 from .tts_azure import (
     AzureSpeechSynthesizer,
     SpeechResult,
@@ -156,6 +157,9 @@ class Pipeline:
         )
 
         script = self._resolve_factcheck(run_dir, script, research, factcheck)
+        script = self._ensure_script_words(
+            run_dir, script, stage="post_factcheck"
+        )
         voice = self._role(
             run_dir,
             "voice",
@@ -189,6 +193,9 @@ class Pipeline:
                 ),
                 ScriptDraft,
                 artifact_name=f"script_revision_{attempt}",
+            )
+            revised_script = self._ensure_script_words(
+                run_dir, revised_script, stage=f"duration_{attempt}"
             )
             revised_voice = self._role(
                 run_dir,
@@ -305,6 +312,9 @@ class Pipeline:
                 ScriptDraft,
                 artifact_name=f"script_factcheck_revision_{attempt}",
             )
+            current_script = self._ensure_script_words(
+                run_dir, current_script, stage=f"factcheck_{attempt}"
+            )
             current_report = self._role(
                 run_dir,
                 "factchecker",
@@ -318,6 +328,70 @@ class Pipeline:
                 + "; ".join(current_report.risk_flags or ["no risk flags"])
             )
         return current_script
+
+    def _ensure_script_words(
+        self,
+        run_dir: Path,
+        script: ScriptDraft,
+        *,
+        stage: str,
+    ) -> ScriptDraft:
+        """Keep the draft inside 280-310 words before spending TTS quota."""
+        words = script_word_count(script)
+        if MIN_WORDS <= words <= MAX_WORDS:
+            return script
+
+        if words < MIN_WORDS:
+            fitted = fit_script_word_count(script)
+            fitted_words = script_word_count(fitted)
+            if MIN_WORDS <= fitted_words <= MAX_WORDS:
+                logger.warning(
+                    "Script %s had %s words; padded to %s with neutral transitions",
+                    stage,
+                    words,
+                    fitted_words,
+                )
+                return fitted
+            raise PipelineError(
+                f"script {stage} has {words} words and could not be padded into "
+                f"the {MIN_WORDS}-{MAX_WORDS} range"
+            )
+
+        current = script
+        for attempt in range(1, 3):
+            words = script_word_count(current)
+            if words <= MAX_WORDS:
+                return current
+            feedback = (
+                f"Naskah saat ini {words} kata, melebihi batas {MAX_WORDS} kata. "
+                f"Kurangi sekitar {words - MAX_WORDS} kata. "
+                "Pertahankan jumlah adegan, fakta utama, urutan, dan pertanyaan "
+                "penutup. Jangan menghapus fakta utama atau mengubah pertanyaan "
+                "penutup."
+            )
+            current = self._role(
+                run_dir,
+                "scriptwriter",
+                prompts.script_revision_input(current, feedback),
+                ScriptDraft,
+                artifact_name=f"script_trim_{stage}_{attempt}",
+            )
+            if script_word_count(current) < MIN_WORDS:
+                current = fit_script_word_count(current)
+                break
+
+        fitted = fit_script_word_count(current)
+        fitted_words = script_word_count(fitted)
+        if MIN_WORDS <= fitted_words <= MAX_WORDS:
+            logger.warning(
+                "Script %s trimmed to %s words", stage, fitted_words
+            )
+            return fitted
+
+        raise PipelineError(
+            f"script {stage} stayed outside {MIN_WORDS}-{MAX_WORDS} words "
+            f"after trimming; got {fitted_words}"
+        )
 
     def _ensure_sound_assets(self, sound: SoundDesignPlan) -> SoundDesignPlan:
         bgm_dir = self.settings.remotion_public_dir / "bgm"

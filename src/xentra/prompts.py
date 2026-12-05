@@ -13,6 +13,8 @@ from typing import Any
 
 from .roles import RoleSpec, load_role_sop
 from .schemas import (
+    MAX_WORDS,
+    MIN_WORDS,
     ContentBrief,
     FactCheckReport,
     ProductionBundle,
@@ -313,6 +315,10 @@ def script_revision_input(
             "closing_question": script.closing_question,
         },
         "feedback": feedback,
+        "current_word_count": sum(
+            word_count(scene.narration) for scene in script.scenes
+        ),
+        "word_count_range": [MIN_WORDS, MAX_WORDS],
         "format": format_spec(),
     }
     if current_seconds is not None:
@@ -346,6 +352,19 @@ def factcheck_revision_input(
             "corrected_claims": report.corrected_claims,
             "risk_flags": report.risk_flags,
             "reviewer_note": report.reviewer_note,
+        },
+        "constraints": {
+            "scene_count": len(script.scenes),
+            "word_count_range": [MIN_WORDS, MAX_WORDS],
+            "current_word_count": sum(
+                word_count(scene.narration) for scene in script.scenes
+            ),
+            "instruction": (
+                "Pertahankan jumlah adegan dan panjang naskah 280-310 kata. "
+                "Jangan menggabungkan atau menghapus adegan. Jika perlu menambah "
+                "kata, gunakan kalimat transisi atau penjelasan dari fakta yang "
+                "sudah ada, bukan klaim baru."
+            ),
         },
         "format": format_spec(),
     }
