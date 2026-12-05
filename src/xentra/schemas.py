@@ -2097,6 +2097,11 @@ class ProductionBundle(FinalContract):
 
     @model_validator(mode="after")
     def validate_timeline(self) -> ProductionBundle:
+        if self.visual_mode == "cartoon_2d":
+            if self.cartoon_character is None:
+                raise ValueError("cartoon_2d requires a video-level cartoon_character")
+            if any(scene.cartoon_visual is None for scene in self.scenes):
+                raise ValueError("cartoon_2d requires cartoon_visual for every scene")
         if (self.meta.fps, self.meta.width, self.meta.height) != (
             self.render.fps,
             self.render.width,
