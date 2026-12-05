@@ -37,7 +37,7 @@ from .schemas import (
 GLOBAL_RULES = """
 - Bahasa Indonesia natural, conversational, tidak menggurui.
 - Gaya referensi: narasi orang kedua yang penasaran, sesekali pertanyaan retoris, satu angka konkret per ide, dan analogi sehari-hari.
-- 100% tanpa maskot, tanpa karakter kartun, tanpa cio_intro.
+- Tidak menggunakan maskot brand. Karakter pemandu ilustratif diperbolehkan pada mode 2D cartoon yang diaktifkan melalui XENTRA_CARTOON_2D; selain itu pertahankan visual legacy. Tanpa cio_intro.
 - Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
 - Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
 - Target 110-120 detik, 15-18 adegan, 280-310 kata, 1080x1920, 60 FPS.
@@ -56,6 +56,7 @@ def format_spec() -> dict[str, Any]:
         "scene_count": [15, 18],
         "word_count": [280, 310],
         "mascot": False,
+        "adaptive_2d_character": True,
         "intro_scene": False,
     }
 
@@ -284,6 +285,7 @@ def visual_input(
     return {
         "topic": brief.topic,
         "brief": brief_payload(brief),
+        "cartoon_mode": "Jika mode 2D diaktifkan, isi character_profile satu kali dan cartoon_scenes tepat satu per scene. Gunakan allowlist kontrak; jangan mengarang SVG, CSS, atau kode. Jika mode tidak aktif, field cartoon boleh tetap tersedia tetapi tidak mengubah renderer.",
         "research": {
             "thesis": research.thesis,
             "surprising_insight": research.surprising_insight,
