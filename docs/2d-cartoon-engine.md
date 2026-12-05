@@ -236,3 +236,17 @@ The first implementation slice now exists on `feat/2d-cartoon-engine`:
 - `Video.tsx` switches between legacy DioramaStage and the optional CartoonStage without changing audio, subtitles, timeline, or the seven scene templates.
 
 This slice deliberately does **not** switch the production default, change the AI role orchestration, or remove Three.js. Nadia's AI prompt and bundle-builder mapping are a subsequent integration step after the renderer contract is proven.
+
+
+### Integration audit — 6 December 2026
+
+A repository-level audit after the renderer slice identified the remaining production wiring:
+- Pipeline still asks Nadia for the legacy VisualDesignPlan; the new cartoon profile and per-scene visual contract are not yet part of that role output.
+- bundle_builder.build_bundle still emits only the diorama scene block and does not set visual_mode=cartoon_2d, cartoon_character, or cartoon_visual.
+- prompts.GLOBAL_RULES still contains the legacy instruction forbidding cartoon characters. This must be made mode-aware before Nadia can produce the new visual plan.
+- The renderer foundation is therefore opt-in by contract only; a normal pipeline run continues to produce legacy diorama output.
+- The SVG character rig was refined with distinct pointing, thinking, walking, celebrating, and expression variants. This is source-level work only; visual rendering has not yet been reviewed.
+
+**Verification status:** GitHub does not currently report a workflow run for the latest branch commit. Neither pytest nor Remotion typecheck has been executed in this environment. Do not treat Phase 1 as complete until those checks and a deterministic render pass.
+
+**Next implementation order:** (1) extend Nadia's Pydantic output contract with a video-level profile and per-scene cartoon visuals, (2) add mode-aware visual prompt instructions, (3) map those fields into ProductionBundle in bundle_builder, (4) add unit tests and a silent render fixture, then (5) convert the seven templates to compositions that respect the cartoon stage and text/subtitle safe areas.
