@@ -73,19 +73,21 @@ const ContactShadow = ({radius = 0.65}: {radius?: number}) => (
 const EmphasisRing = ({
   color,
   frame,
+  radius = 0.95,
 }: {
   color: string;
   frame: number;
+  radius?: number;
 }) => {
   const pulse = 1 + Math.sin(frame / 22) * 0.04;
   return (
     <group rotation-x={-Math.PI / 2} position={[0, 0.012, 0]}>
       <mesh scale={pulse}>
-        <torusGeometry args={[0.95, 0.022, 6, 40]} />
+        <torusGeometry args={[radius, 0.022, 6, 40]} />
         <meshBasicMaterial color={color} transparent opacity={0.55} />
       </mesh>
-      <mesh scale={1.18} rotation-z={frame * 0.006}>
-        <torusGeometry args={[0.95, 0.01, 5, 40]} />
+      <mesh scale={radius * 1.18} rotation-z={frame * 0.006}>
+        <torusGeometry args={[1, 0.01, 5, 40]} />
         <meshBasicMaterial color={color} transparent opacity={0.24} />
       </mesh>
     </group>
@@ -868,6 +870,24 @@ const PropGroup = ({prop, index, frame, palette}: PropGroupProps) => {
   const enter = easeOutBack(rawEnter);
   const bob = Math.sin((frame + index * 23) / 54) * 0.035;
 
+  const footprint = useMemo(() => {
+    if (prop.kind !== 'custom' || prop.primitives.length === 0) {
+      return 0;
+    }
+    return Math.max(
+      ...prop.primitives.map((primitive) => {
+        const [px, , pz] = primitive.position;
+        return (
+          Math.hypot(px, pz) +
+          Math.max(primitive.scale[0], primitive.scale[2]) / 2
+        );
+      }),
+    );
+  }, [prop.kind, prop.primitives]);
+
+  const shadowRadius =
+    footprint > 0 ? Math.max(0.5, footprint * 0.9) : 0.4 + prop.scale * 0.32;
+
   return (
     <group
       position={[prop.x, prop.y + bob, prop.z]}
@@ -875,11 +895,15 @@ const PropGroup = ({prop, index, frame, palette}: PropGroupProps) => {
       scale={Math.max(0.001, prop.scale * enter)}
     >
       <group position={[0, -prop.y, 0]}>
-        <ContactShadow radius={0.4 + prop.scale * 0.32} />
-        {prop.emphasis ? (
-          <EmphasisRing color={palette.accent} frame={frame + index * 9} />
-        ) : null}
+        <ContactShadow radius={shadowRadius} />
       </group>
+      {prop.emphasis ? (
+        <EmphasisRing
+          color={palette.accent}
+          frame={frame + index * 9}
+          radius={footprint > 0 ? Math.max(0.7, footprint * 1.05) : 0.95}
+        />
+      ) : null}
       <PropMesh
         kind={prop.kind}
         palette={palette}

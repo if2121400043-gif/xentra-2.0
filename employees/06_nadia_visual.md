@@ -93,7 +93,9 @@ Satu objek `VisualDesignPlan` yang valid.
     - `abstract` untuk konsep murni tanpa lokasi fisik yang jelas.
 20. Isi `diorama_props` dengan **2-4 props**. Tandai maksimal satu prop
     `emphasis=true`. Letakkan objek topik di area 45-70% tinggi frame; sisakan
-    0-40% untuk headline dan 72-82% untuk subtitle.
+    0-40% untuk headline dan 72-82% untuk subtitle. Objek besar (lebar/tinggi
+    >2 unit) pakai `z` -1..-2.5; hindari `z > 0.6` agar tidak menutupi subtitle
+    atau tombol CTA. Pada `discussion_cta`, sisakan area 58-80% untuk teks.
 21. Koordinat prop: `x` -7..7 (kiri-kanan), `y` 0..4 (0 = tanah), `z` -6..6
     (jauh-dekat), `scale` 0.3..3, `rotation_y` -180..180 derajat. Gunakan `y=0`
     untuk objek yang berdiri di tanah; `y>0` hanya untuk objek yang melayang.

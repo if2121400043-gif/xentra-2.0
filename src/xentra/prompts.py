@@ -392,7 +392,11 @@ def visual_input(
                 "Subjek topik harus menjadi fokus utama setiap scene. Letakkan "
                 "di area 45-70% tinggi frame, sisakan 0-40% untuk headline dan "
                 "72-82% untuk subtitle. Jangan menaruh objek topik di belakang "
-                "teks utama."
+                "teks utama. Objek yang lebar atau tinggi (lebih dari 2 unit) "
+                "sebaiknya memakai z -1..-2.5 agar tidak membesar di depan kamera; "
+                "hindari z > 0.6 karena objek akan menutupi subtitle atau tombol "
+                "CTA. Pada template discussion_cta, sisakan area 58-80% untuk "
+                "pertanyaan dan tombol."
             ),
             "environment_rule": (
                 "Pilih environment yang paling dekat dengan setting topik. Jika "
