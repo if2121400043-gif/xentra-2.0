@@ -1,4 +1,5 @@
 import {ThreeCanvas} from '@remotion/three';
+import {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 
 import type {ProductionBundle} from '../../types/production';
@@ -14,6 +15,23 @@ export const DioramaStage = ({bundle}: DioramaStageProps) => {
   const bufferScale = 0.5;
   const bufferWidth = Math.round(width * bufferScale);
   const bufferHeight = Math.round(height * bufferScale);
+  const webglAvailable = useMemo(() => {
+    if (typeof document === 'undefined') {
+      return false;
+    }
+    try {
+      const probe = document.createElement('canvas');
+      const gl = (probe.getContext('webgl2') ??
+        probe.getContext('webgl')) as WebGLRenderingContext | null;
+      if (!gl) {
+        return false;
+      }
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
 
   const active =
     bundle.scenes.find(
@@ -22,7 +40,8 @@ export const DioramaStage = ({bundle}: DioramaStageProps) => {
         frame < scene.start_frame + scene.duration_in_frames,
     ) ?? bundle.scenes[0];
 
-  if (!active) {
+  // No WebGL: keep the 2D backdrop and all scene content as the fallback.
+  if (!active || !webglAvailable) {
     return null;
   }
 

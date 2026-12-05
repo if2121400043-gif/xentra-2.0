@@ -37,6 +37,8 @@ Fajar (QA) → GitHub Actions artifact
 - Every scene uses one of seven locked templates:
   `hook_kinetic`, `hero_spotlight`, `data_counter`, `split_compare`,
   `process_flow`, `callout_quote`, `discussion_cta`.
+- The diorama is a background render layer behind those templates, not an
+  eighth template. Nadia only writes JSON; no role may write `.tsx`.
 - The renderer only reads `remotion_project/src/production_bundle.json`.
 - The final bundle is strict: `extra="forbid"` and a validated timeline.
 - Word timestamps are scene-relative and aligned to 60 FPS.
@@ -57,13 +59,36 @@ src/xentra/
 remotion_project/
   src/types/production.ts      TypeScript mirror of the final contract
   src/components/              Backdrop25D, TopProgressHeader, KaraokeSubtitle, AudioMixer
+  src/components/diorama/      Persistent R3F canvas, environments, props, camera rig
   src/scenes/                  The seven scene templates
   src/production_bundle.json   The only file production changes in Remotion
   public/                      Voiceover, BGM, SFX
+references/                    Derived style notes; no source footage is redistributed
 tests/                         Pytest suite + deterministic dummy bundle
 scripts/                       Dummy bundle, placeholder audio, E2E verification
 .github/workflows/             Manual cloud production workflow
 ```
+
+## Diorama background layer
+
+Each scene carries a `diorama` block: `environment`, `camera`, `lighting`,
+`ground`, `fog`, `sky_color`, `ground_color`, `accent_color`, and `props`.
+Nadia proposes this block, the normalizer fills safe per-template defaults and
+clamps props, and `bundle_builder` derives sky/ground colors from her palette.
+The Remotion side keeps one WebGL canvas alive for the whole video and swaps the
+active scene's world behind the existing templates.
+
+- Environments: `room`, `island`, `ocean_surface`, `ocean_floor`, `datacenter`,
+  `space`, `abstract`.
+- Cameras: `push_in`, `orbit`, `top_down`, `macro`, `pan_left`, `pan_right`,
+  `rise`, `static`.
+- Props: 23 low-poly kinds including `phone`, `package`, `router`, `tower`,
+  `cable`, `repeater`, `satellite`, `server_rack`, `pixel_grid`, `palm`, `boat`,
+  `data_packet`, `number_card`, `heart`, and `dna`.
+
+The canvas renders at half resolution behind the full-resolution DOM text to
+keep CI software rendering within budget. If WebGL fails, the 2D backdrop and
+all scene content remain visible as the fallback layer.
 
 ## Quick start
 
