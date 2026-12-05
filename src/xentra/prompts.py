@@ -352,10 +352,11 @@ def visual_input(
             ),
             "silhouette_recipes": {
                 "hewan": (
-                    "Badan capsule/box + kepala box/cone + 4 kaki cylinder + ekor "
-                    "capsule/cone + detail khas (cula, tanduk, sirip, sayap). "
-                    "Contoh komodo: badan capsule, kepala box, 4 kaki cylinder, "
-                    "ekor cone panjang, lidah bercabang."
+                    "Badan capsule/box memanjang di X + kepala box/cone di ujung "
+                    "+X + 4 kaki cylinder + ekor cone di ujung -X + detail khas "
+                    "(cula, tanduk, sirip, sayap). Contoh komodo: badan capsule, "
+                    "kepala box, 4 kaki cylinder, ekor cone panjang, lidah "
+                    "bercabang."
                 ),
                 "gunung/landscape": (
                     "Kerucut besar sebagai badan + kerucut terpotong/box sebagai "
@@ -386,7 +387,10 @@ def visual_input(
                 "Objektif: dari siluet saja, orang harus bisa menebak subjeknya. "
                 "Gunakan minimal 4 primitif dan maksimal 12. Jangan memakai torus "
                 "atau bola sebagai hiasan tanpa makna. Detail kecil harus punya "
-                "peran: mata, cula, daun, roda, jendela, atau lapisan."
+                "peran: mata, cula, daun, roda, jendela, atau lapisan. Untuk "
+                "hewan, kendaraan, dan benda memanjang, bentangkan sumbu "
+                "terpanjang di X (kiri-kanan) agar profilnya terbaca dari kamera; "
+                "jangan menghadap kamera."
             ),
             "composition_rule": (
                 "Subjek topik harus menjadi fokus utama setiap scene. Letakkan "
@@ -488,9 +492,9 @@ def visual_input(
                     "object_id": "komodo",
                     "x": 0.0,
                     "y": 0.0,
-                    "z": 0.3,
-                    "scale": 1.4,
-                    "rotation_y": -18.0,
+                    "z": -1.2,
+                    "scale": 1.1,
+                    "rotation_y": -22.0,
                     "emphasis": True,
                 },
                 "topic_object_example": {
@@ -504,50 +508,50 @@ def visual_input(
                         {
                             "shape": "capsule",
                             "position": [0, 0.55, 0],
-                            "scale": [1.0, 0.55, 2.3],
+                            "scale": [1.7, 0.5, 0.85],
                             "color": "#6B5A45",
                         },
                         {
                             "shape": "box",
-                            "position": [0, 0.66, 1.45],
-                            "scale": [0.62, 0.44, 0.9],
+                            "position": [1.1, 0.62, 0],
+                            "scale": [0.62, 0.4, 0.5],
                             "color": "#7A664D",
                         },
                         {
                             "shape": "box",
-                            "position": [0, 0.58, 2.0],
-                            "scale": [0.42, 0.3, 0.55],
+                            "position": [1.5, 0.54, 0],
+                            "scale": [0.38, 0.26, 0.36],
                             "color": "#8A7558",
                         },
                         {
                             "shape": "cone",
-                            "position": [0, 0.42, -1.9],
-                            "scale": [0.55, 2.0, 0.55],
-                            "rotation": [-90, 0, 0],
+                            "position": [-1.05, 0.42, 0],
+                            "scale": [0.42, 1.1, 0.42],
+                            "rotation": [0, 0, 90],
                             "color": "#5F4F3C",
                         },
                         {
                             "shape": "cylinder",
-                            "position": [-0.62, 0.2, 0.75],
-                            "scale": [0.24, 0.42, 0.24],
+                            "position": [-0.55, 0.18, 0.3],
+                            "scale": [0.2, 0.36, 0.2],
                             "color": "#5A4A38",
                         },
                         {
                             "shape": "cylinder",
-                            "position": [0.62, 0.2, 0.75],
-                            "scale": [0.24, 0.42, 0.24],
+                            "position": [0.55, 0.18, 0.3],
+                            "scale": [0.2, 0.36, 0.2],
                             "color": "#5A4A38",
                         },
                         {
                             "shape": "cylinder",
-                            "position": [-0.62, 0.2, -0.85],
-                            "scale": [0.26, 0.44, 0.26],
+                            "position": [-0.55, 0.18, -0.3],
+                            "scale": [0.22, 0.38, 0.22],
                             "color": "#5A4A38",
                         },
                         {
                             "shape": "cylinder",
-                            "position": [0.62, 0.2, -0.85],
-                            "scale": [0.26, 0.44, 0.26],
+                            "position": [0.55, 0.18, -0.3],
+                            "scale": [0.22, 0.38, 0.22],
                             "color": "#5A4A38",
                         },
                     ],

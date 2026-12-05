@@ -53,7 +53,9 @@ Satu objek `VisualDesignPlan` yang valid.
 12. Setiap objek terdiri dari **4-12 primitif** (`box`, `sphere`, `cone`,
     `cylinder`, `torus`, `capsule`) dan harus dikenali dari siluetnya. Gunakan
     beberapa primitif untuk kepala, badan, kaki, ekor, daun, roda, atau detail
-    khas lain. Jangan hanya menumpuk satu bola.
+    khas lain. Jangan hanya menumpuk satu bola. Hewan, kendaraan, dan benda
+    memanjang harus dibentangkan di sumbu X agar profilnya terlihat; jangan
+    menghadap kamera.
 13. `position` dan `rotation` memakai ruang lokal objek. `+Y` ke atas, `+Z`
     menghadap kamera. Bangun dari bawah: alas di `y=0`, lalu naik. Posisi
     `-4..4`, `y 0..5`, `z -4..4`; rotasi dalam derajat.

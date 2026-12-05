@@ -770,36 +770,93 @@ const PrimitiveMesh = ({primitive}: {primitive: PrimitiveShape}) => {
       <PrimitiveGeometry shape={primitive.shape} />
       {baseMaterial(primitive.color, {
         roughness: 0.72,
-        emissive: primitive.emissive > 0 ? primitive.color : '#000000',
-        emissiveIntensity: primitive.emissive,
+        emissive: primitive.color,
+        // A small self-lit floor keeps topic colors readable in dark or
+        // strongly tinted scenes without flattening the low-poly shading.
+        emissiveIntensity: 0.08 + primitive.emissive * 0.92,
       })}
     </mesh>
   );
 };
 
-const primitiveHalfHeight = (primitive: PrimitiveShape): number => {
+const primitiveHalfExtents = (
+  primitive: PrimitiveShape,
+): [number, number, number] => {
   // The torus geometry is hollow: its vertical extent is the tube diameter
   // (0.3) before scaling, not the full unit height. Every other primitive is
   // modelled at unit height inside PrimitiveGeometry/PrimitiveMesh.
-  const factor = primitive.shape === 'torus' ? 0.15 : 0.5;
-  return primitive.scale[1] * factor;
+  const yFactor = primitive.shape === 'torus' ? 0.3 : 1;
+  let [hx, hy, hz] = [
+    primitive.scale[0] / 2,
+    (primitive.scale[1] * yFactor) / 2,
+    primitive.scale[2] / 2,
+  ];
+  const rx = Math.round((primitive.rotation[0] ?? 0) / 90) * 90;
+  const ry = Math.round((primitive.rotation[1] ?? 0) / 90) * 90;
+  const rz = Math.round((primitive.rotation[2] ?? 0) / 90) * 90;
+  if (Math.abs(rx) % 180 === 90) {
+    [hy, hz] = [hz, hy];
+  }
+  if (Math.abs(ry) % 180 === 90) {
+    [hx, hz] = [hz, hx];
+  }
+  if (Math.abs(rz) % 180 === 90) {
+    [hx, hy] = [hy, hx];
+  }
+  return [hx, hy, hz];
+};
+
+const MAX_CUSTOM_SPAN = 3;
+
+interface CustomObjectMetrics {
+  baseY: number;
+  fitScale: number;
+  footprint: number;
+}
+
+const customObjectMetrics = (
+  primitives: PrimitiveShape[],
+): CustomObjectMetrics => {
+  if (primitives.length === 0) {
+    return {baseY: 0, fitScale: 1, footprint: 0};
+  }
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  let minZ = Infinity;
+  let maxZ = -Infinity;
+  let footprint = 0;
+  for (const primitive of primitives) {
+    const [hx, hy, hz] = primitiveHalfExtents(primitive);
+    const [x, y, z] = primitive.position;
+    minX = Math.min(minX, x - hx);
+    maxX = Math.max(maxX, x + hx);
+    minY = Math.min(minY, y - hy);
+    maxY = Math.max(maxY, y + hy);
+    minZ = Math.min(minZ, z - hz);
+    maxZ = Math.max(maxZ, z + hz);
+    footprint = Math.max(
+      footprint,
+      Math.hypot(x, z) + Math.max(hx, hz),
+    );
+  }
+  const span = Math.max(maxX - minX, maxY - minY, maxZ - minZ, 0.001);
+  return {
+    baseY: minY,
+    fitScale: Math.min(1, MAX_CUSTOM_SPAN / span),
+    footprint: footprint * Math.min(1, MAX_CUSTOM_SPAN / span),
+  };
 };
 
 const CustomObject = ({primitives}: {primitives: PrimitiveShape[]}) => {
-  const baseY = useMemo(() => {
-    if (primitives.length === 0) {
-      return 0;
-    }
-    return Math.min(
-      ...primitives.map(
-        (primitive) =>
-          primitive.position[1] - primitiveHalfHeight(primitive),
-      ),
-    );
-  }, [primitives]);
+  const {baseY, fitScale} = useMemo(
+    () => customObjectMetrics(primitives),
+    [primitives],
+  );
 
   return (
-    <group position={[0, -baseY, 0]}>
+    <group position={[0, -baseY * fitScale, 0]} scale={fitScale}>
       {primitives.map((primitive, index) => (
         <PrimitiveMesh
           key={`primitive-${index}-${primitive.shape}`}
@@ -870,20 +927,13 @@ const PropGroup = ({prop, index, frame, palette}: PropGroupProps) => {
   const enter = easeOutBack(rawEnter);
   const bob = Math.sin((frame + index * 23) / 54) * 0.035;
 
-  const footprint = useMemo(() => {
-    if (prop.kind !== 'custom' || prop.primitives.length === 0) {
-      return 0;
-    }
-    return Math.max(
-      ...prop.primitives.map((primitive) => {
-        const [px, , pz] = primitive.position;
-        return (
-          Math.hypot(px, pz) +
-          Math.max(primitive.scale[0], primitive.scale[2]) / 2
-        );
-      }),
-    );
-  }, [prop.kind, prop.primitives]);
+  const footprint = useMemo(
+    () =>
+      prop.kind === 'custom'
+        ? customObjectMetrics(prop.primitives).footprint
+        : 0,
+    [prop.kind, prop.primitives],
+  );
 
   const shadowRadius =
     footprint > 0 ? Math.max(0.5, footprint * 0.9) : 0.4 + prop.scale * 0.32;
