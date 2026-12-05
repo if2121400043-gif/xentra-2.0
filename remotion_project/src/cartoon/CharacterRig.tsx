@@ -40,6 +40,13 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({profile, visual, styl
       ? 'M 155 140 Q 171 130 185 140 M 225 140 Q 239 130 255 140'
       : 'M 157 143 Q 171 136 184 143 M 226 143 Q 240 136 253 143';
   const headTilt = visual.pose === 'thinking' ? 'rotate(-5 205 160)' : undefined;
+  const leftHand = visual.pose === 'pointing_left' ? [38, 202]
+    : visual.pose === 'celebrating' ? [78, 158]
+      : [120, 356];
+  const rightHand = visual.pose === 'pointing_right' ? [382, 202]
+    : visual.pose === 'celebrating' ? [333, 158]
+      : visual.pose === 'holding_prop' ? [306, 344]
+        : [292, 356];
   const legLeft = visual.pose === 'walking'
     ? 'M 166 408 L 132 480 Q 124 501 148 508 L 182 516 L 220 432 Z'
     : 'M 166 408 L 158 490 Q 155 510 177 510 L 205 510 L 214 424 Z';
@@ -72,8 +79,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({profile, visual, styl
         {/* Arms and hands */}
         <path d={leftArm} fill="none" stroke={profile.skin_color} strokeWidth="30"/>
         <path d={rightArm} fill="none" stroke={profile.skin_color} strokeWidth="30"/>
-        <circle cx={visual.pose === 'pointing_left' ? 38 : 120} cy={visual.pose === 'pointing_left' ? 202 : 356} r="16" fill={profile.skin_color}/>
-        <circle cx={visual.pose === 'pointing_right' ? 382 : 292} cy={visual.pose === 'pointing_right' ? 202 : 356} r="16" fill={profile.skin_color}/>
+        <circle cx={leftHand[0]} cy={leftHand[1]} r="16" fill={profile.skin_color}/>
+        <circle cx={rightHand[0]} cy={rightHand[1]} r="16" fill={profile.skin_color}/>
         {/* Head */}
         <g transform={headTilt}>
           <path d="M 119 126 Q 118 45 205 42 Q 292 45 291 132 L 278 199 Q 258 236 205 239 Q 152 236 132 199Z" fill={profile.skin_color}/>
