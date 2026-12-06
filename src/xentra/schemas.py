@@ -1126,6 +1126,26 @@ class StoryboardScene(AIContract):
     cta_prompt: str = Field(default="", max_length=160)
     cta_keywords: list[str] = Field(default_factory=list, max_length=6)
 
+    @field_validator("estimated_seconds", mode="before")
+    @classmethod
+    def clamp_estimated_seconds(cls, value: object) -> float:
+        return _clamp_float(value, 2.5, 15.0, 7.2)
+
+    @field_validator("chapter_kicker", mode="before")
+    @classmethod
+    def clip_chapter_kicker(cls, value: object) -> str:
+        return _clip_str(value, 32)
+
+    @field_validator("chapter_title", mode="before")
+    @classmethod
+    def clip_chapter_title(cls, value: object) -> str:
+        return _clip_str(value, 60)
+
+    @field_validator("source_note", "subheadline", mode="before")
+    @classmethod
+    def clip_scene_note(cls, value: object) -> str:
+        return _clip_str(value, 120)
+
     @field_validator("compare_left_tone", "compare_right_tone", mode="before")
     @classmethod
     def normalize_column_tone(cls, value: object) -> ColumnTone:
@@ -1374,10 +1394,38 @@ class Storyboard(AIContract):
 
         total_seconds = sum(scene.estimated_seconds for scene in self.scenes)
         if not 105.0 <= total_seconds <= 125.0:
-            raise ValueError(
-                "storyboard estimated duration must be 105-125 seconds; "
-                f"got {total_seconds:.1f}"
+            target = 115.0
+            scale = target / max(1.0, total_seconds)
+            logger.warning(
+                "Rescaling storyboard estimated duration from %.1fs to ~%.1fs",
+                total_seconds,
+                target,
             )
+            for scene in self.scenes:
+                scene.estimated_seconds = round(
+                    max(2.5, min(15.0, scene.estimated_seconds * scale)), 1
+                )
+            total_seconds = sum(scene.estimated_seconds for scene in self.scenes)
+            if total_seconds > 125.0:
+                excess = round(total_seconds - 120.0, 1)
+                for scene in self.scenes:
+                    room = round(scene.estimated_seconds - 2.5, 1)
+                    take = min(room, excess)
+                    if take > 0:
+                        scene.estimated_seconds = round(scene.estimated_seconds - take, 1)
+                        excess = round(excess - take, 1)
+                    if excess <= 0:
+                        break
+            elif total_seconds < 105.0:
+                deficit = round(110.0 - total_seconds, 1)
+                for scene in self.scenes:
+                    room = round(15.0 - scene.estimated_seconds, 1)
+                    add = min(room, deficit)
+                    if add > 0:
+                        scene.estimated_seconds = round(scene.estimated_seconds + add, 1)
+                        deficit = round(deficit - add, 1)
+                    if deficit <= 0:
+                        break
         return self
 
 

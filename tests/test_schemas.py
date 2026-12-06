@@ -504,3 +504,33 @@ def test_scene_visual_supports_social_mindmap_timeline() -> None:
     assert mindmap.card_kind is InfographicCardKind.MIND_MAP
     assert mindmap.mind_map_branches[0].icon is IconName.BRAIN
     assert timeline.card_kind is InfographicCardKind.TIMELINE_FLOW
+
+
+def test_storyboard_rescales_slightly_off_duration() -> None:
+    sequence = [
+        SceneTemplate.HOOK_KINETIC,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.CALLOUT_QUOTE,
+        SceneTemplate.HERO_SPOTLIGHT,
+        SceneTemplate.DATA_COUNTER,
+        SceneTemplate.SPLIT_COMPARE,
+        SceneTemplate.PROCESS_FLOW,
+        SceneTemplate.DISCUSSION_CTA,
+    ]
+    long_scenes = []
+    for index, template in enumerate(sequence, start=1):
+        item = _storyboard_scene(index, template)
+        item["estimated_seconds"] = 8.0  # sum = 128.0s (> 125s)
+        long_scenes.append(item)
+
+    sb = Storyboard(scenes=long_scenes)
+    total = sum(s.estimated_seconds for s in sb.scenes)
+    assert 105.0 <= total <= 125.0
