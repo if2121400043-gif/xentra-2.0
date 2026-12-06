@@ -27,6 +27,7 @@ from .schemas import (
     MAX_WORDS,
     MIN_TOTAL_FRAMES,
     MIN_WORDS,
+    TARGET_WORDS,
     ContentBrief,
     FactCheckReport,
     ProductionBundle,
@@ -207,6 +208,8 @@ class Pipeline:
                 current_voice,
                 duration_seconds=duration,
                 target_seconds=voice_center,
+                min_rate_multiplier=0.85,
+                max_rate_multiplier=1.05,
             )
             if adjusted_voice is not None:
                 logger.info(
@@ -477,7 +480,7 @@ class Pipeline:
         deterministic: bool = False,
         research: ResearchDossier | None = None,
     ) -> ScriptDraft:
-        """Keep the draft inside 280-310 words before spending TTS quota."""
+        """Keep the draft inside 230-265 words before spending TTS quota."""
         words = script_word_count(script)
         if MIN_WORDS <= words <= MAX_WORDS:
             return script
@@ -488,7 +491,7 @@ class Pipeline:
                 words = script_word_count(current)
                 if words >= MIN_WORDS:
                     break
-                needed = max(MIN_WORDS - words, 295 - words)
+                needed = max(MIN_WORDS - words, TARGET_WORDS - words)
                 middle_sorted = sorted(
                     current.scenes[1:-1],
                     key=lambda s: word_count(s.narration),
@@ -497,7 +500,7 @@ class Pipeline:
                 target_indices = [s.index for s in middle_sorted[:num_to_expand]]
                 feedback = (
                     f"Naskah saat ini baru {words} kata, masih kurang {MIN_WORDS - words} "
-                    f"kata dari batas minimal {MIN_WORDS} kata (target ideal: 295 kata). "
+                    f"kata dari batas minimal {MIN_WORDS} kata (target ideal: {TARGET_WORDS} kata). "
                     f"WAJIB perpanjang adegan nomor {target_indices} dengan menambahkan "
                     "1 kalimat baru (9-12 kata) di MASING-MASING adegan tersebut berisi "
                     "detail kronologi, angka, atau fakta konkret dari research_facts. "

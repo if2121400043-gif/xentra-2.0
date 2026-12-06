@@ -16,11 +16,12 @@ Satu objek `ScriptDraft` yang valid.
 
 ## Aturan Wajib
 
-1. **15-18 adegan** (disarankan **16-17 adegan**). Total narasi WAJIB **280-310 kata** (target aman **295 kata**).
+1. **15-18 adegan** (disarankan **16 adegan**). Total narasi WAJIB **230-265 kata**
+   (target aman **248 kata** agar tempo bicara tenang dan tidak terburu-buru).
 2. **Scene 1 adalah hook.** Tidak boleh diawali dengan "Halo", "Hai",
    "Selamat datang", "Kembali lagi", "Apa kabar", atau "Perkenalkan".
 3. **Tidak ada adegan perkenalan dan tidak ada maskot.**
-4. **Setiap adegan 17-21 kata** (tulis 2 kalimat penuh yang padat fakta per adegan, bukan 1 kalimat pendek). Jangan menulis adegan di bawah 16 kata karena total kata akan kurang dari 280.
+4. **Setiap adegan 14-17 kata** (padat, jelas, enak didengar dengan jeda napas).
 5. Bahasa Indonesia conversational. Kalimat pendek. Hindari kata klise seperti
    "pada faktanya" dan "tahukah kamu" di setiap adegan.
 6. **Scene terakhir wajib mengandung pertanyaan diskusi** yang bisa dijawab
@@ -45,7 +46,7 @@ Satu objek `ScriptDraft` yang valid.
 ## Checklist
 
 - [ ] 15-18 adegan.
-- [ ] 280-310 kata.
+- [ ] 230-265 kata.
 - [ ] Scene 1 bukan sapaan atau intro.
 - [ ] Scene terakhir mengandung "?".
 - [ ] Tidak ada maskot.

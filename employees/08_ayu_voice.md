@@ -25,10 +25,14 @@ Satu objek `VoicePlan` yang valid.
    utuh: `mengalami`, bukan `me-nga-lami`.
 5. `emphasis_words` maksimal 6 per adegan dan harus benar-benar ada di
    `speech_text`.
-6. `pause_after_ms` 180-500 ms. Gunakan jeda lebih panjang setelah fakta kuat.
-7. `rate` hanya: `-25%`, `-20%`, `-15%`, `-10%`, `-5%`, `+0%`, `+5%`,
-   `+10%`, `+15%`, `+20%`, `+25%`.
-8. `pitch` hanya: `-4Hz`, `-2Hz`, `+0Hz`, `+2Hz`, `+4Hz`.
+6. `pause_after_ms` **280-520 ms** (default **340 ms**). Gunakan jeda lebih panjang
+   setelah fakta penting agar penonton sempat mencerna informasi.
+7. `rate` WAJIB menjaga nada bicara tetap **tenang, jelas, dan tidak
+   terburu-buru**: gunakan `-10%`, `-5%` (default yang disarankan), atau `+0%`.
+   **DILARANG memilih `+10%`, `+15%`, `+20%`, atau `+25%`** karena membuat suara
+   terdengar terlalu cepat.
+8. `pitch` hanya: `-4Hz`, `-2Hz`, `+0Hz`, `+2Hz`, `+4Hz` (gunakan `+0Hz` atau
+   `-2Hz` agar hangat dan berwibawa).
 9. `pronunciation` berisi kata asing/singkatan dan cara bacanya, misalnya
    `{"REM": "rem"}`.
 10. Tidak ada maskot, tidak ada intro, tidak ada sapaan pembuka.

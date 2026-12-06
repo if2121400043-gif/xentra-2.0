@@ -10,7 +10,7 @@ visual. Zulfi menetapkan angle, janji konten, dan batas kreatif.
 
 - Topik dari `VIDEO_TOPIC` atau argumen `--topic`.
 - Format tetap Xentra 2.0: 1080x1920, 60 FPS, 110-120 detik, 15-18 adegan,
-  280-310 kata, Bahasa Indonesia.
+  230-265 kata, Bahasa Indonesia.
 
 ## Output
 

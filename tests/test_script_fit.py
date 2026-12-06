@@ -62,20 +62,20 @@ def _script_with_words(total_words: int, *, split_middle: bool = False) -> Scrip
 
 
 def test_script_draft_allows_a_short_draft() -> None:
-    script = _script_with_words(271)
-    assert script_word_count(script) == 271
+    script = _script_with_words(220)
+    assert script_word_count(script) == 220
 
 
 def test_fit_script_word_count_does_not_inject_generic_filler() -> None:
-    script = _script_with_words(271)
+    script = _script_with_words(220)
     fitted = fit_script_word_count(script)
 
     assert fitted is script
-    assert script_word_count(fitted) == 271
+    assert script_word_count(fitted) == 220
 
 
 def test_fit_script_word_count_trims_long_draft() -> None:
-    script = _script_with_words(330, split_middle=True)
+    script = _script_with_words(290, split_middle=True)
     fitted = fit_script_word_count(script)
 
     assert MIN_WORDS <= script_word_count(fitted) <= MAX_WORDS
@@ -84,12 +84,12 @@ def test_fit_script_word_count_trims_long_draft() -> None:
 
 
 def test_fit_script_word_count_keeps_valid_draft() -> None:
-    script = _script_with_words(288)
+    script = _script_with_words(248)
     assert fit_script_word_count(script) is script
 
 
 def test_factcheck_revision_payload_includes_word_constraints() -> None:
-    script = _script_with_words(271)
+    script = _script_with_words(220)
     report = FactCheckReport(
         approved=False,
         items=[
@@ -106,7 +106,7 @@ def test_factcheck_revision_payload_includes_word_constraints() -> None:
 
     constraints = payload["constraints"]
     assert constraints["scene_count"] == len(script.scenes)
-    assert constraints["current_word_count"] == 271
+    assert constraints["current_word_count"] == 220
     assert constraints["word_count_range"] == [MIN_WORDS, MAX_WORDS]
     assert payload["must_fix"][0]["claim"] == "Klaim uji yang perlu diperbaiki."
     assert payload["must_fix"][0]["verdict"] == "unsupported"
@@ -116,7 +116,7 @@ def test_factcheck_revision_payload_includes_word_constraints() -> None:
 
 
 def test_factcheck_revision_payload_uses_corrected_claims_fallback() -> None:
-    script = _script_with_words(271)
+    script = _script_with_words(220)
     report = FactCheckReport(
         approved=False,
         items=[
@@ -134,9 +134,9 @@ def test_factcheck_revision_payload_uses_corrected_claims_fallback() -> None:
 
 
 def test_script_revision_payload_includes_word_count() -> None:
-    script = _script_with_words(271)
+    script = _script_with_words(220)
     payload = prompts.script_revision_input(script, "test feedback")
-    assert payload["current_word_count"] == 271
+    assert payload["current_word_count"] == 220
     assert payload["word_count_range"] == [MIN_WORDS, MAX_WORDS]
     assert "word_count" in payload["previous_script"]["scenes"][0]
 
@@ -144,6 +144,6 @@ def test_script_revision_payload_includes_word_count() -> None:
 def test_expand_from_research_reaches_min_words() -> None:
     from xentra.pipeline import Pipeline
 
-    script = _script_with_words(260)
+    script = _script_with_words(210)
     expanded = Pipeline._expand_from_research(script, _research())
     assert script_word_count(expanded) >= MIN_WORDS

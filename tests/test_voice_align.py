@@ -67,8 +67,8 @@ def test_align_voice_plan_fills_missing_scenes() -> None:
     missing = aligned.scenes[-1]
     assert missing.index == 16
     assert missing.speech_text == script.scenes[-1].narration
-    assert missing.rate == "+0%"
-    assert missing.pause_after_ms == 280
+    assert missing.rate == "-5%"
+    assert missing.pause_after_ms == 340
 
 
 def test_align_voice_plan_uses_script_narration_verbatim() -> None:

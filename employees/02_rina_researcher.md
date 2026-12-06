@@ -9,7 +9,7 @@ penulis naskah.
 ## Input
 
 - `ContentBrief` dari Zulfi.
-- Format produksi: 110-120 detik, 15-18 adegan, 280-310 kata.
+- Format produksi: 110-120 detik, 15-18 adegan, 230-265 kata.
 
 ## Output
 

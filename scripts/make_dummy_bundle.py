@@ -15,11 +15,11 @@ from xentra.schemas import FPS, LayoutConfig, SubtitleStyle, Theme
 from xentra.utils import distribute_evenly, frames_to_ms, write_json, write_silence_wav
 
 NARRATION = (
-    "Tidur yang cukup ternyata membantu otak menyimpan ingatan dan menjaga "
-    "suasana hati tetap lebih stabil setiap hari baik."
+    "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati "
+    "tetap stabil setiap hari."
 )
 TOKENS = NARRATION.split()
-assert len(TOKENS) == 18, len(TOKENS)
+assert len(TOKENS) == 15, len(TOKENS)
 
 TEMPLATES = [
     "hook_kinetic",

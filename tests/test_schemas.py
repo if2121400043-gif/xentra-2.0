@@ -220,7 +220,7 @@ def test_topic_object_normalizes_id_and_vector_layers() -> None:
 def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:
     assert 15 <= len(dummy_bundle.scenes) <= 18
     assert 6600 <= dummy_bundle.meta.total_duration_in_frames <= 7200
-    assert 280 <= dummy_bundle.meta.word_count <= 310
+    assert 230 <= dummy_bundle.meta.word_count <= 265
     assert dummy_bundle.scenes[0].scene_template == SceneTemplate.HOOK_KINETIC
     assert dummy_bundle.scenes[-1].scene_template == SceneTemplate.DISCUSSION_CTA
     assert len({scene.scene_template for scene in dummy_bundle.scenes}) == 7

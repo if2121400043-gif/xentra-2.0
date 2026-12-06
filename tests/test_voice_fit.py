@@ -154,3 +154,18 @@ def test_fit_voice_plan_preserves_scene_text() -> None:
         scene.speech_text for scene in plan.scenes
     ]
     assert adjusted.pronunciation == plan.pronunciation
+
+
+def test_fit_voice_plan_respects_calm_max_rate_cap() -> None:
+    plan = _plan(rate="-5%", pause=340)
+
+    adjusted = fit_voice_plan_duration(
+        plan,
+        duration_seconds=135.0,
+        target_seconds=115.0,
+        min_rate_multiplier=0.85,
+        max_rate_multiplier=1.05,
+    )
+
+    assert adjusted is not None
+    assert all(scene.rate == "+5%" for scene in adjusted.scenes)

@@ -44,7 +44,7 @@ GLOBAL_RULES = """
 - Gaya visual: Flat 2D Editorial Vector Infographic dengan presenter editorial 2D ekspresif dan komposisi dinamis mengikuti alur cerita. Tanpa cio_intro dan tanpa maskot kartun konyol.
 - Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
 - Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
-- Target 110-120 detik, 15-18 adegan, 280-310 kata, 1080x1920, 60 FPS.
+- Target 110-120 detik, 15-18 adegan, 230-265 kata, 1080x1920, 60 FPS (agar ritme bicara tetap tenang dan jelas).
 - Fakta harus spesifik dan bisa dipertanggungjawabkan. Jangan mengarang sumber.
 - Output hanya JSON sesuai kontrak. Jangan menulis kode, markdown, atau komentar.
 """.strip()
@@ -58,7 +58,7 @@ def format_spec() -> dict[str, Any]:
         "duration_seconds": [110, 120],
         "total_frames": [6600, 7200],
         "scene_count": [15, 18],
-        "word_count": [280, 310],
+        "word_count": [MIN_WORDS, MAX_WORDS],
         "mascot": False,
         "intro_scene": False,
     }
@@ -769,7 +769,7 @@ def factcheck_revision_input(
             "instruction": (
                 "Wajib: (1) selesaikan setiap must_fix pada scene_index / "
                 "matched_sentence yang ditunjuk; (2) pertahankan jumlah adegan dan "
-                "280-310 kata; (3) untuk needs_context, tambahkan kualifikasi dari "
+                f"{MIN_WORDS}-{MAX_WORDS} kata; (3) untuk needs_context, tambahkan kualifikasi dari "
                 "note atau corrected_text tanpa menghapus adegan; (4) untuk "
                 "unsupported atau corrected, HAPUS matched_sentence yang bermasalah "
                 "dan ganti dengan fakta dari research_facts atau corrected_text "

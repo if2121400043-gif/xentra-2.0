@@ -5,7 +5,7 @@ technical educational scripts are never interrupted by cliché filler lines.
 Short drafts are expanded by the scriptwriter using research facts, while
 overly long drafts can still have trailing sentences cleanly trimmed.
 
-``ProductionBundle`` enforces the strict 280-310 word contract.
+``ProductionBundle`` enforces the strict 230-265 word contract.
 """
 
 from __future__ import annotations

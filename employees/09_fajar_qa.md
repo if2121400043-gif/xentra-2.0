@@ -20,7 +20,7 @@ Satu objek `QAReport` yang valid.
 
 1. Periksa durasi total 110-120 detik / 6600-7200 frame.
 2. Periksa 15-18 adegan.
-3. Periksa 280-310 kata.
+3. Periksa 230-265 kata.
 4. Periksa scene 1 = `hook_kinetic`, scene terakhir = `discussion_cta`.
 5. Periksa ketujuh template muncul.
 6. Periksa setiap scene punya `words` (word timestamps) dan tanda baca tidak

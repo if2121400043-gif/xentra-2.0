@@ -19,9 +19,9 @@ export const MAX_TOTAL_FRAMES = MAX_DURATION_SECONDS * FPS;
 
 export const MIN_SCENES = 15;
 export const MAX_SCENES = 18;
-export const MIN_WORDS = 280;
-export const MAX_WORDS = 310;
-export const TARGET_WORDS = 295;
+export const MIN_WORDS = 230;
+export const MAX_WORDS = 265;
+export const TARGET_WORDS = 248;
 
 export const SCHEMA_VERSION = '2.0.0';
 export const COMPOSITION_ID = 'XentraShort';

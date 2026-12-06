@@ -37,6 +37,8 @@ def fit_voice_plan_duration(
     duration_seconds: float,
     *,
     target_seconds: float,
+    min_rate_multiplier: float = 0.75,
+    max_rate_multiplier: float = 1.25,
 ) -> VoicePlan | None:
     """Return a plan whose rate/pauses should land near ``target_seconds``.
 
@@ -71,7 +73,11 @@ def fit_voice_plan_duration(
     new_rates: list[SpeechRate] = []
     new_multipliers: list[float] = []
     for scene in scenes:
-        multiplier = _clamp(_parse_rate(scene.rate) * rate_ratio, 0.75, 1.25)
+        multiplier = _clamp(
+            _parse_rate(scene.rate) * rate_ratio,
+            min_rate_multiplier,
+            max_rate_multiplier,
+        )
         rate = _format_rate(multiplier)
         new_rates.append(rate)
         new_multipliers.append(_parse_rate(rate))

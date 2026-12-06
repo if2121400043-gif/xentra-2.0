@@ -47,9 +47,9 @@ MAX_TOTAL_FRAMES = MAX_DURATION_SECONDS * FPS  # 7_200
 
 MIN_SCENES = 15
 MAX_SCENES = 18
-MIN_WORDS = 280
-MAX_WORDS = 310
-TARGET_WORDS = 295
+MIN_WORDS = 230
+MAX_WORDS = 265
+TARGET_WORDS = 248
 
 # Each scene holds its narration plus a short silent tail. The same duration is
 # used as the gap between scene WAVs, so every scene's audio starts exactly when
@@ -1751,8 +1751,8 @@ class VoiceScene(AIContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     speech_text: str = Field(min_length=10, max_length=600)
     emphasis_words: list[str] = Field(default_factory=list, max_length=6)
-    pause_after_ms: int = Field(default=280, ge=120, le=800)
-    rate: SpeechRate = "+0%"
+    pause_after_ms: int = Field(default=340, ge=120, le=800)
+    rate: SpeechRate = "-5%"
     pitch: Literal["-4Hz", "-2Hz", "+0Hz", "+2Hz", "+4Hz"] = "+0Hz"
 
     @field_validator("speech_text")
