@@ -24,6 +24,7 @@ from .schemas import (
     MIN_SCENES,
     MIN_TOTAL_FRAMES,
     MIN_WORDS,
+    ActionSceneKind,
     CharacterPose,
     ColumnTone,
     ComparisonBlock,
@@ -54,6 +55,7 @@ from .schemas import (
     TimelineBlock,
     TransitionType,
     VectorLayerDraft,
+    coerce_action_scene,
     coerce_canvas_tone,
     coerce_card_kind,
     coerce_column_tone,
@@ -133,6 +135,10 @@ def _safe_motif(value: Any) -> str:
 
 def _safe_presenter_pose(value: Any) -> str:
     return coerce_presenter_pose(value).value
+
+
+def _safe_action_scene(value: Any) -> str:
+    return coerce_action_scene(value).value
 
 
 def _safe_layout_mode(value: Any) -> str:
@@ -956,10 +962,39 @@ def _fallback_prop(prop_kind: str, mood: str) -> dict[str, Any]:
     }
 
 
+_ACTION_KEYWORDS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("bersalaman", "salaman", "jabat tangan", "jabatan tangan", "handshake"), ActionSceneKind.HANDSHAKE.value),
+    (("menyapa", "sapaan", "tersenyum", "senyuman", "halo", "lambaikan"), ActionSceneKind.GREETING_WAVE.value),
+    (("dokter", "rumah sakit", "pasien", "nicu", "periksa", "klinik", "medis"), ActionSceneKind.DOCTOR_CHECKUP.value),
+    (("kasir", "bayar", "tagihan", "membayar", "pembayaran", "transaksi"), ActionSceneKind.CASHIER_PAYMENT.value),
+    (("tidur", "begadang", "kasur", "terlelap", "insomnia"), ActionSceneKind.SLEEP_BED.value),
+    (("meja kerja", "kantor", "rekan kerja", "laptop", "produktif"), ActionSceneKind.WORKING_DESK.value),
+    (("diskusi", "rapat", "kolaborasi", "bersama tim"), ActionSceneKind.TEAM_DISCUSSION.value),
+    (("ponsel", "layar", "medsos", "scroll", "notifikasi", "hp"), ActionSceneKind.PHONE_SCROLLING.value),
+    (("kopi", "kafein", "makan", "minum", "nongkrong"), ActionSceneKind.EATING_COFFEE.value),
+    (("olahraga", "lari", "jogging", "kebugaran"), ActionSceneKind.EXERCISING.value),
+    (("membantu", "tolong", "bantuan", "menolong"), ActionSceneKind.HELPING_HAND.value),
+    (("mendengar", "empati", "curhat", "peduli"), ActionSceneKind.LISTENING_EMPATHY.value),
+    (("belajar", "membaca", "buku", "studi", "riset"), ActionSceneKind.READING_STUDY.value),
+    (("berjalan", "langkah", "pejalan", "komuter"), ActionSceneKind.WALKING_TOGETHER.value),
+    (("debat", "konflik", "selisih", "protes", "tegang"), ActionSceneKind.CONFLICT_DEBATE.value),
+    (("bingung", "pertanyaan", "tanya", "penasaran", "kenapa"), ActionSceneKind.THINKING_QUESTION.value),
+)
+
+
+def _infer_action_scene(text: str) -> str:
+    lowered = text.lower()
+    for tokens, action in _ACTION_KEYWORDS:
+        if any(token in lowered for token in tokens):
+            return action
+    return ActionSceneKind.NONE.value
+
+
 def _normalize_canvas(
     raw: Any,
     template: SceneTemplate,
     headline: str,
+    narration: str = "",
 ) -> dict[str, Any]:
     data = _as_dict(raw)
     defaults = _CANVAS_DEFAULTS[template]
@@ -993,6 +1028,12 @@ def _normalize_canvas(
     )[:60]
 
     pose_raw = data.get("presenter_pose") or data.get("guide_pose") or defaults["presenter_pose"]
+    raw_action = _as_str(data.get("action_scene"))
+    action_scene = (
+        _safe_action_scene(raw_action)
+        if raw_action
+        else _infer_action_scene(f"{headline} {narration}")
+    )
 
     return {
         "tone": _safe_tone(data.get("tone") or defaults["tone"]),
@@ -1006,6 +1047,7 @@ def _normalize_canvas(
         "chapter_title": chapter_title,
         "highlight_words": highlights,
         "presenter_pose": _safe_presenter_pose(pose_raw),
+        "action_scene": action_scene,
         "speech_bubble": _as_str(data.get("speech_bubble"))[:42],
         "motif": _safe_motif(data.get("motif") or defaults["motif"]),
         "source_note": _as_str(data.get("source_note"))[:120],
@@ -1091,7 +1133,9 @@ def _normalize_scene(
         "quote": quote,
         "cta": cta,
         "infographic": infographic,
-        "canvas": _normalize_canvas(data.get("canvas"), template, headline),
+        "canvas": _normalize_canvas(
+            data.get("canvas"), template, headline, narration
+        ),
         "sfx": _normalize_sfx(data.get("sfx"), duration),
         "words": _normalize_words(data.get("words"), narration, duration),
     }

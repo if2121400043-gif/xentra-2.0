@@ -169,6 +169,7 @@ def _canvas_block(
         "chapter_title": visual.chapter_title or story.chapter_title or story.headline,
         "highlight_words": visual.highlight_words,
         "presenter_pose": visual.presenter_pose.value,
+        "action_scene": visual.action_scene.value,
         "speech_bubble": visual.speech_bubble,
         "motif": visual.motif.value,
         "source_note": visual.source_note or story.source_note,

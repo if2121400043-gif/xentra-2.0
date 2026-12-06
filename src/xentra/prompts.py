@@ -19,6 +19,7 @@ from .schemas import (
     MIN_TOTAL_FRAMES,
     MIN_WORDS,
     STORYBOARD_TEMPLATE_CAP,
+    ActionSceneKind,
     CanvasTone,
     CharacterPose,
     ColumnTone,
@@ -423,6 +424,14 @@ def visual_input(
                 "confident (kartu centang hijau), pointing (menunjuk kartu bukti/diagram), "
                 "celebrating (penutup/CTA), atau none (saat layout butuh ruang penuh)."
             ),
+            "action_scene_rule": (
+                "WAJIB pilih action_scene dari action_scene_allowlist agar panggung "
+                "memerankan adegan nyata sesuai kalimat naskah (contoh: handshake jika "
+                "membahas bersalaman, greeting_wave jika menyapa/tersenyum, working_desk "
+                "jika kerja di kantor, doctor_checkup untuk medis/rumah sakit, "
+                "listening_empathy untuk mendengar/empati, team_discussion untuk diskusi). "
+                "Gunakan 'none' hanya jika adegan murni fokus angka/grafik."
+            ),
             "topic_object_rule": (
                 "Rancang 2-4 topic_objects konkret sebagai prop vektor 2D datar. "
                 "Pilih prop_kind dari prop_kind_allowlist yang paling sesuai, atau "
@@ -449,6 +458,7 @@ def visual_input(
             "motion_beat_allowlist": [item.value for item in MotionBeat],
             "card_kind_allowlist": [item.value for item in InfographicCardKind],
             "presenter_pose_allowlist": [item.value for item in CharacterPose],
+            "action_scene_allowlist": [item.value for item in ActionSceneKind],
             "prop_mood_allowlist": [item.value for item in ContextPropMood],
             "prop_kind_allowlist": [item.value for item in ContextPropKind],
             "column_tone_allowlist": [item.value for item in ColumnTone],

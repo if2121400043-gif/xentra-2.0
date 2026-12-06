@@ -164,6 +164,30 @@ class CharacterPose(str, Enum):
 PresenterPose = CharacterPose
 
 
+class ActionSceneKind(str, Enum):
+    """Multi-character & situational 2D vector action scenes matching narration."""
+
+    NONE = "none"
+    HANDSHAKE = "handshake"
+    GREETING_WAVE = "greeting_wave"
+    TEAM_DISCUSSION = "team_discussion"
+    WORKING_DESK = "working_desk"
+    TEACHING_BOARD = "teaching_board"
+    DOCTOR_CHECKUP = "doctor_checkup"
+    CASHIER_PAYMENT = "cashier_payment"
+    PHONE_SCROLLING = "phone_scrolling"
+    SLEEP_BED = "sleep_bed"
+    THINKING_QUESTION = "thinking_question"
+    WALKING_TOGETHER = "walking_together"
+    EATING_COFFEE = "eating_coffee"
+    READING_STUDY = "reading_study"
+    EXERCISING = "exercising"
+    HELPING_HAND = "helping_hand"
+    LISTENING_EMPATHY = "listening_empathy"
+    CONFLICT_DEBATE = "conflict_debate"
+    CELEBRATING_GROUP = "celebrating_group"
+
+
 class ContextPropMood(str, Enum):
     """Visual mood/state for the 2D context illustration."""
 
@@ -660,6 +684,73 @@ _CARD_KIND_ALIASES = {
     "kronologi": "timeline_flow",
 }
 
+_ACTION_SCENE_ALIASES = {
+    "shake_hands": "handshake",
+    "shaking_hands": "handshake",
+    "salaman": "handshake",
+    "bersalaman": "handshake",
+    "jabat_tangan": "handshake",
+    "deal": "handshake",
+    "greeting": "greeting_wave",
+    "greet": "greeting_wave",
+    "wave": "greeting_wave",
+    "menyapa": "greeting_wave",
+    "sapaan": "greeting_wave",
+    "smile": "greeting_wave",
+    "discussion": "team_discussion",
+    "meeting": "team_discussion",
+    "diskusi": "team_discussion",
+    "team": "team_discussion",
+    "desk": "working_desk",
+    "office": "working_desk",
+    "work": "working_desk",
+    "laptop": "working_desk",
+    "kantor": "working_desk",
+    "teach": "teaching_board",
+    "present": "teaching_board",
+    "explain": "teaching_board",
+    "whiteboard": "teaching_board",
+    "doctor": "doctor_checkup",
+    "hospital": "doctor_checkup",
+    "nicu": "doctor_checkup",
+    "dokter": "doctor_checkup",
+    "cashier": "cashier_payment",
+    "pay": "cashier_payment",
+    "bayar": "cashier_payment",
+    "kasir": "cashier_payment",
+    "phone": "phone_scrolling",
+    "smartphone": "phone_scrolling",
+    "social_media": "phone_scrolling",
+    "hp": "phone_scrolling",
+    "sleep": "sleep_bed",
+    "bed": "sleep_bed",
+    "tidur": "sleep_bed",
+    "think": "thinking_question",
+    "confused": "thinking_question",
+    "bingung": "thinking_question",
+    "walk": "walking_together",
+    "jalan": "walking_together",
+    "coffee": "eating_coffee",
+    "cafe": "eating_coffee",
+    "kopi": "eating_coffee",
+    "read": "reading_study",
+    "study": "reading_study",
+    "belajar": "reading_study",
+    "exercise": "exercising",
+    "run": "exercising",
+    "olahraga": "exercising",
+    "help": "helping_hand",
+    "bantu": "helping_hand",
+    "listen": "listening_empathy",
+    "empathy": "listening_empathy",
+    "empati": "listening_empathy",
+    "debate": "conflict_debate",
+    "argue": "conflict_debate",
+    "konflik": "conflict_debate",
+    "celebrate": "celebrating_group",
+    "party": "celebrating_group",
+}
+
 _PROP_MOOD_ALIASES = {
     "default": "normal",
     "blue": "normal",
@@ -841,6 +932,15 @@ def coerce_presenter_pose(value: object) -> CharacterPose:
 
 
 coerce_character_pose = coerce_presenter_pose
+
+
+def coerce_action_scene(value: object) -> ActionSceneKind:
+    return _coerce_enum(
+        value,
+        ActionSceneKind,
+        ActionSceneKind.NONE,
+        _ACTION_SCENE_ALIASES,
+    )
 
 
 def coerce_layout_mode(value: object) -> SceneLayoutKind:
@@ -1730,6 +1830,7 @@ class SceneVisual(AIContract):
     chapter_title: str = Field(default="", max_length=60)
     highlight_words: list[str] = Field(default_factory=list, max_length=4)
     presenter_pose: CharacterPose = CharacterPose.NEUTRAL
+    action_scene: ActionSceneKind = ActionSceneKind.NONE
     speech_bubble: str = Field(default="", max_length=42)
     motif: Motif = Motif.DOTS
     prop_mood: ContextPropMood = ContextPropMood.NORMAL
@@ -1812,6 +1913,11 @@ class SceneVisual(AIContract):
     @classmethod
     def normalize_presenter_pose(cls, value: object) -> CharacterPose:
         return coerce_presenter_pose(value)
+
+    @field_validator("action_scene", mode="before")
+    @classmethod
+    def normalize_action_scene(cls, value: object) -> ActionSceneKind:
+        return coerce_action_scene(value)
 
     @field_validator("motif", mode="before")
     @classmethod
@@ -2474,6 +2580,7 @@ class SceneCanvas(FinalContract):
     chapter_title: str = Field(default="", max_length=60)
     highlight_words: list[str] = Field(default_factory=list, max_length=4)
     presenter_pose: CharacterPose = CharacterPose.NEUTRAL
+    action_scene: ActionSceneKind = ActionSceneKind.NONE
     speech_bubble: str = Field(default="", max_length=42)
     motif: Motif = Motif.DOTS
     source_note: str = Field(default="", max_length=120)

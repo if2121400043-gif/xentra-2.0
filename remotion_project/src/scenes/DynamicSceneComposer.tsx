@@ -1,5 +1,6 @@
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 
+import {ActionSceneStage} from '../components/canvas/ActionSceneStage';
 import {EditorialChip} from '../components/canvas/EditorialCard';
 import {PaperCanvas} from '../components/canvas/PaperCanvas';
 import {SceneHeadline} from '../components/canvas/SceneHeadline';
@@ -60,10 +61,14 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
 
   const layoutKind = resolveLayoutKind(scene.canvas.layout_mode);
   const pose = resolvePose(scene.canvas.presenter_pose);
+  const actionScene = scene.canvas.action_scene || 'none';
   const primaryProp = scene.canvas.props[0];
   const secondaryProp = scene.canvas.props[1];
   const showStage =
-    pose !== 'none' || Boolean(primaryProp) || layoutKind !== 'progressive_diagram';
+    actionScene !== 'none' ||
+    pose !== 'none' ||
+    Boolean(primaryProp) ||
+    layoutKind !== 'progressive_diagram';
 
   // Lip-sync active while localFrame falls within a spoken word window
   const isSpeaking = scene.words.some(
@@ -240,58 +245,70 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
         ) : null}
       </div>
 
-      {/* GROUND STAGE ZONE: Anchored character + physical contextual scene prop */}
+      {/* GROUND STAGE ZONE: Action scene actors OR presenter + physical scene prop */}
       {showStage ? (
-        <div
-          style={{
-            ...floorStageStyle,
-            flexDirection:
-              layoutKind === 'character_reaction' && scene.index % 2 === 1
-                ? 'row-reverse'
-                : 'row',
-          }}
-        >
-          <div>
-            {pose !== 'none' ? (
-              <VectorCharacter
-                pose={
-                  layoutKind === 'interactive_cta' && pose === 'neutral'
-                    ? 'celebrating'
-                    : pose
-                }
-                speechBubble={scene.canvas.speech_bubble}
-                height={layoutKind === 'character_reaction' ? 430 : 390}
-                flipHorizontal={
-                  layoutKind === 'character_reaction' && scene.index % 2 === 1
-                }
-                isSpeaking={isSpeaking}
-                globalFrame={globalFrame}
-              />
-            ) : null}
+        actionScene !== 'none' && layoutKind !== 'interactive_cta' ? (
+          <div style={floorStageStyle}>
+            <ActionSceneStage
+              action={actionScene}
+              mood={primaryProp?.mood}
+              speechBubble={scene.canvas.speech_bubble}
+              isSpeaking={isSpeaking}
+              globalFrame={globalFrame}
+            />
           </div>
+        ) : (
+          <div
+            style={{
+              ...floorStageStyle,
+              flexDirection:
+                layoutKind === 'character_reaction' && scene.index % 2 === 1
+                  ? 'row-reverse'
+                  : 'row',
+            }}
+          >
+            <div>
+              {pose !== 'none' ? (
+                <VectorCharacter
+                  pose={
+                    layoutKind === 'interactive_cta' && pose === 'neutral'
+                      ? 'celebrating'
+                      : pose
+                  }
+                  speechBubble={scene.canvas.speech_bubble}
+                  height={layoutKind === 'character_reaction' ? 430 : 390}
+                  flipHorizontal={
+                    layoutKind === 'character_reaction' && scene.index % 2 === 1
+                  }
+                  isSpeaking={isSpeaking}
+                  globalFrame={globalFrame}
+                />
+              ) : null}
+            </div>
 
-          {layoutKind === 'hero_illustration' ? (
-            secondaryProp ? (
+            {layoutKind === 'hero_illustration' ? (
+              secondaryProp ? (
+                <TopicSceneArt
+                  prop={secondaryProp}
+                  size={270}
+                  showLabel
+                  variant="stage"
+                />
+              ) : (
+                <div style={{maxWidth: 440, marginBottom: 16}}>
+                  <InfographicCardRenderer scene={scene} compact />
+                </div>
+              )
+            ) : primaryProp ? (
               <TopicSceneArt
-                prop={secondaryProp}
-                size={270}
+                prop={primaryProp}
+                size={300}
                 showLabel
                 variant="stage"
               />
-            ) : (
-              <div style={{maxWidth: 440, marginBottom: 16}}>
-                <InfographicCardRenderer scene={scene} compact />
-              </div>
-            )
-          ) : primaryProp ? (
-            <TopicSceneArt
-              prop={primaryProp}
-              size={300}
-              showLabel
-              variant="stage"
-            />
-          ) : null}
-        </div>
+            ) : null}
+          </div>
+        )
       ) : null}
     </AbsoluteFill>
   );

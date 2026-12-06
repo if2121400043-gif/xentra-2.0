@@ -13,7 +13,7 @@
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 240,
-    "generated_at": "2026-12-06T12:44:15.898240Z"
+    "generated_at": "2026-12-06T14:02:25.220180Z"
   },
   "render": {
     "composition_id": "XentraShort",
@@ -164,6 +164,7 @@
           "Fokus"
         ],
         "presenter_pose": "explaining",
+        "action_scene": "sleep_bed",
         "speech_bubble": "Cek faktanya!",
         "motif": "rings",
         "source_note": "",
@@ -431,6 +432,7 @@
           "Fokus"
         ],
         "presenter_pose": "confident",
+        "action_scene": "none",
         "speech_bubble": "Jaringan otak!",
         "motif": "grid",
         "source_note": "",
@@ -689,6 +691,7 @@
           "Fokus"
         ],
         "presenter_pose": "pointing",
+        "action_scene": "working_desk",
         "speech_bubble": "Ini datanya",
         "motif": "dots",
         "source_note": "",
@@ -942,6 +945,7 @@
           "Tidur"
         ],
         "presenter_pose": "none",
+        "action_scene": "handshake",
         "speech_bubble": "",
         "motif": "waves",
         "source_note": "",
@@ -1215,6 +1219,7 @@
           "Tidur"
         ],
         "presenter_pose": "explaining",
+        "action_scene": "teaching_board",
         "speech_bubble": "",
         "motif": "burst",
         "source_note": "",
@@ -1468,6 +1473,7 @@
           "Tidur"
         ],
         "presenter_pose": "surprised",
+        "action_scene": "thinking_question",
         "speech_bubble": "Wajib catat!",
         "motif": "rings",
         "source_note": "",
@@ -1715,6 +1721,7 @@
           "Tidur"
         ],
         "presenter_pose": "pointing",
+        "action_scene": "phone_scrolling",
         "speech_bubble": "Cek fakta!",
         "motif": "burst",
         "source_note": "",
@@ -1973,6 +1980,7 @@
           "Tubuh"
         ],
         "presenter_pose": "pointing",
+        "action_scene": "none",
         "speech_bubble": "28 hari!",
         "motif": "rings",
         "source_note": "",
@@ -2226,6 +2234,7 @@
           "Tubuh"
         ],
         "presenter_pose": "none",
+        "action_scene": "greeting_wave",
         "speech_bubble": "",
         "motif": "grid",
         "source_note": "",
@@ -2503,6 +2512,7 @@
           "Tubuh"
         ],
         "presenter_pose": "explaining",
+        "action_scene": "sleep_bed",
         "speech_bubble": "",
         "motif": "dots",
         "source_note": "",
@@ -2756,6 +2766,7 @@
           "Tubuh"
         ],
         "presenter_pose": "surprised",
+        "action_scene": "doctor_checkup",
         "speech_bubble": "Jangan sepele!",
         "motif": "waves",
         "source_note": "",
@@ -3022,6 +3033,7 @@
           "Tidur"
         ],
         "presenter_pose": "confident",
+        "action_scene": "walking_together",
         "speech_bubble": "",
         "motif": "burst",
         "source_note": "",
@@ -3280,6 +3292,7 @@
           "Tidur"
         ],
         "presenter_pose": "pointing",
+        "action_scene": "exercising",
         "speech_bubble": "",
         "motif": "rings",
         "source_note": "",
@@ -3533,6 +3546,7 @@
           "Tidur"
         ],
         "presenter_pose": "none",
+        "action_scene": "eating_coffee",
         "speech_bubble": "",
         "motif": "burst",
         "source_note": "",
@@ -3806,6 +3820,7 @@
           "Tidur"
         ],
         "presenter_pose": "explaining",
+        "action_scene": "reading_study",
         "speech_bubble": "",
         "motif": "rings",
         "source_note": "",
@@ -4068,6 +4083,7 @@
           "Tidur"
         ],
         "presenter_pose": "celebrating",
+        "action_scene": "none",
         "speech_bubble": "Pilih jawabanmu!",
         "motif": "grid",
         "source_note": "Sleep Foundation & NIH Neurological Study",

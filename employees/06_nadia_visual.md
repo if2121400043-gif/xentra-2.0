@@ -52,8 +52,9 @@ Satu objek `VisualDesignPlan` yang valid (ringkas dan eksplisit).
    - Untuk `number_grid`: `grid_total` wajib `4–35` dan `grid_columns` wajib `3–7`. Jika bukan `number_grid`, biarkan default `grid_total=28` dan `grid_columns=7` (jangan isi `2`).
 6. **Header Bab Persisten (`chapter_kicker` & `chapter_title`):**
    - Kelompokkan scene yang berada dalam satu sub-bab pembahasan dengan `chapter_kicker` (maks 4 kata, huruf kapital) dan `chapter_title` yang **sama persis** antar-scene dalam bab tersebut, agar header di atas menempel persisten dan hanya berganti saat berpindah bab.
-7. **Karakter Vektor 2D Modular (`presenter_pose` & `speech_bubble`):**
-   - Pilih pose sesuai emosi narasi: `neutral`, `explaining`, `surprised`, `confident`, `pointing`, `celebrating`, atau `none`.
+7. **Karakter & Adegan Aksi Kontekstual (`presenter_pose`, `action_scene`, & `speech_bubble`):**
+   - Pilih `action_scene` sesuai tindakan nyata di naskah: `handshake`, `greeting_wave`, `team_discussion`, `working_desk`, `teaching_board`, `doctor_checkup`, `cashier_payment`, `phone_scrolling`, `sleep_bed`, `thinking_question`, `walking_together`, `eating_coffee`, `reading_study`, `exercising`, `helping_hand`, `listening_empathy`, `conflict_debate`, `celebrating_group`, atau `none`.
+   - Pilih pose presenter sesuai emosi narasi: `neutral`, `explaining`, `surprised`, `confident`, `pointing`, `celebrating`, atau `none`.
    - Gunakan `speech_bubble` singkat (maks 4 kata) saat karakter `confident`, `surprised`, atau `pointing` jika memperkuat poin.
 8. **Prop Konteks 2D Konkret (`topic_objects` & `illustration_props`):**
    - Rancang 2-4 `topic_objects` yang konkret mewakili topik.

@@ -534,3 +534,15 @@ def test_storyboard_rescales_slightly_off_duration() -> None:
     sb = Storyboard(scenes=long_scenes)
     total = sum(s.estimated_seconds for s in sb.scenes)
     assert 105.0 <= total <= 125.0
+
+
+def test_scene_visual_coerces_action_scene_aliases() -> None:
+    from xentra.schemas import ActionSceneKind
+
+    visual = SceneVisual(index=1, action_scene="salaman")
+    greet = SceneVisual(index=2, action_scene="menyapa")
+    unknown = SceneVisual(index=3, action_scene="tidak_ada")
+
+    assert visual.action_scene is ActionSceneKind.HANDSHAKE
+    assert greet.action_scene is ActionSceneKind.GREETING_WAVE
+    assert unknown.action_scene is ActionSceneKind.NONE

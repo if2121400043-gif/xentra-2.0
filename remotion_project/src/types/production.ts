@@ -77,6 +77,28 @@ export const CHARACTER_POSES = [
   'celebrating',
 ] as const;
 
+export const ACTION_SCENE_KINDS = [
+  'none',
+  'handshake',
+  'greeting_wave',
+  'team_discussion',
+  'working_desk',
+  'teaching_board',
+  'doctor_checkup',
+  'cashier_payment',
+  'phone_scrolling',
+  'sleep_bed',
+  'thinking_question',
+  'walking_together',
+  'eating_coffee',
+  'reading_study',
+  'exercising',
+  'helping_hand',
+  'listening_empathy',
+  'conflict_debate',
+  'celebrating_group',
+] as const;
+
 export const CONTEXT_PROP_MOODS = ['normal', 'alert', 'success'] as const;
 
 export const COLUMN_TONES = [
@@ -299,6 +321,7 @@ export type LayoutMode = SceneLayoutKind;
 export type MotionBeat = (typeof MOTION_BEATS)[number];
 export type CharacterPose = (typeof CHARACTER_POSES)[number];
 export type PresenterPose = CharacterPose;
+export type ActionSceneKind = (typeof ACTION_SCENE_KINDS)[number];
 export type ContextPropMood = (typeof CONTEXT_PROP_MOODS)[number];
 export type ColumnTone = (typeof COLUMN_TONES)[number];
 export type ContextPropKind = (typeof CONTEXT_PROP_KINDS)[number];
@@ -518,6 +541,7 @@ export interface SceneCanvas {
   chapter_title: string;
   highlight_words: string[];
   presenter_pose: CharacterPose;
+  action_scene: ActionSceneKind;
   speech_bubble: string;
   motif: Motif;
   source_note: string;

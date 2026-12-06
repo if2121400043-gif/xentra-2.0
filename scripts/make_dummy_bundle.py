@@ -120,6 +120,25 @@ CANVAS_BY_INDEX = [
     ("interactive_cta", "quiz_cta", "enter_reveal", "celebrating", "Pilih jawabanmu!", _prop("megaphone_voice", "Diskusi", "megaphone_voice", "success")),
 ]
 
+ACTION_SCENES = [
+    "sleep_bed",
+    "none",
+    "working_desk",
+    "handshake",
+    "teaching_board",
+    "thinking_question",
+    "phone_scrolling",
+    "none",
+    "greeting_wave",
+    "sleep_bed",
+    "doctor_checkup",
+    "walking_together",
+    "exercising",
+    "eating_coffee",
+    "reading_study",
+    "none",
+]
+
 CHAPTERS = [
     (1, 3, "BAGIAN 01 · PEMBUKA", "Kenapa Tidur Menentukan Fokus?"),
     (4, 7, "BAGIAN 02 · MEKANISME", "Apa yang Terjadi di Otak Saat Tidur"),
@@ -316,6 +335,7 @@ def build_raw_bundle() -> dict[str, Any]:
                     else ["Ritme", "Tidur"]
                 ),
                 "presenter_pose": pose,
+                "action_scene": ACTION_SCENES[index - 1],
                 "speech_bubble": bubble,
                 "motif": MOTIFS[index % len(MOTIFS)],
                 "source_note": (

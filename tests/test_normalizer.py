@@ -205,3 +205,16 @@ def test_normalizer_audio_defaults_point_to_existing_assets(
 def test_first_and_last_template_are_preserved(dummy_bundle) -> None:
     assert dummy_bundle.scenes[0].scene_template == SceneTemplate.HOOK_KINETIC
     assert dummy_bundle.scenes[-1].scene_template == SceneTemplate.DISCUSSION_CTA
+
+
+def test_normalizer_infers_action_scene_from_narration_when_omitted(
+    dummy_bundle_raw: dict,
+) -> None:
+    raw = copy.deepcopy(dummy_bundle_raw)
+    scene = raw["scenes"][1]
+    scene["headline"] = "Dua rekan bersalaman"
+    scene["narration"] = "Saat dua rekan kerja bersalaman di pagi hari, suasana langsung cair."
+    scene["canvas"].pop("action_scene", None)
+
+    bundle = normalize_bundle(raw)
+    assert bundle.scenes[1].canvas.action_scene.value == "handshake"
