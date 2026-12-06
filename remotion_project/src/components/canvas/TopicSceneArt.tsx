@@ -2,24 +2,25 @@ import type {ReactNode} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {EDITORIAL, propMoodColors} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
+import {lineDrawProgress, springIn} from '../../utils/animation';
 import type {
-  ContextProp,
+  VectorIllustrationSpec,
   ContextPropKind,
   ContextPropMood,
   VectorLayer,
 } from '../../types/production';
 
-interface ContextPropIllustrationProps {
-  prop: ContextProp;
+interface TopicSceneArtProps {
+  prop: VectorIllustrationSpec;
   size?: number;
   showLabel?: boolean;
+  variant?: 'card' | 'stage';
 }
 
 const OUTLINE = EDITORIAL.ink;
 const SW = 4.5;
 
-function renderCustomLayer(layer: VectorLayer, idx: number): ReactNode {
+function renderCustomLayer(layer: VectorLayer, idx: number, _draw: number): ReactNode {
   const common = {
     fill: layer.fill,
     stroke: layer.stroke,
@@ -100,6 +101,7 @@ function renderCustomLayer(layer: VectorLayer, idx: number): ReactNode {
 function renderBuiltInProp(
   kind: ContextPropKind,
   mood: ContextPropMood,
+  _draw: number,
 ): ReactNode {
   const colors = propMoodColors(mood);
   const accent = colors.primary;
@@ -766,21 +768,120 @@ function renderBuiltInProp(
   }
 }
 
-export const ContextPropIllustration = ({
+export const TopicSceneArt = ({
   prop,
   size = 250,
   showLabel = true,
-}: ContextPropIllustrationProps) => {
+  variant = 'card',
+}: TopicSceneArtProps) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = springIn(frame, fps, 4, 22);
-  const floatY = Math.sin(frame / 26) * 4;
+  const enter = springIn(frame, fps, 2, 16);
+  const draw = lineDrawProgress(frame, fps, 4);
+  const floatY = Math.sin(frame / 14) * 4;
   const moodColors = propMoodColors(prop.mood);
   const alertPulse =
-    prop.mood === 'alert' ? 1 + Math.sin(frame * 0.25) * 0.04 : 1;
+    prop.mood === 'alert' ? 1 + Math.sin(frame * 0.45) * 0.04 : 1;
 
   const hasCustomLayers =
     prop.prop_kind === 'custom' && prop.layers && prop.layers.length > 0;
+
+  if (variant === 'stage') {
+    return (
+      <div
+        style={{
+          position: 'relative',
+          width: size,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'flex-end',
+          opacity: enter,
+          transform: `scale(${prop.scale * alertPulse * (0.9 + 0.1 * enter)}) rotate(${prop.rotation}deg)`,
+          flexShrink: 0,
+        }}
+      >
+        {showLabel && prop.label ? (
+          <div
+            style={{
+              marginBottom: 4,
+              zIndex: 3,
+              padding: '5px 16px',
+              borderRadius: 12,
+              backgroundColor: EDITORIAL.white,
+              border: `3px solid ${EDITORIAL.ink}`,
+              boxShadow: EDITORIAL.hardShadowSm,
+              color: EDITORIAL.ink,
+              fontSize: 18,
+              fontWeight: 900,
+              letterSpacing: 0.3,
+              maxWidth: size + 24,
+              overflow: 'hidden',
+              whiteSpace: 'nowrap',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {prop.label}
+          </div>
+        ) : null}
+
+        <div
+          style={{
+            position: 'relative',
+            width: size * 0.88,
+            height: size * 0.88,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transform: `translateY(${floatY * 0.45}px)`,
+          }}
+        >
+          <svg
+            viewBox="0 0 240 240"
+            width="100%"
+            height="100%"
+            style={{overflow: 'visible'}}
+          >
+            <ellipse
+              cx="120"
+              cy="226"
+              rx="86"
+              ry="10"
+              fill={EDITORIAL.ink}
+              opacity="0.24"
+            />
+            {hasCustomLayers
+              ? prop.layers.map((layer, index) => renderCustomLayer(layer, index, draw))
+              : renderBuiltInProp(prop.prop_kind, prop.mood, draw)}
+          </svg>
+
+          {prop.mood !== 'normal' ? (
+            <div
+              style={{
+                position: 'absolute',
+                top: 4,
+                right: 4,
+                width: 34,
+                height: 34,
+                borderRadius: '50%',
+                backgroundColor: moodColors.badgeBg,
+                border: `3px solid ${EDITORIAL.ink}`,
+                boxShadow: EDITORIAL.hardShadowSm,
+                color: moodColors.badgeText,
+                fontSize: 18,
+                fontWeight: 900,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {prop.mood === 'alert' ? '!' : '✓'}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -797,7 +898,6 @@ export const ContextPropIllustration = ({
         flexShrink: 0,
       }}
     >
-      {/* Hard-outlined backing plate for editorial depth */}
       <div
         style={{
           position: 'relative',
@@ -815,11 +915,10 @@ export const ContextPropIllustration = ({
       >
         <svg viewBox="0 0 240 240" width="100%" height="100%">
           {hasCustomLayers
-            ? prop.layers.map((layer, index) => renderCustomLayer(layer, index))
-            : renderBuiltInProp(prop.prop_kind, prop.mood)}
+            ? prop.layers.map((layer, index) => renderCustomLayer(layer, index, draw))
+            : renderBuiltInProp(prop.prop_kind, prop.mood, draw)}
         </svg>
 
-        {/* Semantic mood corner badge */}
         {prop.mood !== 'normal' ? (
           <div
             style={{

@@ -1,7 +1,7 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
+import {springIn, stampSlam, wordRevealDelay} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -27,23 +27,18 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
   const stampTone = columnToneStyle(receipt.stamp_tone || 'negative');
   const stampText = receipt.stamp_text || scene.quote.stamp || 'TERCATAT';
 
-  const cardEnter = springIn(frame, fps, 2, 20);
+  const cardEnter = springIn(frame, fps, 1, 18);
   const stampDelay = Math.min(
-    Math.max(24, Math.floor(scene.duration_in_frames * 0.56)),
-    scene.duration_in_frames - 24,
+    Math.max(18, Math.floor(scene.duration_in_frames * 0.56)),
+    Math.max(18, scene.duration_in_frames - 16),
   );
-  const stampEnter = springIn(frame, fps, stampDelay, 16);
+  const slam = stampSlam(frame, fps, stampDelay);
 
-  const visibleSteps = Math.max(
-    1,
-    Math.min(
-      rows.length,
-      Math.ceil(
-        ((frame + 12) / Math.max(1, scene.duration_in_frames * 0.52)) *
-          rows.length,
-      ),
-    ),
-  );
+  const revealedCount = rows.filter((_, idx) => {
+    const delay = wordRevealDelay(scene, idx, rows.length, 4);
+    return frame >= delay - 2;
+  }).length;
+  const visibleSteps = Math.max(1, revealedCount);
 
   // Sawtooth jagged bottom path
   const teeth = 16;
@@ -113,7 +108,8 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
 
         <div style={{display: 'flex', flexDirection: 'column', gap: compact ? 10 : 14}}>
           {rows.slice(0, visibleSteps).map((row, idx) => {
-            const rowEnter = springIn(frame, fps, 6 + idx * 14, 18);
+            const rowDelay = wordRevealDelay(scene, idx, rows.length, 4);
+            const rowEnter = springIn(frame, fps, rowDelay, 16);
             return (
               <div
                 key={`${row.label}-${idx}`}
@@ -165,9 +161,11 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
           <div
             style={{
               marginTop: 14,
-              paddingTop: 12,
-              paddingRight: 175,
-              borderTop: `3px solid ${EDITORIAL.ink}`,
+              padding: '10px 18px',
+              borderRadius: 12,
+              backgroundColor: stampTone.accent,
+              border: `2.5px solid ${EDITORIAL.ink}`,
+              boxShadow: EDITORIAL.hardShadowSm,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -176,8 +174,8 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
           >
             <span
               style={{
-                color: EDITORIAL.mutedInk,
-                fontSize: compact ? 18 : 20,
+                color: stampTone.badgeText,
+                fontSize: compact ? 16 : 18,
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: 1.5,
@@ -187,9 +185,10 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
             </span>
             <span
               style={{
-                color: EDITORIAL.ink,
-                fontSize: compact ? 22 : 26,
+                color: stampTone.badgeText,
+                fontSize: compact ? 20 : 24,
                 fontWeight: 900,
+                textTransform: 'uppercase',
               }}
             >
               {receipt.total_value}
@@ -218,7 +217,7 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
         style={{
           position: 'absolute',
           right: 24,
-          bottom: 24,
+          top: 72,
           padding: '8px 20px',
           borderRadius: 12,
           border: `4px solid ${stampTone.accent}`,
@@ -229,8 +228,8 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
           fontWeight: 900,
           letterSpacing: 2.4,
           textTransform: 'uppercase',
-          opacity: stampEnter,
-          transform: `rotate(-10deg) scale(${1.4 - 0.4 * stampEnter})`,
+          opacity: slam.opacity,
+          transform: `rotate(${slam.rotationDeg}deg) scale(${slam.scale})`,
           zIndex: 4,
         }}
       >

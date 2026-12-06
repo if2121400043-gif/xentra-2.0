@@ -1,8 +1,8 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
-import type {ComparisonSide, Scene} from '../../types/production';
+import {springIn, wordRevealDelay} from '../../utils/animation';
+import type {ComparisonColumn, Scene} from '../../types/production';
 
 interface CardProps {
   scene: Scene;
@@ -15,17 +15,17 @@ const CompareColumn = ({
   compact,
   frame,
   fps,
-  durationInFrames,
+  scene,
 }: {
-  side: ComparisonSide;
+  side: ComparisonColumn;
   delay: number;
   compact: boolean;
   frame: number;
   fps: number;
-  durationInFrames: number;
+  scene: Scene;
 }) => {
   const tone = columnToneStyle(side.tone);
-  const enter = springIn(frame, fps, delay, 20);
+  const enter = springIn(frame, fps, delay, 18);
   const points = side.points.slice(0, 4);
 
   return (
@@ -35,49 +35,67 @@ const CompareColumn = ({
         backgroundColor: EDITORIAL.cardCream,
         border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
         borderRadius: 22,
-        padding: compact ? '16px 16px 18px' : '20px 20px 22px',
+        overflow: 'hidden',
         boxShadow: EDITORIAL.hardShadow,
         display: 'flex',
         flexDirection: 'column',
-        gap: 12,
         opacity: enter,
         transform: `translateY(${(1 - enter) * 24}px)`,
       }}
     >
       <div
         style={{
-          alignSelf: 'flex-start',
-          padding: '5px 12px',
-          borderRadius: 10,
           backgroundColor: tone.accent,
-          border: `2.5px solid ${EDITORIAL.ink}`,
-          color: tone.badgeText,
-          fontSize: 15,
-          fontWeight: 900,
-          letterSpacing: 1.6,
-          textTransform: 'uppercase',
+          borderBottom: `3px solid ${EDITORIAL.ink}`,
+          padding: compact ? '10px 14px' : '12px 18px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
-        {side.label || side.title}
+        <span
+          style={{
+            color: tone.badgeText,
+            fontSize: compact ? 18 : 21,
+            fontWeight: 900,
+            letterSpacing: 1.2,
+            textTransform: 'uppercase',
+            textAlign: 'center',
+          }}
+        >
+          {side.label || side.title}
+        </span>
       </div>
 
       <div
         style={{
-          color: EDITORIAL.ink,
-          fontSize: compact ? 23 : 27,
-          fontWeight: 800,
-          lineHeight: 1.15,
-          letterSpacing: -0.4,
+          padding: compact ? '14px 14px 16px' : '18px 18px 20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 10,
         }}
       >
-        {side.title}
-      </div>
+        {side.title && side.label && side.title !== side.label ? (
+          <div
+            style={{
+              color: EDITORIAL.ink,
+              fontSize: compact ? 20 : 23,
+              fontWeight: 800,
+              lineHeight: 1.15,
+              letterSpacing: -0.4,
+            }}
+          >
+            {side.title}
+          </div>
+        ) : null}
 
-      <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 9}}>
         {points.map((point, idx) => {
-          const itemDelay = Math.min(
-            delay + 8 + idx * Math.max(10, Math.floor(durationInFrames * 0.14)),
-            durationInFrames - 20,
+          const itemDelay = wordRevealDelay(
+            scene,
+            idx,
+            points.length,
+            delay + 4,
           );
           const itemEnter = springIn(frame, fps, itemDelay, 16);
           return (
@@ -127,6 +145,7 @@ const CompareColumn = ({
             </div>
           );
         })}
+        </div>
       </div>
     </div>
   );
@@ -138,8 +157,8 @@ export const TwoColumnCompareCard = ({scene, compact = false}: CardProps) => {
   const verdictEnter = springIn(
     frame,
     fps,
-    Math.min(48, Math.floor(scene.duration_in_frames * 0.55)),
-    18,
+    Math.min(36, Math.floor(scene.duration_in_frames * 0.55)),
+    16,
   );
 
   return (
@@ -158,15 +177,15 @@ export const TwoColumnCompareCard = ({scene, compact = false}: CardProps) => {
           compact={compact}
           frame={frame}
           fps={fps}
-          durationInFrames={scene.duration_in_frames}
+          scene={scene}
         />
         <CompareColumn
           side={scene.comparison.right}
-          delay={12}
+          delay={10}
           compact={compact}
           frame={frame}
           fps={fps}
-          durationInFrames={scene.duration_in_frames}
+          scene={scene}
         />
       </div>
 

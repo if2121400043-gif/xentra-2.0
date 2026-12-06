@@ -140,30 +140,38 @@ def migrate(raw: dict[str, Any]) -> dict[str, Any]:
 
         # Alternate layout modes dynamically to reflect story flow
         if template == SceneTemplate.HOOK_KINETIC:
-            layout_mode = "hero_stage"
+            layout_mode = "hero_illustration"
+            motion_beat = "highlight_sweep"
             pose = "explaining"
         elif template == SceneTemplate.DISCUSSION_CTA:
-            layout_mode = "quiz_stage"
+            layout_mode = "interactive_cta"
+            motion_beat = "enter_reveal"
             pose = "celebrating"
         elif template == SceneTemplate.SPLIT_COMPARE:
-            layout_mode = "infographic_focus"
+            layout_mode = "split_comparison"
+            motion_beat = "step_stagger"
             pose = "none"
         elif template == SceneTemplate.PROCESS_FLOW:
-            layout_mode = "infographic_focus" if index % 2 == 1 else "split_editorial"
+            layout_mode = "progressive_diagram"
+            motion_beat = "line_draw"
             pose = "explaining"
         elif template == SceneTemplate.CALLOUT_QUOTE:
-            layout_mode = "presenter_spotlight"
-            pose = "panicked" if index % 2 == 0 else "showing_proof"
+            layout_mode = "character_reaction"
+            motion_beat = "stamp_slam"
+            pose = "surprised" if index % 2 == 0 else "pointing"
         elif template == SceneTemplate.DATA_COUNTER:
-            layout_mode = "split_editorial"
-            pose = "showing_proof"
+            layout_mode = "stat_spotlight"
+            motion_beat = "count_up"
+            pose = "pointing"
         else:
-            layout_mode = "story_panel"
+            layout_mode = "stat_spotlight" if index % 2 == 0 else "hero_illustration"
+            motion_beat = "step_stagger"
             pose = "confident"
 
         scene["canvas"] = {
             "tone": TONES[(index - 1) % len(TONES)],
             "layout_mode": layout_mode,
+            "motion_beat": old_canvas.get("motion_beat") or motion_beat,
             "chapter_kicker": old_canvas.get("chapter_kicker")
             or old_canvas.get("section_label")
             or f"BAGIAN {chapter_group:02d}",

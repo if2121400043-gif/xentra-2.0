@@ -14,10 +14,13 @@ from typing import Any
 from .fact_repair import _best_scene, _best_sentence
 from .roles import RoleSpec, load_role_sop
 from .schemas import (
+    MAX_TOTAL_FRAMES,
     MAX_WORDS,
+    MIN_TOTAL_FRAMES,
     MIN_WORDS,
     STORYBOARD_TEMPLATE_CAP,
     CanvasTone,
+    CharacterPose,
     ColumnTone,
     ContentBrief,
     ContextPropKind,
@@ -25,11 +28,11 @@ from .schemas import (
     FactCheckReport,
     IconName,
     InfographicCardKind,
-    LayoutMode,
     Motif,
-    PresenterPose,
+    MotionBeat,
     ProductionBundle,
     ResearchDossier,
+    SceneLayoutKind,
     ScriptDraft,
     Storyboard,
     VisualDesignPlan,
@@ -41,10 +44,10 @@ from .visual_align import visual_scene_repair_targets
 GLOBAL_RULES = """
 - Bahasa Indonesia natural, conversational, tidak menggurui.
 - Gaya referensi: narasi orang kedua yang penasaran, sesekali pertanyaan retoris, satu angka konkret per ide, dan analogi sehari-hari.
-- Gaya visual: Flat 2D Editorial Vector Infographic dengan presenter editorial 2D ekspresif dan komposisi dinamis mengikuti alur cerita. Tanpa cio_intro dan tanpa maskot kartun konyol.
+- Gaya visual: Flat 2D Editorial Vector Motion Graphics dengan komposisi layar dinamis per adegan, karakter vektor 2D ekspresif, dan animasi bertahap. Tanpa cio_intro dan tanpa maskot kartun konyol.
 - Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
 - Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
-- Target 110-120 detik, 15-18 adegan, 230-265 kata, 1080x1920, 60 FPS (agar ritme bicara tetap tenang dan jelas).
+- Target 110-120 detik, 15-18 adegan, 230-265 kata, 1080x1920, 30 FPS (agar ritme bicara tetap tenang dan jelas).
 - Fakta harus spesifik dan bisa dipertanggungjawabkan. Jangan mengarang sumber.
 - Output hanya JSON sesuai kontrak. Jangan menulis kode, markdown, atau komentar.
 """.strip()
@@ -54,9 +57,9 @@ def format_spec() -> dict[str, Any]:
     return {
         "language": "id-ID",
         "resolution": [1080, 1920],
-        "fps": 60,
+        "fps": 30,
         "duration_seconds": [110, 120],
-        "total_frames": [6600, 7200],
+        "total_frames": [MIN_TOTAL_FRAMES, MAX_TOTAL_FRAMES],
         "scene_count": [15, 18],
         "word_count": [MIN_WORDS, MAX_WORDS],
         "mascot": False,
@@ -381,13 +384,20 @@ def visual_input(
                 "#1E242B) tanpa glow/blur."
             ),
             "dynamic_composition_rule": (
-                "Variasikan layout_mode di sepanjang video agar ritme visual terasa "
-                "hidup: gunakan hero_stage untuk hook atau pengungkapan visual besar, "
-                "split_editorial untuk penjelasan data + reaksi presenter, "
-                "infographic_focus saat diagram/perbandingan/rumus butuh ruang penuh, "
-                "presenter_spotlight saat momen emosional atau pembuktian fakta, "
-                "story_panel untuk komposisi asimetris bergaya majalah/komik, "
-                "dan quiz_stage untuk ajakan diskusi penutup."
+                "Variasikan layout_mode (SceneLayoutKind) di sepanjang video agar "
+                "komposisi layar berubah fleksibel mengikuti cerita: hero_illustration "
+                "(ilustrasi vektor besar + judul + stabilo #F4B844), character_reaction "
+                "(karakter vektor 2D ekspresif + speech bubble / kartu bukti + objek), "
+                "progressive_diagram (alur panah / grid angka / struk stempel bertahap), "
+                "split_comparison (2 kolom perbandingan bebas tanpa hardcode MITOS/FAKTA), "
+                "stat_spotlight (angka besar count-up + ikon vektor), interactive_cta "
+                "(kartu kuis A/B/C penutup)."
+            ),
+            "motion_beat_rule": (
+                "Pilih motion_beat sesuai jenis animasi adegan: enter_reveal, "
+                "highlight_sweep (sapuan stabilo emas), step_stagger (muncul bertahap "
+                "sinkron word timestamps), stamp_slam (hantaman stempel miring -8deg), "
+                "count_up (penghitung angka naik), atau line_draw (animasi garis/panah)."
             ),
             "infographic_cards_rule": (
                 "Pilih card_kind yang paling cocok dengan informasi scene dan isi "
@@ -405,12 +415,10 @@ def visual_input(
                 "tetap menempel konsisten dan hanya berganti saat berpindah bab."
             ),
             "presenter_rule": (
-                "Presenter 2D adalah narator editorial yang berjangkar di panggung. "
-                "Pilih presenter_pose sesuai emosi narasi: explaining (menunjuk "
-                "diagram), confident (tersenyum + kartu centang), panicked (kaget + "
-                "keringat saat data masalah), showing_proof (mengangkat kartu bukti), "
-                "celebrating (penutup/CTA), neutral, atau none (saat layout "
-                "infographic_focus membutuhkan panggung penuh)."
+                "Karakter presenter 2D modular mendukung pose: neutral, explaining, "
+                "surprised (kaget + butir keringat untuk data masalah/risiko), "
+                "confident (kartu centang hijau), pointing (menunjuk kartu bukti/diagram), "
+                "celebrating (penutup/CTA), atau none (saat layout butuh ruang penuh)."
             ),
             "topic_object_rule": (
                 "Rancang 2-4 topic_objects konkret sebagai prop vektor 2D datar. "
@@ -433,10 +441,11 @@ def visual_input(
         },
         "style_brief": {
             "format": "vertical 1080x1920",
-            "render_style": "flat_2d_editorial_infographic",
-            "layout_mode_allowlist": [item.value for item in LayoutMode],
+            "render_style": "flat_2d_editorial_motion_graphics",
+            "layout_mode_allowlist": [item.value for item in SceneLayoutKind],
+            "motion_beat_allowlist": [item.value for item in MotionBeat],
             "card_kind_allowlist": [item.value for item in InfographicCardKind],
-            "presenter_pose_allowlist": [item.value for item in PresenterPose],
+            "presenter_pose_allowlist": [item.value for item in CharacterPose],
             "prop_mood_allowlist": [item.value for item in ContextPropMood],
             "prop_kind_allowlist": [item.value for item in ContextPropKind],
             "column_tone_allowlist": [item.value for item in ColumnTone],

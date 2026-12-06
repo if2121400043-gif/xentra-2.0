@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from xentra.schemas import SCENE_GAP_MS, VoicePlan, VoiceScene, WordTimestamp
+from xentra.schemas import (
+    FPS,
+    SCENE_GAP_MS,
+    SCENE_TAIL_FRAMES,
+    VoicePlan,
+    VoiceScene,
+    WordTimestamp,
+)
 from xentra.speech_align import (
     SpeechAlignError,
     align_speech_to_storyboard,
@@ -36,8 +43,8 @@ def _speech(count: int = 17) -> SpeechResult:
                     word=f"kata{index}",
                     start_ms=100,
                     end_ms=400,
-                    start_frame=6,
-                    end_frame=24,
+                    start_frame=round(100 * FPS / 1000),
+                    end_frame=round(400 * FPS / 1000),
                 )
             ],
             ssml="<speak/>",
@@ -85,7 +92,7 @@ def test_align_speech_merges_extra_scenes() -> None:
     )
     assert shifted.start_frame == (
         speech.scenes[2].words[0].start_frame
-        + round((speech.scenes[1].duration_ms + SCENE_GAP_MS) * 60 / 1000)
+        + round((speech.scenes[1].duration_ms + SCENE_GAP_MS) * FPS / 1000)
     )
 
     merged_total = sum(scene.duration_ms for scene in merged_speech.scenes)
@@ -93,15 +100,16 @@ def test_align_speech_merges_extra_scenes() -> None:
     assert merged_total == speech.duration_ms
     for scene in merged_speech.scenes:
         assert all(
-            word.end_frame <= round(scene.duration_ms * 60 / 1000)
+            word.end_frame <= round(scene.duration_ms * FPS / 1000)
             for word in scene.words
         )
 
     original_frames = sum(
-        round(scene.duration_ms * 60 / 1000) + 12 for scene in speech.scenes
+        round(scene.duration_ms * FPS / 1000) + SCENE_TAIL_FRAMES
+        for scene in speech.scenes
     )
     merged_frames = sum(
-        round(scene.duration_ms * 60 / 1000) + 12
+        round(scene.duration_ms * FPS / 1000) + SCENE_TAIL_FRAMES
         for scene in merged_speech.scenes
     )
     assert abs(original_frames - merged_frames) <= 2

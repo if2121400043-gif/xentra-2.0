@@ -8,7 +8,7 @@
  * - Enum values are declared once as runtime arrays and re-used as unions.
  */
 
-export const FPS = 60;
+export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 
@@ -46,22 +46,31 @@ export const INFOGRAPHIC_CARD_KINDS = [
   'quiz_cta',
 ] as const;
 
-export const LAYOUT_MODES = [
-  'hero_stage',
-  'split_editorial',
-  'infographic_focus',
-  'presenter_spotlight',
-  'story_panel',
-  'quiz_stage',
+export const SCENE_LAYOUT_KINDS = [
+  'hero_illustration',
+  'character_reaction',
+  'progressive_diagram',
+  'split_comparison',
+  'stat_spotlight',
+  'interactive_cta',
 ] as const;
 
-export const PRESENTER_POSES = [
+export const MOTION_BEATS = [
+  'enter_reveal',
+  'highlight_sweep',
+  'step_stagger',
+  'stamp_slam',
+  'count_up',
+  'line_draw',
+] as const;
+
+export const CHARACTER_POSES = [
   'none',
   'neutral',
-  'confident',
-  'panicked',
-  'showing_proof',
   'explaining',
+  'surprised',
+  'confident',
+  'pointing',
   'celebrating',
 ] as const;
 
@@ -282,8 +291,11 @@ export const ICON_NAMES = [
 
 export type SceneTemplate = (typeof SCENE_TEMPLATES)[number];
 export type InfographicCardKind = (typeof INFOGRAPHIC_CARD_KINDS)[number];
-export type LayoutMode = (typeof LAYOUT_MODES)[number];
-export type PresenterPose = (typeof PRESENTER_POSES)[number];
+export type SceneLayoutKind = (typeof SCENE_LAYOUT_KINDS)[number];
+export type LayoutMode = SceneLayoutKind;
+export type MotionBeat = (typeof MOTION_BEATS)[number];
+export type CharacterPose = (typeof CHARACTER_POSES)[number];
+export type PresenterPose = CharacterPose;
 export type ContextPropMood = (typeof CONTEXT_PROP_MOODS)[number];
 export type ColumnTone = (typeof COLUMN_TONES)[number];
 export type ContextPropKind = (typeof CONTEXT_PROP_KINDS)[number];
@@ -322,16 +334,18 @@ export interface StatBlock {
   bars: StatBar[];
 }
 
-export interface ComparisonSide {
+export interface ComparisonColumn {
   label: string;
   title: string;
   tone: ColumnTone;
   points: string[];
 }
 
+export type ComparisonSide = ComparisonColumn;
+
 export interface ComparisonBlock {
-  left: ComparisonSide;
-  right: ComparisonSide;
+  left: ComparisonColumn;
+  right: ComparisonColumn;
   verdict: string;
 }
 
@@ -445,7 +459,7 @@ export interface VectorLayer {
   rotation: number;
 }
 
-export interface ContextProp {
+export interface VectorIllustrationSpec {
   object_id: string;
   label: string;
   prop_kind: ContextPropKind;
@@ -456,17 +470,20 @@ export interface ContextProp {
   layers: VectorLayer[];
 }
 
+export type ContextProp = VectorIllustrationSpec;
+
 export interface SceneCanvas {
   tone: CanvasTone;
-  layout_mode: LayoutMode;
+  layout_mode: SceneLayoutKind;
+  motion_beat: MotionBeat;
   chapter_kicker: string;
   chapter_title: string;
   highlight_words: string[];
-  presenter_pose: PresenterPose;
+  presenter_pose: CharacterPose;
   speech_bubble: string;
   motif: Motif;
   source_note: string;
-  props: ContextProp[];
+  props: VectorIllustrationSpec[];
 }
 
 export interface Scene {
@@ -538,7 +555,7 @@ export interface AudioConfig {
 
 export interface RenderConfig {
   composition_id: string;
-  fps: 60;
+  fps: 30;
   width: 1080;
   height: 1920;
   codec: 'h264';
@@ -552,7 +569,7 @@ export interface BundleMeta {
   title: string;
   slug: string;
   language: 'id-ID';
-  fps: 60;
+  fps: 30;
   width: 1080;
   height: 1920;
   total_duration_in_frames: number;

@@ -1,7 +1,7 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {EDITORIAL} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
+import {speechProgress, springIn} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -17,11 +17,8 @@ export const NumberGridCard = ({scene, compact = false}: CardProps) => {
   const filledTarget = Math.max(0, Math.min(total, grid.filled ?? 20));
   const columns = Math.max(3, Math.min(7, grid.columns || 7));
 
-  const cardEnter = springIn(frame, fps, 2, 20);
-  const progress = Math.min(
-    1,
-    Math.max(0, (frame - 8) / Math.max(1, scene.duration_in_frames * 0.68)),
-  );
+  const cardEnter = springIn(frame, fps, 1, 18);
+  const progress = Math.min(1, Math.max(0, speechProgress(scene, frame) * 1.15));
   const activeFilledCount = Math.round(filledTarget * progress);
 
   return (
@@ -31,7 +28,7 @@ export const NumberGridCard = ({scene, compact = false}: CardProps) => {
         backgroundColor: EDITORIAL.cardCream,
         border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
         borderRadius: 24,
-        padding: compact ? '18px 20px' : '24px 26px',
+        overflow: 'hidden',
         boxShadow: EDITORIAL.hardShadow,
         opacity: cardEnter,
         transform: `translateY(${(1 - cardEnter) * 24}px)`,
@@ -39,32 +36,35 @@ export const NumberGridCard = ({scene, compact = false}: CardProps) => {
     >
       <div
         style={{
+          backgroundColor: EDITORIAL.emerald,
+          borderBottom: `3px solid ${EDITORIAL.ink}`,
+          padding: compact ? '10px 18px' : '12px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          marginBottom: 14,
           gap: 12,
         }}
       >
         <div
           style={{
-            color: EDITORIAL.ink,
-            fontSize: compact ? 22 : 27,
-            fontWeight: 800,
-            letterSpacing: -0.4,
+            color: EDITORIAL.white,
+            fontSize: compact ? 20 : 24,
+            fontWeight: 900,
+            letterSpacing: 0.5,
+            textTransform: 'uppercase',
           }}
         >
           {grid.title || scene.headline}
         </div>
         <div
           style={{
-            padding: '5px 14px',
+            padding: '4px 12px',
             borderRadius: 999,
-            backgroundColor: EDITORIAL.emerald,
+            backgroundColor: EDITORIAL.white,
             border: `2.5px solid ${EDITORIAL.ink}`,
-            color: EDITORIAL.white,
-            fontSize: 18,
-            fontWeight: 800,
+            color: EDITORIAL.ink,
+            fontSize: 16,
+            fontWeight: 900,
             fontVariantNumeric: 'tabular-nums',
             whiteSpace: 'nowrap',
           }}
@@ -75,38 +75,63 @@ export const NumberGridCard = ({scene, compact = false}: CardProps) => {
 
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          gap: compact ? 8 : 10,
+          padding: compact ? '16px 18px 18px' : '20px 24px 22px',
         }}
       >
-        {Array.from({length: total}, (_, idx) => {
-          const num = idx + 1;
-          const isChecked = num <= activeFilledCount;
-          return (
-            <div
-              key={num}
-              style={{
-                height: compact ? 44 : 56,
-                borderRadius: 12,
-                backgroundColor: isChecked
-                  ? EDITORIAL.emerald
-                  : EDITORIAL.white,
-                border: `2.5px solid ${EDITORIAL.ink}`,
-                boxShadow: isChecked ? '2px 2px 0px #1E242B' : 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: isChecked ? EDITORIAL.white : EDITORIAL.mutedInk,
-                fontSize: compact ? 18 : 21,
-                fontWeight: 800,
-                fontVariantNumeric: 'tabular-nums',
-              }}
-            >
-              {isChecked ? '✓' : num}
-            </div>
-          );
-        })}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            gap: compact ? 8 : 10,
+          }}
+        >
+          {Array.from({length: total}, (_, idx) => {
+            const num = idx + 1;
+            const isChecked = num <= activeFilledCount;
+            return (
+              <div
+                key={num}
+                style={{
+                  height: compact ? 42 : 52,
+                  borderRadius: 12,
+                  backgroundColor: isChecked
+                    ? '#E3F5EE'
+                    : EDITORIAL.white,
+                  border: `2.5px solid ${isChecked ? EDITORIAL.emerald : EDITORIAL.ink}`,
+                  boxShadow: isChecked ? `2px 2px 0px ${EDITORIAL.ink}` : 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 4,
+                  color: isChecked ? EDITORIAL.emerald : EDITORIAL.mutedInk,
+                  fontSize: compact ? 17 : 20,
+                  fontWeight: 800,
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                <span>{num}</span>
+                {isChecked ? (
+                  <span
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: '50%',
+                      backgroundColor: EDITORIAL.emerald,
+                      color: EDITORIAL.white,
+                      fontSize: 13,
+                      fontWeight: 900,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    ✓
+                  </span>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

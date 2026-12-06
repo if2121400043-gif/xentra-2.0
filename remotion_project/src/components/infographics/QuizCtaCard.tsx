@@ -1,7 +1,7 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {EDITORIAL} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
+import {springIn, wordRevealDelay} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -71,7 +71,9 @@ export const QuizCtaCard = ({scene, compact = false}: CardProps) => {
       {options.length > 0 ? (
         <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
           {options.slice(0, 3).map((opt, idx) => {
-            const optEnter = springIn(frame, fps, 12 + idx * 14, 18);
+            const visibleOpts = options.slice(0, 3);
+            const optDelay = wordRevealDelay(scene, idx, visibleOpts.length, 6);
+            const optEnter = springIn(frame, fps, optDelay, 16);
             return (
               <div
                 key={`${opt.key}-${idx}`}

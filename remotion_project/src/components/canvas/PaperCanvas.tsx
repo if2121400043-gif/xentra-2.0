@@ -9,6 +9,7 @@ import type {CanvasTone, Motif} from '../../types/production';
 interface PaperCanvasProps {
   tone: CanvasTone;
   motif: Motif;
+  showFloor?: boolean;
 }
 
 const MotifLayer = ({motif, ink}: {motif: Motif; ink: string}) => {
@@ -125,7 +126,11 @@ const MotifLayer = ({motif, ink}: {motif: Motif; ink: string}) => {
   );
 };
 
-export const PaperCanvas = ({tone, motif}: PaperCanvasProps) => {
+export const PaperCanvas = ({
+  tone,
+  motif,
+  showFloor = false,
+}: PaperCanvasProps) => {
   const frame = useCurrentFrame();
   const palette = canvasPalette(tone);
   const drift = Math.sin(frame / 110) * 6;
@@ -143,6 +148,33 @@ export const PaperCanvas = ({tone, motif}: PaperCanvasProps) => {
       >
         <MotifLayer motif={motif} ink={EDITORIAL.ink} />
       </div>
+
+      {/* Persistent editorial floor stage separating wall canvas from ground */}
+      {showFloor ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 456,
+            backgroundColor: '#B5BDC4',
+            borderTop: `4px solid ${EDITORIAL.ink}`,
+            pointerEvents: 'none',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: 0,
+              height: 16,
+              backgroundColor: 'rgba(30, 36, 43, 0.08)',
+            }}
+          />
+        </div>
+      ) : null}
 
       {/* Subtle SVG feTurbulence paper grain overlay (opacity: 0.04) */}
       <svg

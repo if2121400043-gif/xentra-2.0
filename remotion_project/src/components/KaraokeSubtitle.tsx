@@ -52,7 +52,7 @@ export const KaraokeSubtitle = ({
     }
   }
 
-  const maxPerChunk = Math.max(3, Math.min(7, subtitle.max_words_per_line || 6));
+  const maxPerChunk = Math.max(3, Math.min(5, subtitle.max_words_per_line || 4));
   const chunkStart = Math.floor(activeIndex / maxPerChunk) * maxPerChunk;
   const visible = words.slice(chunkStart, chunkStart + maxPerChunk);
   const highlightBg = subtitle.active_color || EDITORIAL.gold;
@@ -65,7 +65,7 @@ export const KaraokeSubtitle = ({
           position: 'absolute',
           left: 38,
           right: 38,
-          bottom: Math.max(32, subtitle.bottom_offset || 56),
+          bottom: sourceNote ? 58 : Math.max(44, subtitle.bottom_offset || 52),
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -74,9 +74,10 @@ export const KaraokeSubtitle = ({
       >
         <div
           style={{
-            width: '100%',
-            maxWidth: 1004,
-            padding: '16px 26px',
+            width: 'fit-content',
+            minWidth: 260,
+            maxWidth: 960,
+            padding: '12px 24px',
             borderRadius: 999,
             backgroundColor: EDITORIAL.white,
             border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
@@ -85,15 +86,15 @@ export const KaraokeSubtitle = ({
             alignItems: 'center',
             justifyContent: 'center',
             flexWrap: 'wrap',
-            columnGap: 10,
-            rowGap: 6,
+            columnGap: 8,
+            rowGap: 4,
           }}
         >
           {words.length === 0 ? (
             <span
               style={{
                 color: EDITORIAL.ink,
-                fontSize: subtitle.font_size || 42,
+                fontSize: Math.min(40, subtitle.font_size || 40),
                 fontWeight: 800,
                 lineHeight: 1.2,
                 textAlign: 'center',
@@ -110,16 +111,14 @@ export const KaraokeSubtitle = ({
                   key={`${word.start_frame}-${index}-${word.word}`}
                   style={{
                     display: 'inline-block',
-                    padding: active ? '4px 12px' : '4px 2px',
-                    borderRadius: 12,
+                    padding: active ? '2px 10px' : '2px 2px',
+                    borderRadius: 10,
                     backgroundColor: active ? highlightBg : 'transparent',
-                    border: active ? `2.5px solid ${EDITORIAL.ink}` : '2.5px solid transparent',
                     color: EDITORIAL.ink,
-                    fontSize: subtitle.font_size || 42,
+                    fontSize: Math.min(40, subtitle.font_size || 40),
                     fontWeight: 800,
                     lineHeight: 1.15,
-                    letterSpacing: -0.6,
-                    transform: active ? 'translateY(-2px)' : 'none',
+                    letterSpacing: -0.5,
                   }}
                 >
                   {word.word}
@@ -128,28 +127,37 @@ export const KaraokeSubtitle = ({
             })
           )}
         </div>
+      </div>
 
-        {sourceNote ? (
+      {sourceNote ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 38,
+            right: 38,
+            bottom: 18,
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
           <div
             style={{
-              padding: '4px 14px',
-              borderRadius: 999,
-              backgroundColor: EDITORIAL.cardCream,
-              border: `2px solid ${EDITORIAL.ink}`,
-              color: EDITORIAL.mutedInk,
-              fontSize: 17,
-              fontWeight: 700,
-              letterSpacing: 0.2,
-              maxWidth: 900,
+              color: EDITORIAL.ink,
+              opacity: 0.72,
+              fontSize: 15,
+              fontWeight: 600,
+              letterSpacing: 0.1,
+              maxWidth: 980,
               overflow: 'hidden',
               whiteSpace: 'nowrap',
               textOverflow: 'ellipsis',
+              textAlign: 'center',
             }}
           >
-            Sumber: {sourceNote}
+            Info: {sourceNote}
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

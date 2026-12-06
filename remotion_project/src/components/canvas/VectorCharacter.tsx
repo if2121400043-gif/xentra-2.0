@@ -2,14 +2,15 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {EDITORIAL} from '../../config/editorial';
 import {springIn} from '../../utils/animation';
-import type {PresenterPose} from '../../types/production';
+import type {CharacterPose} from '../../types/production';
 
-interface PresenterCharacterProps {
-  pose: PresenterPose;
+interface VectorCharacterProps {
+  pose: CharacterPose;
   speechBubble?: string;
   height?: number;
   flipHorizontal?: boolean;
-  /** Global timeline frame for continuous blinking & subtle breathing. */
+  isSpeaking?: boolean;
+  /** Global timeline frame for continuous blinking & subtle breathing at 30 FPS. */
   globalFrame?: number;
 }
 
@@ -19,13 +20,14 @@ const HAIR = '#1E242B';
 const SUIT = EDITORIAL.blue;
 const SUIT_DARK = '#2B5B8F';
 
-export const PresenterCharacter = ({
+export const VectorCharacter = ({
   pose,
   speechBubble,
   height = 360,
   flipHorizontal = false,
+  isSpeaking = false,
   globalFrame,
-}: PresenterCharacterProps) => {
+}: VectorCharacterProps) => {
   const localFrame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (pose === 'none') {
@@ -33,15 +35,19 @@ export const PresenterCharacter = ({
   }
 
   const animFrame = globalFrame ?? localFrame;
-  const enter = springIn(localFrame, fps, 2, 22);
-  const bob = Math.sin(animFrame / 24) * 3.5;
+  const enter = springIn(localFrame, fps, 1, 16);
+  // Subtle natural breathing motion scaled for 30 FPS
+  const bob = Math.sin(animFrame / 12) * 3.5;
 
-  // Periodic natural blink every 148 frames (~2.46s) lasting 7 frames
-  const blinkCycle = animFrame % 148;
-  const isBlinking = pose !== 'panicked' && blinkCycle >= 138 && blinkCycle <= 145;
+  // Periodic natural eye blink every 78 frames (~2.6s at 30 FPS) lasting 4 frames
+  const blinkCycle = animFrame % 78;
+  const isBlinking =
+    pose !== 'surprised' && blinkCycle >= 72 && blinkCycle <= 75;
 
-  const waveOffset = Math.sin(animFrame / 6) * 8;
-  const panicJitter = pose === 'panicked' ? Math.sin(animFrame * 0.9) * 2.5 : 0;
+  const waveOffset = Math.sin(animFrame / 3.5) * 8;
+  const jitter = pose === 'surprised' ? Math.sin(animFrame * 1.4) * 2.2 : 0;
+  const mouthOpen =
+    isSpeaking && animFrame % 8 < 4;
 
   // Arm paths in 320x380 viewBox
   let leftArm = 'M110 184 C 78 202, 72 238, 76 274';
@@ -56,17 +62,17 @@ export const PresenterCharacter = ({
       leftHand = {x: 82, y: 275};
       rightHand = {x: 268, y: 120};
       break;
-    case 'panicked':
-      leftArm = `M110 184 C 72 158, 56 126, ${58 + panicJitter} 96`;
-      rightArm = `M210 184 C 248 158, 264 126, ${262 - panicJitter} 96`;
-      leftHand = {x: 58 + panicJitter, y: 94};
-      rightHand = {x: 262 - panicJitter, y: 94};
+    case 'surprised':
+      leftArm = `M110 184 C 72 158, 56 126, ${58 + jitter} 96`;
+      rightArm = `M210 184 C 248 158, 264 126, ${262 - jitter} 96`;
+      leftHand = {x: 58 + jitter, y: 94};
+      rightHand = {x: 262 - jitter, y: 94};
       break;
-    case 'showing_proof':
+    case 'pointing':
       leftArm = 'M110 184 C 82 210, 80 242, 88 272';
-      rightArm = 'M210 184 C 248 178, 268 164, 272 146';
+      rightArm = 'M210 184 C 248 178, 270 156, 278 134';
       leftHand = {x: 88, y: 275};
-      rightHand = {x: 272, y: 144};
+      rightHand = {x: 278, y: 132};
       break;
     case 'explaining':
       leftArm = 'M110 184 C 84 212, 82 246, 86 274';
@@ -94,7 +100,7 @@ export const PresenterCharacter = ({
         width,
         height,
         opacity: enter,
-        transform: `translateY(${(1 - enter) * 28 + bob}px) translateX(${panicJitter}px)`,
+        transform: `translateY(${(1 - enter) * 26 + bob}px) translateX(${jitter}px)`,
         pointerEvents: 'none',
         flexShrink: 0,
       }}
@@ -145,17 +151,16 @@ export const PresenterCharacter = ({
           transform: flipHorizontal ? 'scaleX(-1)' : undefined,
         }}
       >
-        {/* Crisp hard ground shadow */}
         <ellipse
           cx="160"
           cy="362"
-          rx="96"
-          ry="12"
+          rx="98"
+          ry="13"
           fill={EDITORIAL.ink}
-          opacity="0.18"
+          opacity="0.24"
         />
 
-        {/* Trousers / Legs */}
+        {/* Legs */}
         <rect
           x="122"
           y="278"
@@ -177,25 +182,11 @@ export const PresenterCharacter = ({
           strokeWidth="5"
         />
 
-        {/* Editorial Shoes */}
-        <rect
-          x="110"
-          y="342"
-          width="48"
-          height="20"
-          rx="10"
-          fill={EDITORIAL.ink}
-        />
-        <rect
-          x="162"
-          y="342"
-          width="48"
-          height="20"
-          rx="10"
-          fill={EDITORIAL.ink}
-        />
+        {/* Shoes */}
+        <rect x="110" y="342" width="48" height="20" rx="10" fill={EDITORIAL.ink} />
+        <rect x="162" y="342" width="48" height="20" rx="10" fill={EDITORIAL.ink} />
 
-        {/* Back arms */}
+        {/* Arms */}
         <path
           d={leftArm}
           fill="none"
@@ -210,7 +201,6 @@ export const PresenterCharacter = ({
           strokeWidth="21"
           strokeLinecap="round"
         />
-
         <path
           d={rightArm}
           fill="none"
@@ -226,7 +216,7 @@ export const PresenterCharacter = ({
           strokeLinecap="round"
         />
 
-        {/* Torso / Editorial Blue Blazer */}
+        {/* Torso */}
         <path
           d="M100 182 C 100 150, 122 138, 160 138 C 198 138, 220 150, 220 182 L 216 286 C 216 298, 200 304, 160 304 C 120 304, 104 298, 104 286 Z"
           fill={SUIT}
@@ -234,8 +224,6 @@ export const PresenterCharacter = ({
           strokeWidth="5.5"
           strokeLinejoin="round"
         />
-
-        {/* Cream shirt V-collar & tie/accent */}
         <path
           d="M134 140 L 160 198 L 186 140 Z"
           fill={EDITORIAL.cardCream}
@@ -250,8 +238,6 @@ export const PresenterCharacter = ({
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-
-        {/* Pocket badge */}
         <rect
           x="176"
           y="206"
@@ -263,7 +249,7 @@ export const PresenterCharacter = ({
           strokeWidth="3.5"
         />
 
-        {/* Neck */}
+        {/* Neck & Ears */}
         <rect
           x="146"
           y="116"
@@ -274,8 +260,6 @@ export const PresenterCharacter = ({
           stroke={EDITORIAL.ink}
           strokeWidth="5"
         />
-
-        {/* Ears */}
         <circle
           cx="109"
           cy="86"
@@ -303,8 +287,6 @@ export const PresenterCharacter = ({
           stroke={EDITORIAL.ink}
           strokeWidth="5.5"
         />
-
-        {/* Hair */}
         <path
           d="M110 74 C 108 32, 134 16, 162 16 C 194 16, 214 38, 210 76 C 196 56, 178 48, 158 50 C 138 48, 122 58, 110 74 Z"
           fill={HAIR}
@@ -314,7 +296,7 @@ export const PresenterCharacter = ({
         />
 
         {/* Eyebrows */}
-        {pose === 'panicked' ? (
+        {pose === 'surprised' ? (
           <>
             <path
               d="M126 62 Q 138 52 148 60"
@@ -350,8 +332,8 @@ export const PresenterCharacter = ({
           </>
         )}
 
-        {/* Eyes with periodic blink or panicked wide eyes */}
-        {pose === 'panicked' ? (
+        {/* Eyes */}
+        {pose === 'surprised' ? (
           <>
             <circle
               cx="138"
@@ -371,7 +353,6 @@ export const PresenterCharacter = ({
               strokeWidth="4"
             />
             <circle cx="182" cy="82" r="4" fill={EDITORIAL.ink} />
-            {/* Sweat drop on forehead */}
             <path
               d="M196 48 C 204 56, 206 66, 196 68 C 188 66, 190 56, 196 48 Z"
               fill={EDITORIAL.blue}
@@ -405,8 +386,8 @@ export const PresenterCharacter = ({
           </>
         )}
 
-        {/* Mouth expressions */}
-        {pose === 'panicked' ? (
+        {/* Mouth */}
+        {pose === 'surprised' ? (
           <ellipse
             cx="160"
             cy="108"
@@ -423,6 +404,16 @@ export const PresenterCharacter = ({
             stroke={EDITORIAL.ink}
             strokeWidth="4"
             strokeLinejoin="round"
+          />
+        ) : mouthOpen ? (
+          <ellipse
+            cx="160"
+            cy="105"
+            rx="10"
+            ry="6.5"
+            fill={EDITORIAL.coral}
+            stroke={EDITORIAL.ink}
+            strokeWidth="3.8"
           />
         ) : (
           <path
@@ -452,7 +443,7 @@ export const PresenterCharacter = ({
           strokeWidth="4.5"
         />
 
-        {/* Pose Props: Confident green checkmark card */}
+        {/* Confident green checkmark card */}
         {pose === 'confident' ? (
           <g transform={`translate(${rightHand.x - 10}, ${rightHand.y - 54})`}>
             <rect
@@ -476,8 +467,8 @@ export const PresenterCharacter = ({
           </g>
         ) : null}
 
-        {/* Pose Props: Showing proof smartphone / evidence card */}
-        {pose === 'showing_proof' ? (
+        {/* Pointing proof/evidence card */}
+        {pose === 'pointing' ? (
           <g transform={`translate(${rightHand.x - 16}, ${rightHand.y - 70})`}>
             <rect
               x="0"
@@ -499,14 +490,7 @@ export const PresenterCharacter = ({
               stroke={EDITORIAL.ink}
               strokeWidth="2.5"
             />
-            <rect
-              x="12"
-              y="17"
-              width="30"
-              height="10"
-              rx="4"
-              fill={EDITORIAL.gold}
-            />
+            <rect x="12" y="17" width="30" height="10" rx="4" fill={EDITORIAL.gold} />
             <line
               x1="12"
               y1="35"
@@ -528,7 +512,7 @@ export const PresenterCharacter = ({
           </g>
         ) : null}
 
-        {/* Pose Props: Celebrating confetti sparks */}
+        {/* Celebrating confetti sparks */}
         {pose === 'celebrating' ? (
           <g>
             <circle

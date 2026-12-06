@@ -6,18 +6,18 @@
     "title": "Tidurmu Menentukan Harimu",
     "slug": "tidurmu-menentukan-harimu",
     "language": "id-ID",
-    "fps": 60,
+    "fps": 30,
     "width": 1080,
     "height": 1920,
-    "total_duration_in_frames": 6600,
+    "total_duration_in_frames": 3300,
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 240,
-    "generated_at": "2026-12-06T06:48:01.470238Z"
+    "generated_at": "2026-12-06T11:05:44.447597Z"
   },
   "render": {
     "composition_id": "XentraShort",
-    "fps": 60,
+    "fps": 30,
     "width": 1080,
     "height": 1920,
     "codec": "h264",
@@ -58,7 +58,7 @@
       "index": 1,
       "scene_template": "hook_kinetic",
       "start_frame": 0,
-      "duration_in_frames": 412,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Tidurmu Menentukan Harimu",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -140,7 +140,8 @@
       },
       "canvas": {
         "tone": "cream",
-        "layout_mode": "hero_stage",
+        "layout_mode": "hero_illustration",
+        "motion_beat": "highlight_sweep",
         "chapter_kicker": "BAGIAN 01 · PEMBUKA",
         "chapter_title": "Kenapa Tidur Menentukan Fokus?",
         "highlight_words": [
@@ -177,105 +178,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -283,8 +284,8 @@
       "id": "scene_02",
       "index": 2,
       "scene_template": "hero_spotlight",
-      "start_frame": 412,
-      "duration_in_frames": 412,
+      "start_frame": 206,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 02",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -385,7 +386,8 @@
       },
       "canvas": {
         "tone": "mint",
-        "layout_mode": "story_panel",
+        "layout_mode": "stat_spotlight",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 01 · PEMBUKA",
         "chapter_title": "Kenapa Tidur Menentukan Fokus?",
         "highlight_words": [
@@ -422,105 +424,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -528,8 +530,8 @@
       "id": "scene_03",
       "index": 3,
       "scene_template": "data_counter",
-      "start_frame": 824,
-      "duration_in_frames": 412,
+      "start_frame": 412,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 03",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -627,14 +629,15 @@
       },
       "canvas": {
         "tone": "sky",
-        "layout_mode": "split_editorial",
+        "layout_mode": "split_comparison",
+        "motion_beat": "count_up",
         "chapter_kicker": "BAGIAN 01 · PEMBUKA",
         "chapter_title": "Kenapa Tidur Menentukan Fokus?",
         "highlight_words": [
           "Tidur",
           "Fokus"
         ],
-        "presenter_pose": "showing_proof",
+        "presenter_pose": "pointing",
         "speech_bubble": "Ini datanya",
         "motif": "dots",
         "source_note": "",
@@ -669,105 +672,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -775,8 +778,8 @@
       "id": "scene_04",
       "index": 4,
       "scene_template": "split_compare",
-      "start_frame": 1236,
-      "duration_in_frames": 412,
+      "start_frame": 618,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 04",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -864,7 +867,8 @@
       },
       "canvas": {
         "tone": "sand",
-        "layout_mode": "infographic_focus",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 02 · MEKANISME",
         "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
         "highlight_words": [
@@ -901,105 +905,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -1007,8 +1011,8 @@
       "id": "scene_05",
       "index": 5,
       "scene_template": "process_flow",
-      "start_frame": 1648,
-      "duration_in_frames": 412,
+      "start_frame": 824,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 05",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -1121,7 +1125,8 @@
       },
       "canvas": {
         "tone": "blush",
-        "layout_mode": "infographic_focus",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "line_draw",
         "chapter_kicker": "BAGIAN 02 · MEKANISME",
         "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
         "highlight_words": [
@@ -1158,105 +1163,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -1264,8 +1269,8 @@
       "id": "scene_06",
       "index": 6,
       "scene_template": "callout_quote",
-      "start_frame": 2060,
-      "duration_in_frames": 412,
+      "start_frame": 1030,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 06",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -1358,14 +1363,15 @@
       },
       "canvas": {
         "tone": "sage",
-        "layout_mode": "presenter_spotlight",
+        "layout_mode": "character_reaction",
+        "motion_beat": "stamp_slam",
         "chapter_kicker": "BAGIAN 02 · MEKANISME",
         "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
         "highlight_words": [
           "Otak",
           "Tidur"
         ],
-        "presenter_pose": "panicked",
+        "presenter_pose": "surprised",
         "speech_bubble": "Wajib catat!",
         "motif": "rings",
         "source_note": "",
@@ -1400,105 +1406,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -1506,8 +1512,8 @@
       "id": "scene_07",
       "index": 7,
       "scene_template": "hero_spotlight",
-      "start_frame": 2472,
-      "duration_in_frames": 412,
+      "start_frame": 1236,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 07",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -1608,7 +1614,8 @@
       },
       "canvas": {
         "tone": "paper",
-        "layout_mode": "story_panel",
+        "layout_mode": "stat_spotlight",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 02 · MEKANISME",
         "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
         "highlight_words": [
@@ -1645,105 +1652,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -1751,8 +1758,8 @@
       "id": "scene_08",
       "index": 8,
       "scene_template": "data_counter",
-      "start_frame": 2884,
-      "duration_in_frames": 412,
+      "start_frame": 1442,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 08",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -1850,14 +1857,15 @@
       },
       "canvas": {
         "tone": "cream",
-        "layout_mode": "split_editorial",
+        "layout_mode": "split_comparison",
+        "motion_beat": "count_up",
         "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
         "chapter_title": "Efek Kurang Tidur ke Tubuh",
         "highlight_words": [
           "Kurang",
           "Tubuh"
         ],
-        "presenter_pose": "showing_proof",
+        "presenter_pose": "pointing",
         "speech_bubble": "28 hari!",
         "motif": "rings",
         "source_note": "",
@@ -1892,105 +1900,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -1998,8 +2006,8 @@
       "id": "scene_09",
       "index": 9,
       "scene_template": "split_compare",
-      "start_frame": 3296,
-      "duration_in_frames": 412,
+      "start_frame": 1648,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 09",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -2087,7 +2095,8 @@
       },
       "canvas": {
         "tone": "mint",
-        "layout_mode": "infographic_focus",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
         "chapter_title": "Efek Kurang Tidur ke Tubuh",
         "highlight_words": [
@@ -2124,105 +2133,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -2230,8 +2239,8 @@
       "id": "scene_10",
       "index": 10,
       "scene_template": "process_flow",
-      "start_frame": 3708,
-      "duration_in_frames": 412,
+      "start_frame": 1854,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 10",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -2344,7 +2353,8 @@
       },
       "canvas": {
         "tone": "sky",
-        "layout_mode": "split_editorial",
+        "layout_mode": "split_comparison",
+        "motion_beat": "line_draw",
         "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
         "chapter_title": "Efek Kurang Tidur ke Tubuh",
         "highlight_words": [
@@ -2381,105 +2391,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -2487,8 +2497,8 @@
       "id": "scene_11",
       "index": 11,
       "scene_template": "callout_quote",
-      "start_frame": 4120,
-      "duration_in_frames": 412,
+      "start_frame": 2060,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 11",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -2581,14 +2591,15 @@
       },
       "canvas": {
         "tone": "sand",
-        "layout_mode": "presenter_spotlight",
+        "layout_mode": "character_reaction",
+        "motion_beat": "stamp_slam",
         "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
         "chapter_title": "Efek Kurang Tidur ke Tubuh",
         "highlight_words": [
           "Kurang",
           "Tubuh"
         ],
-        "presenter_pose": "panicked",
+        "presenter_pose": "surprised",
         "speech_bubble": "Jangan sepele!",
         "motif": "waves",
         "source_note": "",
@@ -2623,105 +2634,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -2729,8 +2740,8 @@
       "id": "scene_12",
       "index": 12,
       "scene_template": "hero_spotlight",
-      "start_frame": 4532,
-      "duration_in_frames": 412,
+      "start_frame": 2266,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 12",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -2831,7 +2842,8 @@
       },
       "canvas": {
         "tone": "blush",
-        "layout_mode": "story_panel",
+        "layout_mode": "stat_spotlight",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 04 · SOLUSI",
         "chapter_title": "Cara Memperbaiki Ritme Tidur",
         "highlight_words": [
@@ -2868,105 +2880,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -2974,8 +2986,8 @@
       "id": "scene_13",
       "index": 13,
       "scene_template": "data_counter",
-      "start_frame": 4944,
-      "duration_in_frames": 412,
+      "start_frame": 2472,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 13",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -3073,14 +3085,15 @@
       },
       "canvas": {
         "tone": "sage",
-        "layout_mode": "split_editorial",
+        "layout_mode": "split_comparison",
+        "motion_beat": "count_up",
         "chapter_kicker": "BAGIAN 04 · SOLUSI",
         "chapter_title": "Cara Memperbaiki Ritme Tidur",
         "highlight_words": [
           "Ritme",
           "Tidur"
         ],
-        "presenter_pose": "showing_proof",
+        "presenter_pose": "pointing",
         "speech_bubble": "",
         "motif": "rings",
         "source_note": "",
@@ -3115,105 +3128,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -3221,8 +3234,8 @@
       "id": "scene_14",
       "index": 14,
       "scene_template": "split_compare",
-      "start_frame": 5356,
-      "duration_in_frames": 412,
+      "start_frame": 2678,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 14",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -3310,7 +3323,8 @@
       },
       "canvas": {
         "tone": "paper",
-        "layout_mode": "infographic_focus",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 04 · SOLUSI",
         "chapter_title": "Cara Memperbaiki Ritme Tidur",
         "highlight_words": [
@@ -3347,105 +3361,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -3453,8 +3467,8 @@
       "id": "scene_15",
       "index": 15,
       "scene_template": "process_flow",
-      "start_frame": 5768,
-      "duration_in_frames": 412,
+      "start_frame": 2884,
+      "duration_in_frames": 206,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Fakta Tidur 15",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -3567,7 +3581,8 @@
       },
       "canvas": {
         "tone": "cream",
-        "layout_mode": "infographic_focus",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "line_draw",
         "chapter_kicker": "BAGIAN 04 · SOLUSI",
         "chapter_title": "Cara Memperbaiki Ritme Tidur",
         "highlight_words": [
@@ -3604,105 +3619,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
-          "end_ms": 3717,
-          "start_frame": 196,
-          "end_frame": 222
+          "end_ms": 3733,
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
-          "start_ms": 3717,
-          "end_ms": 4167,
-          "start_frame": 223,
-          "end_frame": 249
+          "start_ms": 3733,
+          "end_ms": 4200,
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
-          "start_ms": 4167,
-          "end_ms": 4617,
-          "start_frame": 250,
-          "end_frame": 276
+          "start_ms": 4200,
+          "end_ms": 4667,
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
-          "start_ms": 4617,
-          "end_ms": 5067,
-          "start_frame": 277,
-          "end_frame": 303
+          "start_ms": 4667,
+          "end_ms": 5133,
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
-          "start_ms": 5067,
-          "end_ms": 5517,
-          "start_frame": 304,
-          "end_frame": 330
+          "start_ms": 5133,
+          "end_ms": 5567,
+          "start_frame": 154,
+          "end_frame": 166
         },
         {
           "word": "stabil",
-          "start_ms": 5517,
-          "end_ms": 5967,
-          "start_frame": 331,
-          "end_frame": 357
+          "start_ms": 5567,
+          "end_ms": 6000,
+          "start_frame": 167,
+          "end_frame": 179
         },
         {
           "word": "setiap",
-          "start_ms": 5967,
-          "end_ms": 6417,
-          "start_frame": 358,
-          "end_frame": 384
+          "start_ms": 6000,
+          "end_ms": 6433,
+          "start_frame": 180,
+          "end_frame": 192
         },
         {
           "word": "hari.",
-          "start_ms": 6417,
+          "start_ms": 6433,
           "end_ms": 6867,
-          "start_frame": 385,
-          "end_frame": 411
+          "start_frame": 193,
+          "end_frame": 205
         }
       ]
     },
@@ -3710,8 +3725,8 @@
       "id": "scene_16",
       "index": 16,
       "scene_template": "discussion_cta",
-      "start_frame": 6180,
-      "duration_in_frames": 420,
+      "start_frame": 3090,
+      "duration_in_frames": 210,
       "narration": "Tidur yang cukup membantu otak menyimpan ingatan dan menjaga suasana hati tetap stabil setiap hari.",
       "headline": "Jam Berapa Kamu Tidur?",
       "subheadline": "Kebiasaan kecil, dampak besar.",
@@ -3813,7 +3828,8 @@
       },
       "canvas": {
         "tone": "mint",
-        "layout_mode": "quiz_stage",
+        "layout_mode": "interactive_cta",
+        "motion_beat": "enter_reveal",
         "chapter_kicker": "BAGIAN 04 · SOLUSI",
         "chapter_title": "Cara Memperbaiki Ritme Tidur",
         "highlight_words": [
@@ -3855,105 +3871,105 @@
           "start_ms": 0,
           "end_ms": 467,
           "start_frame": 0,
-          "end_frame": 27
+          "end_frame": 13
         },
         {
           "word": "yang",
           "start_ms": 467,
           "end_ms": 933,
-          "start_frame": 28,
-          "end_frame": 55
+          "start_frame": 14,
+          "end_frame": 27
         },
         {
           "word": "cukup",
           "start_ms": 933,
           "end_ms": 1400,
-          "start_frame": 56,
-          "end_frame": 83
+          "start_frame": 28,
+          "end_frame": 41
         },
         {
           "word": "membantu",
           "start_ms": 1400,
           "end_ms": 1867,
-          "start_frame": 84,
-          "end_frame": 111
+          "start_frame": 42,
+          "end_frame": 55
         },
         {
           "word": "otak",
           "start_ms": 1867,
           "end_ms": 2333,
-          "start_frame": 112,
-          "end_frame": 139
+          "start_frame": 56,
+          "end_frame": 69
         },
         {
           "word": "menyimpan",
           "start_ms": 2333,
           "end_ms": 2800,
-          "start_frame": 140,
-          "end_frame": 167
+          "start_frame": 70,
+          "end_frame": 83
         },
         {
           "word": "ingatan",
           "start_ms": 2800,
           "end_ms": 3267,
-          "start_frame": 168,
-          "end_frame": 195
+          "start_frame": 84,
+          "end_frame": 97
         },
         {
           "word": "dan",
           "start_ms": 3267,
           "end_ms": 3733,
-          "start_frame": 196,
-          "end_frame": 223
+          "start_frame": 98,
+          "end_frame": 111
         },
         {
           "word": "menjaga",
           "start_ms": 3733,
           "end_ms": 4200,
-          "start_frame": 224,
-          "end_frame": 251
+          "start_frame": 112,
+          "end_frame": 125
         },
         {
           "word": "suasana",
           "start_ms": 4200,
           "end_ms": 4667,
-          "start_frame": 252,
-          "end_frame": 279
+          "start_frame": 126,
+          "end_frame": 139
         },
         {
           "word": "hati",
           "start_ms": 4667,
           "end_ms": 5133,
-          "start_frame": 280,
-          "end_frame": 307
+          "start_frame": 140,
+          "end_frame": 153
         },
         {
           "word": "tetap",
           "start_ms": 5133,
           "end_ms": 5600,
-          "start_frame": 308,
-          "end_frame": 335
+          "start_frame": 154,
+          "end_frame": 167
         },
         {
           "word": "stabil",
           "start_ms": 5600,
           "end_ms": 6067,
-          "start_frame": 336,
-          "end_frame": 363
+          "start_frame": 168,
+          "end_frame": 181
         },
         {
           "word": "setiap",
           "start_ms": 6067,
           "end_ms": 6533,
-          "start_frame": 364,
-          "end_frame": 391
+          "start_frame": 182,
+          "end_frame": 195
         },
         {
           "word": "hari.",
           "start_ms": 6533,
           "end_ms": 7000,
-          "start_frame": 392,
-          "end_frame": 419
+          "start_frame": 196,
+          "end_frame": 209
         }
       ]
     }

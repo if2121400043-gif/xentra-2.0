@@ -2,7 +2,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {isHighlighted} from '../../config/canvas';
 import {EDITORIAL} from '../../config/editorial';
-import {springIn} from '../../utils/animation';
+import {highlighterSweep, springIn} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface SceneHeadlineProps {
@@ -74,26 +74,41 @@ export const SceneHeadline = ({
           const first = group[0];
           if (!first) return null;
           const highlighted = first.highlighted;
-          const progress = springIn(frame, fps, 2 + first.index * 2, 20);
+          const delay = 1 + first.index;
+          const progress = springIn(frame, fps, delay, 16);
+          const sweep = highlighterSweep(frame, fps, delay + 3);
           return (
             <span
               key={`group-${first.index}`}
               style={{
+                position: 'relative',
                 display: 'inline-flex',
                 padding: highlighted ? '2px 12px 4px' : 0,
                 marginRight: baseSize * 0.22,
-                borderRadius: 12,
-                backgroundColor: highlighted ? EDITORIAL.gold : 'transparent',
-                border: highlighted ? `3px solid ${EDITORIAL.ink}` : 'none',
-                boxShadow: highlighted ? EDITORIAL.hardShadowSm : 'none',
-                transform: `translateY(${(1 - progress) * 20}px)`,
+                transform: `translateY(${(1 - progress) * 16}px)`,
                 opacity: progress,
               }}
             >
+              {highlighted ? (
+                <span
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: 12,
+                    backgroundColor: EDITORIAL.gold,
+                    border: `3px solid ${EDITORIAL.ink}`,
+                    boxShadow: EDITORIAL.hardShadowSm,
+                    clipPath: `inset(0 ${(1 - sweep) * 100}% 0 0)`,
+                    zIndex: 0,
+                  }}
+                />
+              ) : null}
               {group.map((token, index) => (
                 <span
                   key={`${token.word}-${token.index}`}
                   style={{
+                    position: 'relative',
+                    zIndex: 1,
                     display: 'inline-block',
                     marginRight:
                       index === group.length - 1 ? 0 : baseSize * 0.18,
@@ -117,7 +132,7 @@ export const SceneHeadline = ({
             lineHeight: 1.28,
             letterSpacing: -0.2,
             textAlign: align,
-            opacity: springIn(frame, fps, 8, 20),
+            opacity: springIn(frame, fps, 5, 16),
           }}
         >
           {scene.subheadline}

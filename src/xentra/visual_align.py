@@ -381,6 +381,7 @@ def visual_scene_repair_targets(
                     if object_id in topic_by_id
                 ],
                 "layout_mode": scene.layout_mode.value,
+                "motion_beat": scene.motion_beat.value,
                 "card_kind": scene.card_kind.value,
                 "canvas_tone": scene.canvas_tone.value,
                 "motif": scene.motif.value,

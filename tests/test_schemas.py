@@ -71,12 +71,12 @@ def _topic_object(object_id: str = "sleep_brain") -> dict:
 
 
 _LAYOUT_CYCLE = [
-    "hero_stage",
-    "split_editorial",
-    "infographic_focus",
-    "presenter_spotlight",
-    "story_panel",
-    "quiz_stage",
+    "hero_illustration",
+    "character_reaction",
+    "progressive_diagram",
+    "split_comparison",
+    "stat_spotlight",
+    "interactive_cta",
 ]
 
 
@@ -173,7 +173,7 @@ def test_scene_visual_normalizes_canvas_fields() -> None:
         index=1,
         canvas_tone="warm",
         motif="lines",
-        presenter_pose="pointing",
+        presenter_pose="showing_proof",
         card_kind="receipt",
         layout_mode="hero",
         chapter_title="Asal usul",
@@ -182,9 +182,9 @@ def test_scene_visual_normalizes_canvas_fields() -> None:
 
     assert visual.canvas_tone.value == "paper"
     assert visual.motif.value == "grid"
-    assert visual.presenter_pose.value == "explaining"
+    assert visual.presenter_pose.value == "pointing"
     assert visual.card_kind.value == "receipt_stamp"
-    assert visual.layout_mode.value == "hero_stage"
+    assert visual.layout_mode.value == "hero_illustration"
     assert visual.highlight_words == ["tidur", "otak"]
 
 
@@ -219,7 +219,7 @@ def test_topic_object_normalizes_id_and_vector_layers() -> None:
 
 def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:
     assert 15 <= len(dummy_bundle.scenes) <= 18
-    assert 6600 <= dummy_bundle.meta.total_duration_in_frames <= 7200
+    assert 3300 <= dummy_bundle.meta.total_duration_in_frames <= 3600
     assert 230 <= dummy_bundle.meta.word_count <= 265
     assert dummy_bundle.scenes[0].scene_template == SceneTemplate.HOOK_KINETIC
     assert dummy_bundle.scenes[-1].scene_template == SceneTemplate.DISCUSSION_CTA

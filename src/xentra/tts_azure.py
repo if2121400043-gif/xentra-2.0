@@ -129,7 +129,7 @@ def _boundaries_to_words(
     audio_duration_ms: int,
     pause_after_ms: int,
 ) -> list[WordTimestamp]:
-    """Convert Azure word-boundary events into 60 FPS scene-relative words.
+    """Convert Azure word-boundary events into 30 FPS scene-relative words.
 
     Standalone trailing punctuation tokens (e.g. ``","`` or ``"."`` emitted by
     Azure Speech) are merged directly onto the preceding word so karaoke pills

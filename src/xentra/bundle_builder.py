@@ -80,7 +80,7 @@ def _fit_scene_durations(
     audio_frames: list[int],
     *,
     tail_frames: int = SCENE_TAIL_FRAMES,
-    min_frames: int = 90,
+    min_frames: int = 45,
 ) -> list[int]:
     if not audio_frames:
         raise BundleBuildError("no scene audio frames were provided")
@@ -164,6 +164,7 @@ def _canvas_block(
     return {
         "tone": visual.canvas_tone.value,
         "layout_mode": visual.layout_mode.value,
+        "motion_beat": visual.motion_beat.value,
         "chapter_kicker": visual.chapter_kicker or story.chapter_kicker,
         "chapter_title": visual.chapter_title or story.chapter_title or story.headline,
         "highlight_words": visual.highlight_words,
@@ -354,7 +355,7 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
         },
         "render": {
             "composition_id": "XentraShort",
-            "fps": 60,
+            "fps": FPS,
             "width": 1080,
             "height": 1920,
             "codec": "h264",

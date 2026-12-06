@@ -1,27 +1,56 @@
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {ContextPropIllustration} from '../components/canvas/ContextPropIllustration';
 import {EditorialChip} from '../components/canvas/EditorialCard';
 import {PaperCanvas} from '../components/canvas/PaperCanvas';
-import {PresenterCharacter} from '../components/canvas/PresenterCharacter';
 import {SceneHeadline} from '../components/canvas/SceneHeadline';
+import {TopicSceneArt} from '../components/canvas/TopicSceneArt';
+import {VectorCharacter} from '../components/canvas/VectorCharacter';
 import {InfographicCardRenderer} from '../components/infographics/InfographicCardRenderer';
 import {EDITORIAL} from '../config/editorial';
-import {springIn} from '../utils/animation';
+import type {CharacterPose, SceneLayoutKind} from '../types/production';
+import {springIn, wordRevealDelay} from '../utils/animation';
 import type {SceneProps} from './types';
 
-const FloorLine = () => (
+const LEGACY_LAYOUT_MAP: Record<string, SceneLayoutKind> = {
+  hero_stage: 'hero_illustration',
+  presenter_spotlight: 'character_reaction',
+  infographic_focus: 'progressive_diagram',
+  split_editorial: 'split_comparison',
+  story_panel: 'stat_spotlight',
+  quiz_stage: 'interactive_cta',
+};
+
+const LEGACY_POSE_MAP: Record<string, CharacterPose> = {
+  panicked: 'surprised',
+  showing_proof: 'pointing',
+};
+
+function resolveLayoutKind(raw: string): SceneLayoutKind {
+  return LEGACY_LAYOUT_MAP[raw] ?? (raw as SceneLayoutKind);
+}
+
+function resolvePose(raw: string): CharacterPose {
+  return LEGACY_POSE_MAP[raw] ?? (raw as CharacterPose);
+}
+
+const BeatBadge = ({text}: {text: string}) => (
   <div
     style={{
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 18,
-      height: 4,
+      alignSelf: 'center',
+      padding: '6px 18px',
       borderRadius: 999,
-      backgroundColor: EDITORIAL.ink,
+      backgroundColor: EDITORIAL.white,
+      border: `2.5px solid ${EDITORIAL.ink}`,
+      boxShadow: EDITORIAL.hardShadowSm,
+      color: EDITORIAL.blue,
+      fontSize: 18,
+      fontWeight: 900,
+      letterSpacing: 0.8,
+      textTransform: 'uppercase',
     }}
-  />
+  >
+    {text}
+  </div>
 );
 
 export const DynamicSceneComposer = ({scene}: SceneProps) => {
@@ -29,377 +58,241 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
   const {fps} = useVideoConfig();
   const globalFrame = scene.start_frame + localFrame;
 
-  const layoutMode = scene.canvas.layout_mode;
-  const pose = scene.canvas.presenter_pose;
+  const layoutKind = resolveLayoutKind(scene.canvas.layout_mode);
+  const pose = resolvePose(scene.canvas.presenter_pose);
   const primaryProp = scene.canvas.props[0];
   const secondaryProp = scene.canvas.props[1];
-  const enter = springIn(localFrame, fps, 0, 20);
+  const showStage =
+    pose !== 'none' || Boolean(primaryProp) || layoutKind !== 'progressive_diagram';
 
-  const stageStyle = {
+  // Lip-sync active while localFrame falls within a spoken word window
+  const isSpeaking = scene.words.some(
+    (w) => localFrame >= w.start_frame && localFrame <= w.end_frame + 1,
+  );
+
+  // Unified stage container: cards float cleanly in the upper wall area,
+  // while presenter + context prop stand consistently on the shared horizon floor.
+  const upperStageStyle = {
     position: 'absolute' as const,
-    top: 208,
+    top: 204,
     left: 40,
     right: 40,
-    bottom: 214,
-    zIndex: 10,
+    bottom: showStage ? 488 : 176,
+    zIndex: 12,
     display: 'flex',
     flexDirection: 'column' as const,
+    justifyContent: 'flex-start',
+    gap: 14,
+  };
+
+  const floorStageStyle = {
+    position: 'absolute' as const,
+    left: 44,
+    right: 44,
+    bottom: scene.canvas.source_note?.trim() ? 186 : 168,
+    height: 450,
+    zIndex: 14,
+    display: 'flex',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
-    gap: 18,
+    padding: '0 12px',
+    pointerEvents: 'none' as const,
   };
 
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <PaperCanvas tone={scene.canvas.tone} motif={scene.canvas.motif} />
+      <PaperCanvas
+        tone={scene.canvas.tone}
+        motif={scene.canvas.motif}
+        showFloor={showStage}
+      />
 
-      <div style={stageStyle}>
-        {/* 1. HERO STAGE: Big kinetic headline + featured 2D prop + presenter anchor */}
-        {layoutMode === 'hero_stage' ? (
-          <>
-            <div style={{paddingTop: 10}}>
-              <SceneHeadline scene={scene} align="center" maxWidth={960} />
-            </div>
+      {/* UPPER WALL ZONE: Infographics, diagrams, hero visual */}
+      <div style={upperStageStyle}>
+        {layoutKind === 'hero_illustration' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 16,
+            }}
+          >
+            {scene.headline !== scene.canvas.chapter_title ? (
+              <BeatBadge text={scene.headline} />
+            ) : (
+              <SceneHeadline scene={scene} align="center" maxWidth={920} compact />
+            )}
 
-            <div
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 20,
-              }}
-            >
-              {primaryProp ? (
-                <ContextPropIllustration
-                  prop={primaryProp}
-                  size={360}
-                  showLabel
-                />
-              ) : null}
+            {primaryProp ? (
+              <TopicSceneArt prop={primaryProp} size={310} showLabel />
+            ) : null}
 
-              {scene.bullets.length > 0 ? (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'center',
-                    gap: 10,
-                    opacity: enter,
-                  }}
-                >
-                  {scene.bullets.slice(0, 3).map((b, idx) => (
-                    <EditorialChip
-                      key={`${b}-${idx}`}
-                      active={idx === 0}
-                      accent={EDITORIAL.gold}
-                    >
-                      {b}
-                    </EditorialChip>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-
-            <div
-              style={{
-                position: 'relative',
-                height: 360,
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                padding: '0 16px',
-              }}
-            >
-              <FloorLine />
-              <div style={{position: 'relative', zIndex: 2}}>
-                <PresenterCharacter
-                  pose={pose === 'none' ? 'explaining' : pose}
-                  speechBubble={scene.canvas.speech_bubble}
-                  height={340}
-                  globalFrame={globalFrame}
-                />
-              </div>
-              {secondaryProp ? (
-                <div style={{position: 'relative', zIndex: 2, marginBottom: 22}}>
-                  <ContextPropIllustration
-                    prop={secondaryProp}
-                    size={220}
-                    showLabel
-                  />
-                </div>
-              ) : (
-                <div
-                  style={{
-                    position: 'relative',
-                    zIndex: 2,
-                    marginBottom: 42,
-                    maxWidth: 440,
-                  }}
-                >
-                  <InfographicCardRenderer scene={scene} compact />
-                </div>
-              )}
-            </div>
-          </>
-        ) : null}
-
-        {/* 2. SPLIT EDITORIAL: Infographic card top + Presenter & Context Prop on floor */}
-        {layoutMode === 'split_editorial' ? (
-          <>
-            <div
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                gap: 14,
-              }}
-            >
-              <SceneHeadline scene={scene} compact />
-              <InfographicCardRenderer scene={scene} compact />
-            </div>
-
-            <div
-              style={{
-                position: 'relative',
-                height: 410,
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                padding: '0 18px',
-              }}
-            >
-              <FloorLine />
-              <div style={{position: 'relative', zIndex: 2}}>
-                <PresenterCharacter
-                  pose={pose === 'none' ? 'neutral' : pose}
-                  speechBubble={scene.canvas.speech_bubble}
-                  height={375}
-                  globalFrame={globalFrame}
-                />
-              </div>
-              {primaryProp ? (
-                <div style={{position: 'relative', zIndex: 2, marginBottom: 24}}>
-                  <ContextPropIllustration
-                    prop={primaryProp}
-                    size={295}
-                    showLabel
-                  />
-                </div>
-              ) : null}
-            </div>
-          </>
-        ) : null}
-
-        {/* 3. INFOGRAPHIC FOCUS: Dominant center diagram + corner context prop */}
-        {layoutMode === 'infographic_focus' ? (
-          <>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 16,
-              }}
-            >
-              <div style={{flex: 1}}>
-                <SceneHeadline scene={scene} compact maxWidth={760} />
-              </div>
-              {primaryProp ? (
-                <ContextPropIllustration
-                  prop={primaryProp}
-                  size={170}
-                  showLabel={false}
-                />
-              ) : null}
-            </div>
-
-            <div
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-              }}
-            >
-              <InfographicCardRenderer scene={scene} />
-            </div>
-
-            {pose !== 'none' ? (
+            {scene.bullets.length > 0 ? (
               <div
                 style={{
-                  position: 'relative',
-                  height: 250,
                   display: 'flex',
-                  alignItems: 'flex-end',
-                  justifyContent: 'space-between',
-                  padding: '0 16px',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  gap: 10,
                 }}
               >
-                <FloorLine />
-                <div style={{position: 'relative', zIndex: 2}}>
-                  <PresenterCharacter
-                    pose={pose}
-                    speechBubble={scene.canvas.speech_bubble}
-                    height={238}
-                    globalFrame={globalFrame}
-                  />
-                </div>
-                {secondaryProp ? (
-                  <div style={{position: 'relative', zIndex: 2, marginBottom: 16}}>
-                    <ContextPropIllustration
-                      prop={secondaryProp}
-                      size={180}
-                      showLabel={false}
-                    />
-                  </div>
-                ) : null}
+                {scene.bullets.slice(0, 3).map((b, idx) => {
+                  const chipDelay = wordRevealDelay(
+                    scene,
+                    idx,
+                    Math.min(scene.bullets.length, 3),
+                    4,
+                  );
+                  const chipEnter = springIn(localFrame, fps, chipDelay, 16);
+                  return (
+                    <div
+                      key={`${b}-${idx}`}
+                      style={{
+                        opacity: chipEnter,
+                        transform: `translateY(${(1 - chipEnter) * 14}px)`,
+                      }}
+                    >
+                      <EditorialChip active={idx === 0} accent={EDITORIAL.gold}>
+                        {b}
+                      </EditorialChip>
+                    </div>
+                  );
+                })}
               </div>
             ) : null}
-          </>
+          </div>
         ) : null}
 
-        {/* 4. PRESENTER SPOTLIGHT: Big expressive presenter + reacting prop + compact card */}
-        {layoutMode === 'presenter_spotlight' ? (
-          <>
-            <div style={{paddingTop: 6}}>
-              <SceneHeadline scene={scene} compact />
-            </div>
-
-            <div style={{flex: 0.9, display: 'flex', alignItems: 'center'}}>
-              <InfographicCardRenderer scene={scene} compact />
-            </div>
-
-            <div
-              style={{
-                position: 'relative',
-                height: 490,
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                padding: '0 12px',
-              }}
-            >
-              <FloorLine />
-              <div style={{position: 'relative', zIndex: 2}}>
-                <PresenterCharacter
-                  pose={pose === 'none' ? 'panicked' : pose}
-                  speechBubble={scene.canvas.speech_bubble}
-                  height={455}
-                  globalFrame={globalFrame}
-                />
-              </div>
-              {primaryProp ? (
-                <div style={{position: 'relative', zIndex: 2, marginBottom: 30}}>
-                  <ContextPropIllustration
-                    prop={primaryProp}
-                    size={330}
-                    showLabel
-                  />
-                </div>
-              ) : null}
-            </div>
-          </>
+        {layoutKind === 'character_reaction' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 12,
+            }}
+          >
+            <InfographicCardRenderer scene={scene} compact />
+          </div>
         ) : null}
 
-        {/* 5. STORY PANEL: Asymmetric magazine/comic editorial panel alternating left/right */}
-        {layoutMode === 'story_panel' ? (
-          <>
-            <SceneHeadline scene={scene} />
-
-            <div
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: scene.index % 2 === 0 ? 'row-reverse' : 'row',
-                gap: 18,
-                alignItems: 'stretch',
-              }}
-            >
-              <div
-                style={{
-                  flex: 1.35,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                }}
-              >
-                <InfographicCardRenderer scene={scene} compact />
-              </div>
-
-              <div
-                style={{
-                  flex: 0.95,
-                  position: 'relative',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'flex-end',
-                  gap: 18,
-                }}
-              >
-                <FloorLine />
-                {primaryProp ? (
-                  <ContextPropIllustration
-                    prop={primaryProp}
-                    size={250}
-                    showLabel
-                  />
-                ) : null}
-                <div style={{position: 'relative', zIndex: 2}}>
-                  <PresenterCharacter
-                    pose={pose === 'none' ? 'confident' : pose}
-                    speechBubble={scene.canvas.speech_bubble}
-                    height={330}
-                    flipHorizontal={scene.index % 2 === 0}
-                    globalFrame={globalFrame}
-                  />
-                </div>
-              </div>
-            </div>
-          </>
+        {layoutKind === 'progressive_diagram' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 12,
+            }}
+          >
+            {scene.headline !== scene.canvas.chapter_title ? (
+              <BeatBadge text={scene.headline} />
+            ) : null}
+            <InfographicCardRenderer scene={scene} compact={pose !== 'none'} />
+          </div>
         ) : null}
 
-        {/* 6. QUIZ STAGE: Closing interactive options + celebrating presenter */}
-        {layoutMode === 'quiz_stage' ? (
-          <>
-            <div style={{flex: 1, display: 'flex', alignItems: 'center'}}>
-              <InfographicCardRenderer scene={scene} />
-            </div>
+        {layoutKind === 'split_comparison' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 12,
+            }}
+          >
+            <InfographicCardRenderer scene={scene} compact />
+          </div>
+        ) : null}
 
-            <div
-              style={{
-                position: 'relative',
-                height: 395,
-                display: 'flex',
-                alignItems: 'flex-end',
-                justifyContent: 'space-between',
-                padding: '0 18px',
-              }}
-            >
-              <FloorLine />
-              <div style={{position: 'relative', zIndex: 2}}>
-                <PresenterCharacter
-                  pose={pose === 'none' ? 'celebrating' : pose}
-                  speechBubble={scene.canvas.speech_bubble}
-                  height={365}
-                  globalFrame={globalFrame}
-                />
-              </div>
-              {primaryProp ? (
-                <div style={{position: 'relative', zIndex: 2, marginBottom: 24}}>
-                  <ContextPropIllustration
-                    prop={primaryProp}
-                    size={265}
-                    showLabel
-                  />
-                </div>
-              ) : null}
-            </div>
-          </>
+        {layoutKind === 'stat_spotlight' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: 12,
+            }}
+          >
+            <SceneHeadline scene={scene} compact />
+            <InfographicCardRenderer scene={scene} compact />
+          </div>
+        ) : null}
+
+        {layoutKind === 'interactive_cta' ? (
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+            }}
+          >
+            <InfographicCardRenderer scene={scene} compact />
+          </div>
         ) : null}
       </div>
+
+      {/* GROUND STAGE ZONE: Anchored character + physical contextual scene prop */}
+      {showStage ? (
+        <div
+          style={{
+            ...floorStageStyle,
+            flexDirection:
+              layoutKind === 'character_reaction' && scene.index % 2 === 1
+                ? 'row-reverse'
+                : 'row',
+          }}
+        >
+          <div>
+            {pose !== 'none' ? (
+              <VectorCharacter
+                pose={
+                  layoutKind === 'interactive_cta' && pose === 'neutral'
+                    ? 'celebrating'
+                    : pose
+                }
+                speechBubble={scene.canvas.speech_bubble}
+                height={layoutKind === 'character_reaction' ? 430 : 390}
+                flipHorizontal={
+                  layoutKind === 'character_reaction' && scene.index % 2 === 1
+                }
+                isSpeaking={isSpeaking}
+                globalFrame={globalFrame}
+              />
+            ) : null}
+          </div>
+
+          {layoutKind === 'hero_illustration' ? (
+            secondaryProp ? (
+              <TopicSceneArt
+                prop={secondaryProp}
+                size={270}
+                showLabel
+                variant="stage"
+              />
+            ) : (
+              <div style={{maxWidth: 440, marginBottom: 16}}>
+                <InfographicCardRenderer scene={scene} compact />
+              </div>
+            )
+          ) : primaryProp ? (
+            <TopicSceneArt
+              prop={primaryProp}
+              size={300}
+              showLabel
+              variant="stage"
+            />
+          ) : null}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

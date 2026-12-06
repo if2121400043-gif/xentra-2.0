@@ -18,7 +18,7 @@ Satu objek `QAReport` yang valid.
 
 ## Aturan Wajib
 
-1. Periksa durasi total 110-120 detik / 6600-7200 frame.
+1. Periksa durasi total 110-120 detik / 3300-3600 frame (30 FPS).
 2. Periksa 15-18 adegan.
 3. Periksa 230-265 kata.
 4. Periksa scene 1 = `hook_kinetic`, scene terakhir = `discussion_cta`.

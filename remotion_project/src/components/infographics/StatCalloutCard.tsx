@@ -2,7 +2,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
 import {getIcon} from '../../config/icons';
-import {springIn} from '../../utils/animation';
+import {springIn, wordRevealDelay} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -88,7 +88,7 @@ export const StatCalloutCard = ({scene, compact = false}: CardProps) => {
     const suffix = numMatch[3] ?? '';
     const parsed = Number.parseFloat(numStr);
     if (!Number.isNaN(parsed)) {
-      const countProgress = springIn(frame, fps, 4, 34);
+      const countProgress = springIn(frame, fps, 3, 24);
       const current = parsed * countProgress;
       const decimals = numStr.includes('.') ? numStr.split('.')[1]!.length : 0;
       displayValue = `${prefix}${current.toFixed(decimals)}${suffix}`;
@@ -191,7 +191,8 @@ export const StatCalloutCard = ({scene, compact = false}: CardProps) => {
           }}
         >
           {bars.map((bar, idx) => {
-            const barProgress = springIn(frame, fps, 14 + idx * 10, 24);
+            const barDelay = wordRevealDelay(scene, idx, bars.length, 6);
+            const barProgress = springIn(frame, fps, barDelay, 18);
             const widthPct = Math.max(5, Math.min(100, bar.value));
             return (
               <div

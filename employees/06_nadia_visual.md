@@ -13,13 +13,14 @@ mesin animasi Remotion merender seluruh elemen SVG dan transisinya.
 ## Input
 
 - `brief`, `research`, `script`, dan `storyboard` dari tim.
-- Format vertikal `1080x1920`, 60 FPS.
-- Allowlist `layout_mode`, `card_kind`, `presenter_pose`, `prop_kind`,
-  `prop_mood`, `column_tone`, `canvas_tone`, `motif`, dan `icon`.
+- Format vertikal `1080x1920`, 30 FPS.
+- Allowlist `layout_mode` (`SceneLayoutKind`), `motion_beat` (`MotionBeat`),
+  `card_kind`, `presenter_pose` (`CharacterPose`), `prop_kind`, `prop_mood`,
+  `column_tone`, `canvas_tone`, `motif`, dan `icon`.
 
 ## Output
 
-Satu objek `VisualDesignPlan` yang valid.
+Satu objek `VisualDesignPlan` yang valid (ringkas dan eksplisit).
 
 ## Aturan Wajib
 
@@ -32,31 +33,27 @@ Satu objek `VisualDesignPlan` yang valid.
    - Header utama: `#1D2B36`.
    - Permukaan kartu infografis: `#FAF7F0`.
    - Semantik: Positif `#1A9E75`, Negatif/Risiko `#E05246`, Sorotan/Gold `#F4B844`, Aksen/Pakaian `#3B78B8`.
-   - Dilarang keras memakai tema gelap, efek neon/glow, blur lembut, atau diorama 3D.
-4. **Komposisi Dinamis Mengikuti Cerita (`layout_mode`):**
-   Variasikan `layout_mode` minimal 3 jenis berbeda agar layar terasa sinematik dan
-   tidak monoton:
-   - `hero_stage`: Fokus ilustrasi konteks 2D besar + headline kinetik + presenter di sudut (cocok untuk Hook / pengungkapan konsep).
-   - `split_editorial`: Kartu infografis bertahap berpadu dengan panggung presenter & prop konteks (cocok untuk penjelasan terstruktur).
-   - `infographic_focus`: Kartu infografis mendominasi layar (cocok untuk `two_column_compare`, `formula_flow`, `number_grid`, `icon_columns` yang padat).
-   - `presenter_spotlight`: Presenter besar berekspresi kuat (`panicked`, `showing_proof`, `confident`) + balon dialog singkat + prop konteks bereaksi (cocok untuk momen kejutan, masalah, atau bukti).
-   - `story_panel`: Komposisi majalah/komik editorial asimetris antara kartu, ilustrasi, dan presenter.
-   - `quiz_stage`: Kartu pertanyaan interaktif penutup + opsi A/B/C + presenter `celebrating`.
+   - Dilarang keras memakai tema gelap, efek neon/glow, blur lembut, Three.js, atau diorama 3D.
+4. **Komposisi Dinamis Mengikuti Cerita (`layout_mode` & `motion_beat`):**
+   Variasikan `layout_mode` minimal 3 jenis berbeda agar komposisi layar berubah
+   fleksibel mengikuti narasi:
+   - `hero_illustration`: Ilustrasi vektor 2D besar di tengah + judul editorial + sorotan stabilo emas `#F4B844`.
+   - `character_reaction`: Karakter vektor 2D ekspresif berinteraksi dengan objek konteks, balon dialog singkat, atau kartu bukti.
+   - `progressive_diagram`: Kartu infografis `#FAF7F0` bertahap (`formula_flow`, `number_grid`, atau `receipt_stamp` bergerigi dengan stempel miring `#E05246`).
+   - `split_comparison`: Dua kolom perbandingan berdampingan dengan judul dan tone bebas sesuai konteks (`positive`/`negative`/`neutral`/`warning`). **Jangan pernah hardcode "MITOS" vs "FAKTA" kecuali topiknya memang membahas mitos vs fakta.**
+   - `stat_spotlight`: Tipografi angka besar ber-outline tebal dengan animasi *count-up*, ikon vektor, dan label penjelas.
+   - `interactive_cta`: Kartu pertanyaan penutup dengan opsi pilihan ganda `A`, `B`, `C` bertahap.
+   Pilih juga `motion_beat`: `enter_reveal`, `highlight_sweep`, `step_stagger`,
+   `stamp_slam`, `count_up`, atau `line_draw`.
 5. **Kartu Infografis Bertahap (`card_kind`):**
    Pilih `card_kind` sesuai data scene dan isi field pendukungnya untuk
-   *progressive staggered reveal*:
-   - `receipt_stamp`: Rincian baris (`receipt_title`, `receipt_rows`, `receipt_total_label/value`) + stempel miring kontekstual (`stamp_text`, `stamp_tone`).
-   - `number_grid`: Grid kotak angka tercentang (`grid_title`, `grid_total`, `grid_filled`, `grid_columns`, `grid_unit_label`).
-   - `two_column_compare`: Dua kolom perbandingan berdampingan dengan judul dan tone bebas sesuai topik (`positive`/`negative`/`neutral`/`warning`). **Jangan pernah hardcode "MITOS" vs "FAKTA" kecuali topiknya memang membahas mitos vs fakta.**
-   - `formula_flow`: Diagram rumus langkah (`formula_steps`, `formula_result_label`, `formula_result_value`).
-   - `icon_columns`: 2-3 kartu pilar sejajar berikon vektor tegas (`icon_columns`).
-   - `stat_callout`: Angka/statistik besar ber-outline tebal dan grafik batang.
-   - `quiz_cta`: Pertanyaan penutup + 3 opsi pilihan ganda (`A`, `B`, `C`) untuk memancing komentar.
+   *progressive staggered reveal* sinkron *word timestamps* TTS:
+   - `receipt_stamp`, `number_grid`, `two_column_compare`, `formula_flow`, `icon_columns`, `stat_callout`, `quiz_cta`.
 6. **Header Bab Persisten (`chapter_kicker` & `chapter_title`):**
    - Kelompokkan scene yang berada dalam satu sub-bab pembahasan dengan `chapter_kicker` (maks 4 kata, huruf kapital) dan `chapter_title` yang **sama persis** antar-scene dalam bab tersebut, agar header di atas menempel persisten dan hanya berganti saat berpindah bab.
-7. **Presenter 2D Ekspresif (`presenter_pose` & `speech_bubble`):**
-   - Pilih pose sesuai emosi narasi: `neutral`, `confident`, `panicked`, `showing_proof`, `explaining`, `celebrating`, atau `none` (saat `infographic_focus` butuh ruang penuh).
-   - Gunakan `speech_bubble` singkat (maks 4 kata) saat presenter `confident`, `panicked`, atau `showing_proof` jika memperkuat poin.
+7. **Karakter Vektor 2D Modular (`presenter_pose` & `speech_bubble`):**
+   - Pilih pose sesuai emosi narasi: `neutral`, `explaining`, `surprised`, `confident`, `pointing`, `celebrating`, atau `none`.
+   - Gunakan `speech_bubble` singkat (maks 4 kata) saat karakter `confident`, `surprised`, atau `pointing` jika memperkuat poin.
 8. **Prop Konteks 2D Konkret (`topic_objects` & `illustration_props`):**
    - Rancang 2-4 `topic_objects` yang konkret mewakili topik.
    - Pilih `prop_kind` dari allowlist prop vektor 2D datar, atau gunakan `custom` dengan 4-14 `VectorLayerDraft` (`rect`, `circle`, `ellipse`, `polygon`, `path`, `line` di viewBox `0..240`).

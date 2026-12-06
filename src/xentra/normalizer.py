@@ -24,6 +24,7 @@ from .schemas import (
     MIN_SCENES,
     MIN_TOTAL_FRAMES,
     MIN_WORDS,
+    CharacterPose,
     ColumnTone,
     ComparisonBlock,
     ContextPropKind,
@@ -34,15 +35,15 @@ from .schemas import (
     IconName,
     InfographicCardKind,
     LayoutConfig,
-    LayoutMode,
+    MotionBeat,
     NumberGridBlock,
-    PresenterPose,
     ProcessBlock,
     ProductionBundle,
     QuoteBlock,
     ReceiptBlock,
     RenderConfig,
     Scene,
+    SceneLayoutKind,
     SceneTemplate,
     SfxName,
     StatBlock,
@@ -55,6 +56,7 @@ from .schemas import (
     coerce_column_tone,
     coerce_layout_mode,
     coerce_motif,
+    coerce_motion_beat,
     coerce_presenter_pose,
     coerce_prop_kind,
     coerce_prop_mood,
@@ -132,6 +134,10 @@ def _safe_presenter_pose(value: Any) -> str:
 
 def _safe_layout_mode(value: Any) -> str:
     return coerce_layout_mode(value).value
+
+
+def _safe_motion_beat(value: Any) -> str:
+    return coerce_motion_beat(value).value
 
 
 def _safe_card_kind(value: Any) -> str:
@@ -696,51 +702,58 @@ def _normalize_infographic(
 _CANVAS_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
     SceneTemplate.HOOK_KINETIC: {
         "tone": "paper",
-        "layout_mode": LayoutMode.HERO_STAGE.value,
+        "layout_mode": SceneLayoutKind.HERO_ILLUSTRATION.value,
+        "motion_beat": MotionBeat.HIGHLIGHT_SWEEP.value,
         "motif": "burst",
-        "presenter_pose": PresenterPose.EXPLAINING.value,
+        "presenter_pose": CharacterPose.EXPLAINING.value,
         "prop_kind": ContextPropKind.LIGHTBULB_IDEA.value,
     },
     SceneTemplate.HERO_SPOTLIGHT: {
         "tone": "cream",
-        "layout_mode": LayoutMode.STORY_PANEL.value,
+        "layout_mode": SceneLayoutKind.HERO_ILLUSTRATION.value,
+        "motion_beat": MotionBeat.ENTER_REVEAL.value,
         "motif": "rings",
-        "presenter_pose": PresenterPose.CONFIDENT.value,
+        "presenter_pose": CharacterPose.CONFIDENT.value,
         "prop_kind": ContextPropKind.COMPASS_MAP.value,
     },
     SceneTemplate.DATA_COUNTER: {
         "tone": "sky",
-        "layout_mode": LayoutMode.SPLIT_EDITORIAL.value,
+        "layout_mode": SceneLayoutKind.STAT_SPOTLIGHT.value,
+        "motion_beat": MotionBeat.COUNT_UP.value,
         "motif": "grid",
-        "presenter_pose": PresenterPose.SHOWING_PROOF.value,
+        "presenter_pose": CharacterPose.POINTING.value,
         "prop_kind": ContextPropKind.CHART_TREND.value,
     },
     SceneTemplate.SPLIT_COMPARE: {
         "tone": "paper",
-        "layout_mode": LayoutMode.INFOGRAPHIC_FOCUS.value,
+        "layout_mode": SceneLayoutKind.SPLIT_COMPARISON.value,
+        "motion_beat": MotionBeat.STEP_STAGGER.value,
         "motif": "dots",
-        "presenter_pose": PresenterPose.NONE.value,
+        "presenter_pose": CharacterPose.NONE.value,
         "prop_kind": ContextPropKind.SCALE_BALANCE.value,
     },
     SceneTemplate.PROCESS_FLOW: {
         "tone": "sand",
-        "layout_mode": LayoutMode.INFOGRAPHIC_FOCUS.value,
+        "layout_mode": SceneLayoutKind.PROGRESSIVE_DIAGRAM.value,
+        "motion_beat": MotionBeat.LINE_DRAW.value,
         "motif": "waves",
-        "presenter_pose": PresenterPose.EXPLAINING.value,
+        "presenter_pose": CharacterPose.EXPLAINING.value,
         "prop_kind": ContextPropKind.FACTORY_GEAR.value,
     },
     SceneTemplate.CALLOUT_QUOTE: {
         "tone": "blush",
-        "layout_mode": LayoutMode.PRESENTER_SPOTLIGHT.value,
+        "layout_mode": SceneLayoutKind.CHARACTER_REACTION.value,
+        "motion_beat": MotionBeat.STAMP_SLAM.value,
         "motif": "burst",
-        "presenter_pose": PresenterPose.PANICKED.value,
+        "presenter_pose": CharacterPose.SURPRISED.value,
         "prop_kind": ContextPropKind.DOCUMENT_RECEIPT.value,
     },
     SceneTemplate.DISCUSSION_CTA: {
         "tone": "mint",
-        "layout_mode": LayoutMode.QUIZ_STAGE.value,
+        "layout_mode": SceneLayoutKind.INTERACTIVE_CTA.value,
+        "motion_beat": MotionBeat.STEP_STAGGER.value,
         "motif": "rings",
-        "presenter_pose": PresenterPose.CELEBRATING.value,
+        "presenter_pose": CharacterPose.CELEBRATING.value,
         "prop_kind": ContextPropKind.MEGAPHONE_VOICE.value,
     },
 }
@@ -854,6 +867,9 @@ def _normalize_canvas(
         "layout_mode": _safe_layout_mode(
             data.get("layout_mode") or defaults["layout_mode"]
         ),
+        "motion_beat": _safe_motion_beat(
+            data.get("motion_beat") or defaults["motion_beat"]
+        ),
         "chapter_kicker": chapter_kicker,
         "chapter_title": chapter_title,
         "highlight_words": highlights,
@@ -891,7 +907,7 @@ def _normalize_scene(
     if not headline:
         headline = _fallback_headline(narration, meta_title)
     subheadline = _as_str(data.get("subheadline"))[:120]
-    duration = max(90, _as_int(data.get("duration_in_frames"), 300))
+    duration = max(45, _as_int(data.get("duration_in_frames"), 180))
 
     scene_id = _as_str(data.get("id")) or f"scene_{index:02d}"
     if not re.fullmatch(r"scene_[0-9]{2}", scene_id):
@@ -1174,7 +1190,7 @@ def normalize_bundle(raw: Mapping[str, Any]) -> ProductionBundle:
     render_defaults = RenderConfig().model_dump(mode="json")
     render_defaults.update(
         {
-            "fps": 60,
+            "fps": FPS,
             "width": 1080,
             "height": 1920,
             "codec": "h264",

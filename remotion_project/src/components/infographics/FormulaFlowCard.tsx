@@ -3,7 +3,11 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
 import {getIcon} from '../../config/icons';
-import {springIn} from '../../utils/animation';
+import {
+  lineDrawProgress,
+  springIn,
+  wordRevealDelay,
+} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -26,13 +30,14 @@ export const FormulaFlowCard = ({scene, compact = false}: CardProps) => {
           tone: 'positive' as const,
         }));
 
-  const cardEnter = springIn(frame, fps, 2, 20);
+  const cardEnter = springIn(frame, fps, 1, 18);
   const resultTone = columnToneStyle(formula.result_tone || 'positive');
   const resultDelay = Math.min(
-    Math.max(30, Math.floor(scene.duration_in_frames * 0.55)),
-    scene.duration_in_frames - 24,
+    Math.max(16, Math.floor(scene.duration_in_frames * 0.40)),
+    Math.max(16, scene.duration_in_frames - 16),
   );
-  const resultEnter = springIn(frame, fps, resultDelay, 18);
+  const resultEnter = springIn(frame, fps, resultDelay, 16);
+  const arrowDraw = lineDrawProgress(frame, fps, Math.max(4, resultDelay - 6));
 
   return (
     <div
@@ -59,7 +64,10 @@ export const FormulaFlowCard = ({scene, compact = false}: CardProps) => {
         }}
       >
         {steps.slice(0, 3).map((step, idx) => {
-          const stepEnter = springIn(frame, fps, 6 + idx * 14, 18);
+          const visibleSteps = steps.slice(0, 3);
+          const stepDelay = wordRevealDelay(scene, idx, visibleSteps.length, 3);
+          const stepEnter = springIn(frame, fps, stepDelay, 16);
+          const connectorDraw = lineDrawProgress(frame, fps, stepDelay + 4);
           const tone = columnToneStyle(step.tone);
           const Icon = getIcon(step.icon);
           return (
@@ -137,21 +145,44 @@ export const FormulaFlowCard = ({scene, compact = false}: CardProps) => {
                 <div
                   style={{
                     alignSelf: 'center',
-                    width: 34,
-                    height: 34,
-                    borderRadius: '50%',
-                    backgroundColor: EDITORIAL.gold,
-                    border: `2.5px solid ${EDITORIAL.ink}`,
-                    color: EDITORIAL.ink,
-                    fontSize: 22,
-                    fontWeight: 900,
                     display: 'flex',
+                    flexDirection: 'column',
                     alignItems: 'center',
-                    justifyContent: 'center',
+                    gap: 3,
                     flexShrink: 0,
                   }}
                 >
-                  +
+                  <div
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: '50%',
+                      backgroundColor: EDITORIAL.gold,
+                      border: `2.5px solid ${EDITORIAL.ink}`,
+                      color: EDITORIAL.ink,
+                      fontSize: 22,
+                      fontWeight: 900,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transform: `scale(${0.6 + 0.4 * connectorDraw})`,
+                      opacity: connectorDraw,
+                    }}
+                  >
+                    +
+                  </div>
+                  <svg width="24" height="10" viewBox="0 0 24 10">
+                    <path
+                      d="M2 5 H18 M14 1 L20 5 L14 9"
+                      fill="none"
+                      stroke={EDITORIAL.ink}
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray={32}
+                      strokeDashoffset={32 * (1 - connectorDraw)}
+                    />
+                  </svg>
                 </div>
               ) : null}
             </Fragment>
@@ -170,16 +201,18 @@ export const FormulaFlowCard = ({scene, compact = false}: CardProps) => {
           transform: `translateY(${(1 - resultEnter) * 14}px)`,
         }}
       >
-        <div
-          style={{
-            color: EDITORIAL.ink,
-            fontSize: 24,
-            fontWeight: 900,
-            lineHeight: 1,
-          }}
-        >
-          ↓
-        </div>
+        <svg width="28" height="28" viewBox="0 0 28 28">
+          <path
+            d="M14 2 V22 M7 16 L14 23 L21 16"
+            fill="none"
+            stroke={EDITORIAL.ink}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray={44}
+            strokeDashoffset={44 * (1 - arrowDraw)}
+          />
+        </svg>
         <div
           style={{
             width: '100%',

@@ -8,7 +8,7 @@ Design rules
    timeline. It is the only contract consumed by Remotion.
 3. JSON is snake_case end-to-end. TypeScript mirrors these names 1:1, so there
    is no mapping layer that can silently drift.
-4. Frame values are integers at 60 FPS. Word timestamps inside a scene are
+4. Frame values are integers at 30 FPS. Word timestamps inside a scene are
    relative to that scene's first frame.
 """
 
@@ -36,14 +36,14 @@ logger = logging.getLogger(__name__)
 # Production constants
 # =============================================================================
 
-FPS = 60
+FPS = 30
 WIDTH = 1080
 HEIGHT = 1920
 
 MIN_DURATION_SECONDS = 110
 MAX_DURATION_SECONDS = 120
-MIN_TOTAL_FRAMES = MIN_DURATION_SECONDS * FPS  # 6_600
-MAX_TOTAL_FRAMES = MAX_DURATION_SECONDS * FPS  # 7_200
+MIN_TOTAL_FRAMES = MIN_DURATION_SECONDS * FPS  # 3_300
+MAX_TOTAL_FRAMES = MAX_DURATION_SECONDS * FPS  # 3_600
 
 MIN_SCENES = 15
 MAX_SCENES = 18
@@ -54,14 +54,14 @@ TARGET_WORDS = 248
 # Each scene holds its narration plus a short silent tail. The same duration is
 # used as the gap between scene WAVs, so every scene's audio starts exactly when
 # its visuals start. Changing one without the other breaks karaoke sync.
-SCENE_TAIL_FRAMES = 12
+SCENE_TAIL_FRAMES = 6
 SCENE_GAP_MS = round(SCENE_TAIL_FRAMES * 1000 / FPS)  # 200 ms
 
 # A voiceover WAV contains (n-1) scene gaps, while the video contains n scene
 # tails. The extra final tail means the WAV must end one tail before the hard
 # 120s ceiling, otherwise the builder would have to steal tail frames from
 # earlier scenes and drift out of sync.
-MAX_VOICEOVER_FRAMES = MAX_TOTAL_FRAMES - SCENE_TAIL_FRAMES  # 7_188
+MAX_VOICEOVER_FRAMES = MAX_TOTAL_FRAMES - SCENE_TAIL_FRAMES  # 3_594
 
 SCHEMA_VERSION = "2.0.0"
 PIPELINE_VERSION = "2.0.0"
@@ -121,27 +121,44 @@ class InfographicCardKind(str, Enum):
     QUIZ_CTA = "quiz_cta"
 
 
-class LayoutMode(str, Enum):
-    """Story-driven dynamic composition modes for the 2D editorial stage."""
+class SceneLayoutKind(str, Enum):
+    """Story-driven dynamic composition layouts for 2D editorial scenes."""
 
-    HERO_STAGE = "hero_stage"
-    SPLIT_EDITORIAL = "split_editorial"
-    INFOGRAPHIC_FOCUS = "infographic_focus"
-    PRESENTER_SPOTLIGHT = "presenter_spotlight"
-    STORY_PANEL = "story_panel"
-    QUIZ_STAGE = "quiz_stage"
+    HERO_ILLUSTRATION = "hero_illustration"
+    CHARACTER_REACTION = "character_reaction"
+    PROGRESSIVE_DIAGRAM = "progressive_diagram"
+    SPLIT_COMPARISON = "split_comparison"
+    STAT_SPOTLIGHT = "stat_spotlight"
+    INTERACTIVE_CTA = "interactive_cta"
 
 
-class PresenterPose(str, Enum):
-    """Expressive 2D vector presenter poses."""
+LayoutMode = SceneLayoutKind
+
+
+class MotionBeat(str, Enum):
+    """Primary 2D vector motion emphasis for a scene."""
+
+    ENTER_REVEAL = "enter_reveal"
+    HIGHLIGHT_SWEEP = "highlight_sweep"
+    STEP_STAGGER = "step_stagger"
+    STAMP_SLAM = "stamp_slam"
+    COUNT_UP = "count_up"
+    LINE_DRAW = "line_draw"
+
+
+class CharacterPose(str, Enum):
+    """Modular 2D editorial vector character poses."""
 
     NONE = "none"
     NEUTRAL = "neutral"
-    CONFIDENT = "confident"
-    PANICKED = "panicked"
-    SHOWING_PROOF = "showing_proof"
     EXPLAINING = "explaining"
+    SURPRISED = "surprised"
+    CONFIDENT = "confident"
+    POINTING = "pointing"
     CELEBRATING = "celebrating"
+
+
+PresenterPose = CharacterPose
 
 
 class ContextPropMood(str, Enum):
@@ -535,41 +552,69 @@ _MOTIF_ALIASES = {
     "spark": "burst",
 }
 
-_PRESENTER_POSE_ALIASES = {
+_CHARACTER_POSE_ALIASES = {
     "none": "none",
     "idle": "neutral",
     "standing": "neutral",
-    "point": "explaining",
-    "pointing": "explaining",
+    "think": "neutral",
+    "thinking": "neutral",
     "explain": "explaining",
+    "surprised": "surprised",
+    "panicked": "surprised",
+    "panic": "surprised",
+    "shocked": "surprised",
+    "worried": "surprised",
     "present": "confident",
     "presenting": "confident",
     "happy": "confident",
-    "think": "neutral",
-    "thinking": "neutral",
-    "panic": "panicked",
-    "shocked": "panicked",
-    "worried": "panicked",
-    "proof": "showing_proof",
-    "phone": "showing_proof",
-    "card": "showing_proof",
+    "point": "pointing",
+    "pointing": "pointing",
+    "showing_proof": "pointing",
+    "proof": "pointing",
+    "phone": "pointing",
+    "card": "pointing",
     "wave": "celebrating",
     "waving": "celebrating",
     "celebrate": "celebrating",
     "cta": "celebrating",
 }
 
-_LAYOUT_MODE_ALIASES = {
-    "hero": "hero_stage",
-    "split": "split_editorial",
-    "four_zone": "split_editorial",
-    "infographic": "infographic_focus",
-    "card_focus": "infographic_focus",
-    "presenter": "presenter_spotlight",
-    "panel": "story_panel",
-    "comic": "story_panel",
-    "quiz": "quiz_stage",
-    "cta": "quiz_stage",
+_SCENE_LAYOUT_ALIASES = {
+    "hero": "hero_illustration",
+    "hero_stage": "hero_illustration",
+    "story_panel": "hero_illustration",
+    "character": "character_reaction",
+    "presenter": "character_reaction",
+    "presenter_spotlight": "character_reaction",
+    "diagram": "progressive_diagram",
+    "progressive": "progressive_diagram",
+    "split_editorial": "progressive_diagram",
+    "infographic": "progressive_diagram",
+    "infographic_focus": "progressive_diagram",
+    "card_focus": "progressive_diagram",
+    "compare": "split_comparison",
+    "split": "split_comparison",
+    "split_compare": "split_comparison",
+    "stat": "stat_spotlight",
+    "data": "stat_spotlight",
+    "quiz": "interactive_cta",
+    "quiz_stage": "interactive_cta",
+    "cta": "interactive_cta",
+}
+
+_MOTION_BEAT_ALIASES = {
+    "reveal": "enter_reveal",
+    "enter": "enter_reveal",
+    "highlight": "highlight_sweep",
+    "sweep": "highlight_sweep",
+    "stagger": "step_stagger",
+    "steps": "step_stagger",
+    "stamp": "stamp_slam",
+    "slam": "stamp_slam",
+    "count": "count_up",
+    "counter": "count_up",
+    "draw": "line_draw",
+    "line": "line_draw",
 }
 
 _CARD_KIND_ALIASES = {
@@ -744,21 +789,36 @@ def coerce_motif(value: object) -> Motif:
     return _coerce_enum(value, Motif, Motif.DOTS, _MOTIF_ALIASES)
 
 
-def coerce_presenter_pose(value: object) -> PresenterPose:
+def coerce_presenter_pose(value: object) -> CharacterPose:
     return _coerce_enum(
         value,
-        PresenterPose,
-        PresenterPose.NEUTRAL,
-        _PRESENTER_POSE_ALIASES,
+        CharacterPose,
+        CharacterPose.NEUTRAL,
+        _CHARACTER_POSE_ALIASES,
     )
 
 
-def coerce_layout_mode(value: object) -> LayoutMode:
+coerce_character_pose = coerce_presenter_pose
+
+
+def coerce_layout_mode(value: object) -> SceneLayoutKind:
     return _coerce_enum(
         value,
-        LayoutMode,
-        LayoutMode.SPLIT_EDITORIAL,
-        _LAYOUT_MODE_ALIASES,
+        SceneLayoutKind,
+        SceneLayoutKind.PROGRESSIVE_DIAGRAM,
+        _SCENE_LAYOUT_ALIASES,
+    )
+
+
+coerce_scene_layout = coerce_layout_mode
+
+
+def coerce_motion_beat(value: object) -> MotionBeat:
+    return _coerce_enum(
+        value,
+        MotionBeat,
+        MotionBeat.ENTER_REVEAL,
+        _MOTION_BEAT_ALIASES,
     )
 
 
@@ -1478,13 +1538,14 @@ class SceneVisual(AIContract):
     accent_color: HexColor = "#F4B844"
 
     # Dynamic story-driven 2D editorial composition
-    layout_mode: LayoutMode = LayoutMode.SPLIT_EDITORIAL
+    layout_mode: SceneLayoutKind = SceneLayoutKind.PROGRESSIVE_DIAGRAM
+    motion_beat: MotionBeat = MotionBeat.ENTER_REVEAL
     card_kind: InfographicCardKind = InfographicCardKind.STAT_CALLOUT
     canvas_tone: CanvasTone = CanvasTone.PAPER
     chapter_kicker: str = Field(default="", max_length=32)
     chapter_title: str = Field(default="", max_length=60)
     highlight_words: list[str] = Field(default_factory=list, max_length=4)
-    presenter_pose: PresenterPose = PresenterPose.NEUTRAL
+    presenter_pose: CharacterPose = CharacterPose.NEUTRAL
     speech_bubble: str = Field(default="", max_length=42)
     motif: Motif = Motif.DOTS
     prop_mood: ContextPropMood = ContextPropMood.NORMAL
@@ -1531,8 +1592,13 @@ class SceneVisual(AIContract):
 
     @field_validator("layout_mode", mode="before")
     @classmethod
-    def normalize_layout_mode(cls, value: object) -> LayoutMode:
+    def normalize_layout_mode(cls, value: object) -> SceneLayoutKind:
         return coerce_layout_mode(value)
+
+    @field_validator("motion_beat", mode="before")
+    @classmethod
+    def normalize_motion_beat(cls, value: object) -> MotionBeat:
+        return coerce_motion_beat(value)
 
     @field_validator("card_kind", mode="before")
     @classmethod
@@ -1546,7 +1612,7 @@ class SceneVisual(AIContract):
 
     @field_validator("presenter_pose", mode="before")
     @classmethod
-    def normalize_presenter_pose(cls, value: object) -> PresenterPose:
+    def normalize_presenter_pose(cls, value: object) -> CharacterPose:
         return coerce_presenter_pose(value)
 
     @field_validator("motif", mode="before")
@@ -1872,16 +1938,19 @@ class StatBlock(FinalContract):
     bars: list[StatBar] = Field(default_factory=list, max_length=5)
 
 
-class ComparisonSide(FinalContract):
+class ComparisonColumn(FinalContract):
     label: str = Field(default="", max_length=40)
     title: str = Field(default="", max_length=80)
     tone: ColumnTone = ColumnTone.NEUTRAL
     points: list[str] = Field(default_factory=list, max_length=4)
 
 
+ComparisonSide = ComparisonColumn
+
+
 class ComparisonBlock(FinalContract):
-    left: ComparisonSide = Field(default_factory=ComparisonSide)
-    right: ComparisonSide = Field(default_factory=ComparisonSide)
+    left: ComparisonColumn = Field(default_factory=ComparisonColumn)
+    right: ComparisonColumn = Field(default_factory=ComparisonColumn)
     verdict: str = Field(default="", max_length=160)
 
 
@@ -1995,7 +2064,7 @@ class VectorLayer(FinalContract):
     rotation: float = Field(default=0.0, ge=-180.0, le=180.0)
 
 
-class ContextProp(FinalContract):
+class VectorIllustrationSpec(FinalContract):
     """A concrete 2D editorial vector prop resolved for one scene."""
 
     object_id: str = Field(default="", max_length=40)
@@ -2008,19 +2077,23 @@ class ContextProp(FinalContract):
     layers: list[VectorLayer] = Field(default_factory=list, max_length=18)
 
 
+ContextProp = VectorIllustrationSpec
+
+
 class SceneCanvas(FinalContract):
     """Dynamic 2D editorial stage metadata for one scene."""
 
     tone: CanvasTone = CanvasTone.PAPER
-    layout_mode: LayoutMode = LayoutMode.SPLIT_EDITORIAL
+    layout_mode: SceneLayoutKind = SceneLayoutKind.PROGRESSIVE_DIAGRAM
+    motion_beat: MotionBeat = MotionBeat.ENTER_REVEAL
     chapter_kicker: str = Field(default="", max_length=32)
     chapter_title: str = Field(default="", max_length=60)
     highlight_words: list[str] = Field(default_factory=list, max_length=4)
-    presenter_pose: PresenterPose = PresenterPose.NEUTRAL
+    presenter_pose: CharacterPose = CharacterPose.NEUTRAL
     speech_bubble: str = Field(default="", max_length=42)
     motif: Motif = Motif.DOTS
     source_note: str = Field(default="", max_length=120)
-    props: list[ContextProp] = Field(default_factory=list, max_length=2)
+    props: list[VectorIllustrationSpec] = Field(default_factory=list, max_length=2)
 
 
 class Scene(FinalContract):
@@ -2028,7 +2101,7 @@ class Scene(FinalContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     scene_template: SceneTemplate
     start_frame: int = Field(ge=0)
-    duration_in_frames: int = Field(ge=90)
+    duration_in_frames: int = Field(ge=45)
     narration: str = Field(min_length=1)
     headline: str = Field(default="", max_length=80)
     subheadline: str = Field(default="", max_length=120)
@@ -2098,7 +2171,7 @@ class AudioConfig(FinalContract):
 
 class RenderConfig(FinalContract):
     composition_id: str = Field(default=COMPOSITION_ID, max_length=60)
-    fps: Literal[60] = 60
+    fps: Literal[30] = 30
     width: Literal[1080] = 1080
     height: Literal[1920] = 1920
     codec: Literal["h264"] = "h264"
@@ -2112,7 +2185,7 @@ class BundleMeta(FinalContract):
     title: str = Field(min_length=8, max_length=100)
     slug: Slug
     language: Literal["id-ID"] = "id-ID"
-    fps: Literal[60] = 60
+    fps: Literal[30] = 30
     width: Literal[1080] = 1080
     height: Literal[1920] = 1920
     total_duration_in_frames: int = Field(

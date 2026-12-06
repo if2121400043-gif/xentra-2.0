@@ -2,7 +2,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
 import {getIcon} from '../../config/icons';
-import {springIn} from '../../utils/animation';
+import {springIn, wordRevealDelay} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
 interface CardProps {
@@ -35,7 +35,9 @@ export const IconColumnsCard = ({scene, compact = false}: CardProps) => {
       }}
     >
       {cols.slice(0, 3).map((col, idx) => {
-        const enter = springIn(frame, fps, 4 + idx * 12, 18);
+        const visibleCols = cols.slice(0, 3);
+        const colDelay = wordRevealDelay(scene, idx, visibleCols.length, 2);
+        const enter = springIn(frame, fps, colDelay, 16);
         const tone = columnToneStyle(col.tone);
         const Icon = getIcon(col.icon);
         return (

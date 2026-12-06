@@ -12,9 +12,9 @@ from xentra.utils.frames import (
 
 
 def test_frame_conversions_round_trip() -> None:
-    assert ms_to_frames(1000) == 60
-    assert frames_to_ms(60) == 1000
-    assert ms_to_frames(16) == 1
+    assert ms_to_frames(1000) == 30
+    assert frames_to_ms(30) == 1000
+    assert ms_to_frames(33) == 1
 
 
 def test_distribute_evenly_preserves_total() -> None:
@@ -24,9 +24,9 @@ def test_distribute_evenly_preserves_total() -> None:
 
 
 def test_fit_durations_keeps_target() -> None:
-    fitted = fit_durations([412] * 15 + [420], 6600)
-    assert sum(fitted) == 6600
-    assert fitted == [412] * 15 + [420]
+    fitted = fit_durations([206] * 15 + [210], 3300)
+    assert sum(fitted) == 3300
+    assert fitted == [206] * 15 + [210]
 
 
 def test_concat_wavs_adds_gap(tmp_path: Path) -> None:

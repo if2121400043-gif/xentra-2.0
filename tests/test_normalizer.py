@@ -49,30 +49,30 @@ def test_normalizer_repairs_invalid_visual_values(dummy_bundle_raw: dict) -> Non
     assert repaired.canvas.tone.value == "paper"
     assert repaired.canvas.motif.value == "dots"
     assert repaired.canvas.presenter_pose.value == "neutral"
-    assert repaired.canvas.layout_mode.value == "split_editorial"
+    assert repaired.canvas.layout_mode.value == "progressive_diagram"
     assert repaired.accent_color.startswith("#")
-    assert repaired.duration_in_frames >= 90
+    assert repaired.duration_in_frames >= 45
 
 
 def test_normalizer_stretches_short_timeline(dummy_bundle_raw: dict) -> None:
     raw = copy.deepcopy(dummy_bundle_raw)
     for scene in raw["scenes"]:
-        scene["duration_in_frames"] = 100
+        scene["duration_in_frames"] = 60
 
     bundle = normalize_bundle(raw)
-    assert bundle.meta.total_duration_in_frames == 6600
-    assert bundle.scenes[-1].duration_in_frames > 100
+    assert bundle.meta.total_duration_in_frames == 3300
+    assert bundle.scenes[-1].duration_in_frames > 60
     assert bundle.scenes[-1].words[-1].end_frame <= bundle.scenes[-1].duration_in_frames
 
 
 def test_normalizer_shrinks_long_timeline(dummy_bundle_raw: dict) -> None:
     raw = copy.deepcopy(dummy_bundle_raw)
     for scene in raw["scenes"]:
-        scene["duration_in_frames"] = 800
+        scene["duration_in_frames"] = 400
 
     bundle = normalize_bundle(raw)
-    assert bundle.meta.total_duration_in_frames == 7200
-    assert all(scene.duration_in_frames >= 90 for scene in bundle.scenes)
+    assert bundle.meta.total_duration_in_frames == 3600
+    assert all(scene.duration_in_frames >= 45 for scene in bundle.scenes)
 
 
 def test_normalizer_clamps_word_timestamps(dummy_bundle_raw: dict) -> None:

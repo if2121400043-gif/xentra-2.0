@@ -39,8 +39,8 @@ TEMPLATES = [
     "process_flow",
     "discussion_cta",
 ]
-DURATIONS = [412] * 15 + [420]
-assert sum(DURATIONS) == 6600
+DURATIONS = [206] * 15 + [210]
+assert sum(DURATIONS) == 3300
 
 ICONS = [
     "Moon",
@@ -87,37 +87,37 @@ def _prop(
 
 CANVAS_BY_INDEX = [
     # 1: hook_kinetic
-    ("hero_stage", "stat_callout", "explaining", "Cek faktanya!", _prop("bed_night", "Waktu Tidur", "bed_night", "normal", 1.05)),
+    ("hero_illustration", "stat_callout", "highlight_sweep", "explaining", "Cek faktanya!", _prop("bed_night", "Waktu Tidur", "bed_night", "normal", 1.05)),
     # 2: hero_spotlight
-    ("story_panel", "icon_columns", "confident", "Tiga pilar", _prop("brain_sleep", "Otak Segar", "brain_sleep", "success")),
+    ("stat_spotlight", "icon_columns", "step_stagger", "confident", "Tiga pilar", _prop("brain_sleep", "Otak Segar", "brain_sleep", "success")),
     # 3: data_counter
-    ("split_editorial", "stat_callout", "showing_proof", "Ini datanya", _prop("chart_trend", "Skor Fokus", "chart_trend", "normal")),
+    ("split_comparison", "stat_callout", "count_up", "pointing", "Ini datanya", _prop("chart_trend", "Skor Fokus", "chart_trend", "normal")),
     # 4: split_compare
-    ("infographic_focus", "two_column_compare", "none", "", _prop("scale_balance", "Kualitas Tidur", "scale_balance", "normal")),
+    ("progressive_diagram", "two_column_compare", "step_stagger", "none", "", _prop("scale_balance", "Kualitas Tidur", "scale_balance", "normal")),
     # 5: process_flow
-    ("infographic_focus", "formula_flow", "explaining", "", _prop("clock_timer", "Ritme Harian", "clock_timer", "success")),
+    ("progressive_diagram", "formula_flow", "line_draw", "explaining", "", _prop("clock_timer", "Ritme Harian", "clock_timer", "success")),
     # 6: callout_quote
-    ("presenter_spotlight", "receipt_stamp", "panicked", "Wajib catat!", _prop("brain_sleep", "Bebas Lelah", "brain_sleep", "alert")),
+    ("character_reaction", "receipt_stamp", "stamp_slam", "surprised", "Wajib catat!", _prop("brain_sleep", "Bebas Lelah", "brain_sleep", "alert")),
     # 7: hero_spotlight
-    ("story_panel", "icon_columns", "confident", "", _prop("heart_pulse", "Detak Stabil", "heart_pulse", "success")),
+    ("stat_spotlight", "icon_columns", "step_stagger", "confident", "", _prop("heart_pulse", "Detak Stabil", "heart_pulse", "success")),
     # 8: data_counter (number_grid showcase)
-    ("split_editorial", "number_grid", "showing_proof", "28 hari!", _prop("clock_timer", "Siklus Rutin", "clock_timer", "success")),
+    ("split_comparison", "number_grid", "count_up", "pointing", "28 hari!", _prop("clock_timer", "Siklus Rutin", "clock_timer", "success")),
     # 9: split_compare
-    ("infographic_focus", "two_column_compare", "none", "", _prop("smartphone_chat", "Paparan Layar", "smartphone_chat", "alert")),
+    ("progressive_diagram", "two_column_compare", "step_stagger", "none", "", _prop("smartphone_chat", "Paparan Layar", "smartphone_chat", "alert")),
     # 10: process_flow
-    ("split_editorial", "formula_flow", "explaining", "", _prop("bed_night", "Kamar Gelap", "bed_night", "normal")),
+    ("split_comparison", "formula_flow", "line_draw", "explaining", "", _prop("bed_night", "Kamar Gelap", "bed_night", "normal")),
     # 11: callout_quote
-    ("presenter_spotlight", "receipt_stamp", "panicked", "Jangan sepele!", _prop("warning_alert", "Utang Tidur", "warning_alert", "alert")),
+    ("character_reaction", "receipt_stamp", "stamp_slam", "surprised", "Jangan sepele!", _prop("warning_alert", "Utang Tidur", "warning_alert", "alert")),
     # 12: hero_spotlight
-    ("story_panel", "icon_columns", "confident", "", _prop("sun_solar", "Cahaya Pagi", "sun_solar", "success")),
+    ("stat_spotlight", "icon_columns", "step_stagger", "confident", "", _prop("sun_solar", "Cahaya Pagi", "sun_solar", "success")),
     # 13: data_counter
-    ("split_editorial", "stat_callout", "showing_proof", "", _prop("battery_energy", "Energi Otak", "battery_energy", "success")),
+    ("split_comparison", "stat_callout", "count_up", "pointing", "", _prop("battery_energy", "Energi Otak", "battery_energy", "success")),
     # 14: split_compare
-    ("infographic_focus", "two_column_compare", "none", "", _prop("coffee_cup", "Waktu Kafein", "coffee_cup", "normal")),
+    ("progressive_diagram", "two_column_compare", "step_stagger", "none", "", _prop("coffee_cup", "Waktu Kafein", "coffee_cup", "normal")),
     # 15: process_flow
-    ("infographic_focus", "formula_flow", "explaining", "", _prop("clock_timer", "Jam Konsisten", "clock_timer", "success")),
+    ("progressive_diagram", "formula_flow", "line_draw", "explaining", "", _prop("clock_timer", "Jam Konsisten", "clock_timer", "success")),
     # 16: discussion_cta
-    ("quiz_stage", "quiz_cta", "celebrating", "Pilih jawabanmu!", _prop("megaphone_voice", "Diskusi", "megaphone_voice", "success")),
+    ("interactive_cta", "quiz_cta", "enter_reveal", "celebrating", "Pilih jawabanmu!", _prop("megaphone_voice", "Diskusi", "megaphone_voice", "success")),
 ]
 
 CHAPTERS = [
@@ -171,7 +171,7 @@ def build_raw_bundle() -> dict[str, Any]:
         else:
             headline = f"Fakta Tidur {index:02d}"
 
-        layout_mode, card_kind, pose, bubble, prop = CANVAS_BY_INDEX[index - 1]
+        layout_mode, card_kind, motion_beat, pose, bubble, prop = CANVAS_BY_INDEX[index - 1]
         chapter_kicker, chapter_title = _chapter_for(index)
 
         scene: dict[str, Any] = {
@@ -273,6 +273,7 @@ def build_raw_bundle() -> dict[str, Any]:
             "canvas": {
                 "tone": TONES[index % len(TONES)],
                 "layout_mode": layout_mode,
+                "motion_beat": motion_beat,
                 "chapter_kicker": chapter_kicker,
                 "chapter_title": chapter_title,
                 "highlight_words": (
@@ -386,7 +387,7 @@ def build_raw_bundle() -> dict[str, Any]:
         },
         "render": {
             "composition_id": "XentraShort",
-            "fps": 60,
+            "fps": FPS,
             "width": 1080,
             "height": 1920,
             "codec": "h264",
