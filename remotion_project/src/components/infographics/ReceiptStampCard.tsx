@@ -71,7 +71,7 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
           border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
           borderBottom: 'none',
           borderRadius: '20px 20px 0 0',
-          padding: compact ? '20px 24px 16px' : '26px 30px 20px',
+          padding: compact ? '20px 24px 32px' : '26px 30px 36px',
           boxShadow: '4px 0px 0px #1E242B',
         }}
       >
@@ -166,10 +166,12 @@ export const ReceiptStampCard = ({scene, compact = false}: CardProps) => {
             style={{
               marginTop: 14,
               paddingTop: 12,
+              paddingRight: 175,
               borderTop: `3px solid ${EDITORIAL.ink}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              gap: 12,
             }}
           >
             <span

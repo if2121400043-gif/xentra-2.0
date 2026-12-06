@@ -156,6 +156,12 @@ class Pipeline:
             prompts.script_input(brief, research),
             ScriptDraft,
         )
+        script = self._ensure_script_words(
+            run_dir,
+            script,
+            stage="pre_factcheck",
+            research=research,
+        )
         factcheck = self._role(
             run_dir,
             "factchecker",
@@ -165,7 +171,10 @@ class Pipeline:
 
         script = self._resolve_factcheck(run_dir, script, research, factcheck)
         script = self._ensure_script_words(
-            run_dir, script, stage="post_factcheck"
+            run_dir,
+            script,
+            stage="post_factcheck",
+            research=research,
         )
         voice = self._role(
             run_dir,
@@ -226,12 +235,16 @@ class Pipeline:
                     current_script,
                     feedback,
                     current_seconds=duration,
+                    research=research,
                 ),
                 ScriptDraft,
                 artifact_name=f"script_revision_{attempt}",
             )
             current_script = self._ensure_script_words(
-                run_dir, current_script, stage=f"duration_{attempt}"
+                run_dir,
+                current_script,
+                stage=f"duration_{attempt}",
+                research=research,
             )
             current_voice = self._role(
                 run_dir,
@@ -366,6 +379,7 @@ class Pipeline:
                     current_script,
                     stage="post_factcheck",
                     deterministic=True,
+                    research=research,
                 )
 
             repair = apply_factcheck_corrections(current_script, current_report)
@@ -409,6 +423,7 @@ class Pipeline:
                 current_script,
                 stage="post_factcheck",
                 deterministic=True,
+                research=research,
             )
 
         # A true claim that only lacks nuance or an exact number should not
@@ -426,6 +441,7 @@ class Pipeline:
                 current_script,
                 stage="post_factcheck",
                 deterministic=True,
+                research=research,
             )
 
         blockers = current_report.blocking_items
@@ -458,6 +474,7 @@ class Pipeline:
         *,
         stage: str,
         deterministic: bool = False,
+        research: ResearchDossier | None = None,
     ) -> ScriptDraft:
         """Keep the draft inside 280-310 words before spending TTS quota."""
         words = script_word_count(script)
@@ -465,35 +482,50 @@ class Pipeline:
             return script
 
         if words < MIN_WORDS:
-            if deterministic:
-                raise PipelineError(
-                    f"script {stage} has {words} words, below {MIN_WORDS} "
-                    "minimum without generic filler padding"
-                )
             current = script
             for attempt in range(1, 3):
                 words = script_word_count(current)
                 if words >= MIN_WORDS:
-                    return current
+                    break
+                needed = MIN_WORDS - words
                 feedback = (
-                    f"Naskah saat ini {words} kata, kurang dari batas minimal "
-                    f"{MIN_WORDS} kata. Tambahkan sekitar {MIN_WORDS - words} "
-                    "kata berisi detail teknis atau contoh nyata yang sudah ada "
-                    "di riset (tanpa kalimat pengisi generik). Pertahankan "
-                    "jumlah adegan dan pertanyaan penutup."
+                    f"Naskah saat ini baru {words} kata, masih kurang {needed} kata "
+                    f"dari rentang wajib {MIN_WORDS}-{MAX_WORDS} kata. "
+                    "Perluas narasi di adegan tengah dengan detail faktual, angka, "
+                    "atau penjelasan sebab-akibat yang diambil langsung dari "
+                    "research_facts (DILARANG memakai kalimat pengisi klise atau "
+                    "fakta di luar riset). Pertahankan jumlah adegan, hook di "
+                    "adegan 1, dan pertanyaan penutup."
                 )
                 current = self._role(
                     run_dir,
                     "scriptwriter",
-                    prompts.script_revision_input(current, feedback),
+                    prompts.script_revision_input(
+                        current, feedback, research=research
+                    ),
                     ScriptDraft,
                     artifact_name=f"script_expand_{stage}_{attempt}",
                 )
             final_words = script_word_count(current)
-            if MIN_WORDS <= final_words <= MAX_WORDS:
-                return current
             if final_words > MAX_WORDS:
-                return fit_script_word_count(current)
+                current = fit_script_word_count(current)
+                final_words = script_word_count(current)
+            if MIN_WORDS <= final_words <= MAX_WORDS:
+                if stage == "post_factcheck" and research is not None:
+                    check = self._role(
+                        run_dir,
+                        "factchecker",
+                        prompts.factcheck_input(current, research),
+                        FactCheckReport,
+                        artifact_name=f"factcheck_post_expand_{stage}",
+                    )
+                    if not self._factcheck_passed(check):
+                        current = apply_factcheck_corrections(
+                            current, check
+                        ).script
+                        if script_word_count(current) > MAX_WORDS:
+                            current = fit_script_word_count(current)
+                return current
             raise PipelineError(
                 f"script {stage} stayed below {MIN_WORDS} words after "
                 f"expansion; got {final_words}"

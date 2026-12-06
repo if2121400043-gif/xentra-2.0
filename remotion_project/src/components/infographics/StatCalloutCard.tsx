@@ -1,6 +1,7 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {columnToneStyle, EDITORIAL} from '../../config/editorial';
+import {getIcon} from '../../config/icons';
 import {springIn} from '../../utils/animation';
 import type {Scene} from '../../types/production';
 
@@ -15,7 +16,68 @@ export const StatCalloutCard = ({scene, compact = false}: CardProps) => {
   const enter = springIn(frame, fps, 2, 22);
   const stat = scene.stat;
   const tone = columnToneStyle(stat.tone || 'neutral');
-  const rawValue = stat.value || '—';
+  const rawValue = stat.value?.trim() || '';
+  const Icon = getIcon(scene.icon);
+
+  if (!rawValue && stat.bars.length === 0) {
+    return (
+      <div
+        style={{
+          width: '100%',
+          backgroundColor: EDITORIAL.cardCream,
+          border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
+          borderRadius: 22,
+          padding: compact ? '16px 20px' : '22px 26px',
+          boxShadow: EDITORIAL.hardShadow,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 14,
+          opacity: enter,
+          transform: `translateY(${(1 - enter) * 20}px)`,
+        }}
+      >
+        <div
+          style={{
+            width: 52,
+            height: 52,
+            borderRadius: 14,
+            backgroundColor: EDITORIAL.gold,
+            border: `3px solid ${EDITORIAL.ink}`,
+            boxShadow: EDITORIAL.hardShadowSm,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
+        >
+          <Icon size={28} color={EDITORIAL.ink} strokeWidth={2.5} />
+        </div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 3}}>
+          <span
+            style={{
+              color: EDITORIAL.mutedInk,
+              fontSize: 13,
+              fontWeight: 800,
+              letterSpacing: 1.8,
+              textTransform: 'uppercase',
+            }}
+          >
+            POIN KUNCI
+          </span>
+          <span
+            style={{
+              color: EDITORIAL.ink,
+              fontSize: compact ? 20 : 24,
+              fontWeight: 800,
+              lineHeight: 1.2,
+            }}
+          >
+            {scene.subheadline || scene.headline}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   // Count-up animation when value starts with an integer/decimal
   const numMatch = /^([^\d.-]*)([\d.,]+)(.*)$/.exec(rawValue.trim());

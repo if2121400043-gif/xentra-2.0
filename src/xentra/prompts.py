@@ -627,6 +627,7 @@ def script_revision_input(
     feedback: str,
     *,
     current_seconds: float | None = None,
+    research: ResearchDossier | None = None,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "previous_script": {
@@ -645,6 +646,15 @@ def script_revision_input(
         "word_count_range": [MIN_WORDS, MAX_WORDS],
         "format": format_spec(),
     }
+    if research is not None:
+        payload["research_facts"] = [
+            {
+                "claim": fact.claim,
+                "explanation": fact.explanation,
+                "source_name": fact.source_name,
+            }
+            for fact in research.facts
+        ]
     if current_seconds is not None:
         payload["current_estimated_seconds"] = round(current_seconds, 2)
     return payload
