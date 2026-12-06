@@ -110,7 +110,14 @@ def _overlap(claim_tokens: set[str], sentence: str) -> float:
     sentence_tokens = _tokens(sentence)
     if not sentence_tokens:
         return 0.0
-    return len(claim_tokens & sentence_tokens) / len(claim_tokens)
+    shared = len(claim_tokens & sentence_tokens)
+    recall_claim = shared / len(claim_tokens)
+    # If the reviewer appended commentary inside `claim`, check how much of the
+    # script sentence itself is covered by `claim` (requiring >= 3 shared tokens).
+    recall_sentence = (
+        shared / len(sentence_tokens) if shared >= 3 else 0.0
+    )
+    return max(recall_claim, recall_sentence)
 
 
 def _best_sentence(narration: str, claim: str) -> str | None:

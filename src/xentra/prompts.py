@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .fact_repair import _best_scene, _best_sentence
 from .roles import RoleSpec, load_role_sop
 from .schemas import (
     MAX_WORDS,
@@ -202,10 +203,13 @@ def factcheck_input(
                 "menuntut angka persis jika riset memberi rentang."
             ),
             "correction_format": (
-                "Untuk corrected atau needs_context, isi corrected_text dengan "
-                "satu kalimat lengkap pengganti, isi claim dengan kalimat lengkap "
-                "dari naskah, dan isi scene_index jika tahu adegannya. Urutkan "
-                "corrected_claims sejajar dengan item corrected/needs_context."
+                "Untuk corrected, needs_context, atau unsupported: isi claim HANYA "
+                "dengan kalimat persis dari naskah (DILARANG memasukkan komentar atau "
+                "kata 'Namun, riset...' ke dalam field claim; taruh penjelasan di "
+                "note), isi scene_index sesuai nomor adegannya, dan isi corrected_text "
+                "dengan satu kalimat lengkap pengganti yang didukung research. "
+                "Kalimat transisi/pertanyaan retoris umum yang tidak menyebut angka "
+                "atau peristiwa spesifik jangan ditandai unsupported."
             ),
         },
     }
@@ -684,13 +688,33 @@ def factcheck_revision_input(
         if not corrected_text and index < len(report.corrected_claims):
             corrected_text = report.corrected_claims[index]
 
+        matched_scene_index = item.scene_index
+        matched_sentence = ""
+        if (
+            matched_scene_index is not None
+            and 1 <= matched_scene_index <= len(script.scenes)
+        ):
+            matched_sentence = (
+                _best_sentence(
+                    script.scenes[matched_scene_index - 1].narration,
+                    item.claim,
+                )
+                or ""
+            )
+        if not matched_sentence:
+            found = _best_scene(script.scenes, item.claim)
+            if found is not None:
+                matched_scene_index = found[0] + 1
+                matched_sentence = found[1]
+
         must_fix.append(
             {
                 "claim": item.claim,
                 "verdict": item.verdict,
                 "required_fix": required_fix,
                 "source": item.source,
-                "scene_index": item.scene_index,
+                "scene_index": matched_scene_index,
+                "matched_sentence": matched_sentence,
                 "corrected_text": corrected_text,
             }
         )
@@ -743,15 +767,16 @@ def factcheck_revision_input(
                 word_count(scene.narration) for scene in script.scenes
             ),
             "instruction": (
-                "Wajib: (1) selesaikan setiap must_fix; (2) pertahankan jumlah "
-                "adegan dan 280-310 kata; (3) untuk needs_context, tambahkan "
-                "kualifikasi dari note atau corrected_text tanpa menghapus "
-                "adegan; (4) untuk unsupported atau corrected, ganti klaim "
-                "dengan fakta dari research_facts atau corrected_text; (5) "
-                "jangan menambahkan fakta baru di luar research_facts; (6) jika "
-                "risk_flags meminta konteks, tambahkan konteks itu juga; (7) "
-                "jika corrected_text tersedia, gunakan kalimat itu persis dan "
-                "jangan memparafrase angka."
+                "Wajib: (1) selesaikan setiap must_fix pada scene_index / "
+                "matched_sentence yang ditunjuk; (2) pertahankan jumlah adegan dan "
+                "280-310 kata; (3) untuk needs_context, tambahkan kualifikasi dari "
+                "note atau corrected_text tanpa menghapus adegan; (4) untuk "
+                "unsupported atau corrected, HAPUS matched_sentence yang bermasalah "
+                "dan ganti dengan fakta dari research_facts atau corrected_text "
+                "(jangan hanya memparafrase klaim yang ditolak); (5) jangan "
+                "menambahkan fakta baru di luar research_facts; (6) jika risk_flags "
+                "meminta konteks, tambahkan konteks itu juga; (7) jika corrected_text "
+                "tersedia, gunakan kalimat itu persis dan jangan memparafrase angka."
             ),
         },
         "format": format_spec(),

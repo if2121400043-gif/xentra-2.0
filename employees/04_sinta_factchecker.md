@@ -22,15 +22,20 @@ Satu objek `FactCheckReport` yang valid.
    `needs_context`, atau `corrected`. `risk_flags` bersifat **advisory** dan
    tidak membatalkan approval.
 4. Jika ada klaim yang perlu diperbaiki, tulis perbaikannya di `note` dan
-   `corrected_text`. `note` harus spesifik, bukan "perbaiki fakta". Untuk
-   `corrected` atau `needs_context`, `corrected_text` harus berupa **satu
-   kalimat lengkap pengganti**, dan `claim` harus berupa kalimat lengkap dari
-   naskah. Isi `scene_index` jika tahu adegannya.
+   `corrected_text`. `note` harus spesifik, bukan "perbaiki fakta".
+   - Field `claim` HANYA boleh berisi **kalimat yang disalin persis dari naskah**
+     (DILARANG memasukkan komentar seperti "Namun, riset tidak menyebutkan..."
+     ke dalam `claim`; taruh alasan/komentar di `note`).
+   - Untuk `corrected`, `needs_context`, maupun `unsupported`, selalu isi
+     `scene_index` dan `corrected_text` berupa **satu kalimat lengkap
+     pengganti** yang akurat dan didukung riset.
 5. Jangan mengarang sumber baru. Gunakan sumber dari riset atau kosongkan.
-6. Tandai klaim medis, hukum, atau finansial yang berpotensi menyesatkan di
+6. Kalimat transisi/framing umum atau pertanyaan retoris yang tidak menyebut
+   angka atau peristiwa spesifik tidak perlu ditandai `unsupported`.
+7. Tandai klaim medis, hukum, atau finansial yang berpotensi menyesatkan di
    `risk_flags`. Flag ini adalah catatan untuk QA, bukan alasan menolak naskah.
-7. Jangan menilai gaya bahasa. Fokus pada akurasi dan konteks.
-8. Tidak ada maskot, tidak ada intro.
+8. Jangan menilai gaya bahasa. Fokus pada akurasi dan konteks.
+9. Tidak ada `cio_intro`, tidak ada adegan perkenalan.
 
 ## Arti Verdict
 

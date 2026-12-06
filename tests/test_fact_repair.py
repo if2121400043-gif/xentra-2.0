@@ -148,3 +148,30 @@ def test_correction_does_not_change_word_count_drastically() -> None:
     after = sum(word_count(scene.narration) for scene in result.script.scenes)
     assert result.applied == 1
     assert after == before + 1
+
+
+def test_apply_correction_matches_even_when_claim_includes_commentary() -> None:
+    script = _script()
+    report = FactCheckReport(
+        approved=False,
+        items=[
+            FactCheckItem(
+                claim=(
+                    "Komodo adalah kadal terbesar di dunia dengan panjang tubuh "
+                    "biasanya dua sampai tiga meter dan berat mencapai tujuh puluh "
+                    "kilogram. Namun, riset yang tersedia tidak menyebutkan angka "
+                    "pasti untuk semua individu di alam liar sehingga perlu dikoreksi."
+                ),
+                verdict="unsupported",
+                corrected_text=(
+                    "Komodo merupakan kadal terbesar di dunia dengan panjang "
+                    "rata-rata dua hingga tiga meter."
+                ),
+            )
+        ],
+    )
+
+    result = apply_factcheck_corrections(script, report)
+
+    assert result.applied == 1
+    assert "panjang rata-rata dua hingga tiga meter" in result.script.scenes[2].narration
