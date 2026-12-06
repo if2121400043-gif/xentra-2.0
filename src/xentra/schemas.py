@@ -465,10 +465,13 @@ _ICON_FALLBACKS = (
 )
 
 _ICON_SYNONYMS: dict[str, IconName] = {
+    "anatomy": IconName.BRAIN,
+    "aroma": IconName.WIND,
     "baby": IconName.HEART,
     "birth": IconName.EGG,
     "bug": IconName.BUG,
     "dna": IconName.DNA,
+    "drops": IconName.DROPLETS,
     "fish": IconName.FISH,
     "footprint": IconName.FOOTPRINTS,
     "footprints": IconName.FOOTPRINTS,
@@ -484,14 +487,21 @@ _ICON_SYNONYMS: dict[str, IconName] = {
     "mountain": IconName.MOUNTAIN,
     "neuron": IconName.BRAIN,
     "neurons": IconName.BRAIN,
+    "nose": IconName.WIND,
     "office": IconName.BRIEFCASE,
     "paw": IconName.PAW_PRINT,
     "pawprint": IconName.PAW_PRINT,
     "rain": IconName.CLOUD_RAIN,
+    "raindrop": IconName.DROPLET,
     "reptile": IconName.TURTLE,
     "ruler": IconName.SCALE,
+    "scent": IconName.WIND,
+    "seedling": IconName.SPROUT,
+    "smell": IconName.WIND,
     "smile": IconName.SPARKLES,
     "snow": IconName.SNOWFLAKE,
+    "soil": IconName.MOUNTAIN,
+    "sprout": IconName.SPROUT,
     "stethoscope": IconName.STETHOSCOPE,
     "synapse": IconName.ACTIVITY,
     "team": IconName.USERS,
@@ -1175,11 +1185,37 @@ class StatBarDraft(AIContract):
     value: float = Field(ge=0.0, le=100.0)
     display_value: str = Field(default="", max_length=20)
 
+    @field_validator("label", mode="before")
+    @classmethod
+    def clip_label(cls, value: object) -> str:
+        return _clip_str(value, 60) or "Data"
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def clamp_value(cls, value: object) -> float:
+        return _clamp_float(value, 0.0, 100.0, 50.0)
+
+    @field_validator("display_value", mode="before")
+    @classmethod
+    def clip_display_value(cls, value: object) -> str:
+        return _clip_str(value, 20)
+
 
 class ProcessStepDraft(AIContract):
     title: str = Field(min_length=2, max_length=60)
     description: str = Field(default="", max_length=180)
     icon: IconName = IconName.LIGHTBULB
+
+    @field_validator("title", mode="before")
+    @classmethod
+    def clip_title(cls, value: object) -> str:
+        text = _clip_str(value, 60)
+        return text if len(text) >= 2 else "Langkah"
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def clip_description(cls, value: object) -> str:
+        return _clip_str(value, 180)
 
     @field_validator("icon", mode="before")
     @classmethod
@@ -1248,10 +1284,61 @@ class StoryboardScene(AIContract):
     def clip_chapter_title(cls, value: object) -> str:
         return _clip_str(value, 60)
 
-    @field_validator("source_note", "subheadline", mode="before")
+    @field_validator("source_note", "subheadline", "stat_label", "quote_attribution", mode="before")
     @classmethod
     def clip_scene_note(cls, value: object) -> str:
         return _clip_str(value, 120)
+
+    @field_validator("quote_stamp", mode="before")
+    @classmethod
+    def clip_quote_stamp(cls, value: object) -> str:
+        return _clip_str(value, 24)
+
+    @field_validator("stat_value", "compare_left_label", "compare_right_label", mode="before")
+    @classmethod
+    def clip_40(cls, value: object) -> str:
+        return _clip_str(value, 40)
+
+    @field_validator("headline", "compare_left_title", "compare_right_title", mode="before")
+    @classmethod
+    def clip_80(cls, value: object) -> str:
+        return _clip_str(value, 80)
+
+    @field_validator("compare_verdict", "cta_prompt", mode="before")
+    @classmethod
+    def clip_160(cls, value: object) -> str:
+        return _clip_str(value, 160)
+
+    @field_validator("stat_caption", "cta_question", mode="before")
+    @classmethod
+    def clip_200(cls, value: object) -> str:
+        return _clip_str(value, 200)
+
+    @field_validator("quote_text", mode="before")
+    @classmethod
+    def clip_300(cls, value: object) -> str:
+        return _clip_str(value, 300)
+
+    @field_validator("visual_intent", mode="before")
+    @classmethod
+    def clip_visual_intent(cls, value: object) -> str:
+        text = _clip_str(value, 400)
+        return text if len(text) >= 10 else "Adegan kartun 2D editorial sesuai narasi"
+
+    @field_validator("bullets", "compare_left_points", "compare_right_points", "process_steps", mode="before")
+    @classmethod
+    def cap_4_list(cls, value: object) -> list[Any]:
+        return _clip_list(value, 4)
+
+    @field_validator("stat_bars", mode="before")
+    @classmethod
+    def cap_5_list(cls, value: object) -> list[Any]:
+        return _clip_list(value, 5)
+
+    @field_validator("cta_keywords", mode="before")
+    @classmethod
+    def cap_6_list(cls, value: object) -> list[Any]:
+        return _clip_list(value, 6)
 
     @field_validator("compare_left_tone", "compare_right_tone", mode="before")
     @classmethod
@@ -1445,6 +1532,16 @@ class Storyboard(AIContract):
     scenes: list[StoryboardScene] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
     visual_throughline: str = Field(default="", max_length=400)
     pacing_note: str = Field(default="", max_length=300)
+
+    @field_validator("visual_throughline", mode="before")
+    @classmethod
+    def clip_throughline(cls, value: object) -> str:
+        return _clip_str(value, 400)
+
+    @field_validator("pacing_note", mode="before")
+    @classmethod
+    def clip_pacing_note(cls, value: object) -> str:
+        return _clip_str(value, 300)
 
     @model_validator(mode="before")
     @classmethod

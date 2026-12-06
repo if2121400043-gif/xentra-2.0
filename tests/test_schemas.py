@@ -546,3 +546,19 @@ def test_scene_visual_coerces_action_scene_aliases() -> None:
     assert visual.action_scene is ActionSceneKind.HANDSHAKE
     assert greet.action_scene is ActionSceneKind.GREETING_WAVE
     assert unknown.action_scene is ActionSceneKind.NONE
+
+
+def test_storyboard_scene_clips_overlong_quote_stamp_and_maps_nature_icons() -> None:
+    from xentra.schemas import StoryboardScene
+
+    scene = _storyboard_scene(11, SceneTemplate.CALLOUT_QUOTE)
+    scene["quote_stamp"] = "Ahli Ekologi, Prof. Wibowo Terpanjang"
+    scene["visual_intent"] = "x" * 500
+    validated = StoryboardScene.model_validate(scene)
+    assert len(validated.quote_stamp) <= 24
+    assert len(validated.visual_intent) <= 400
+
+    visual = SceneVisual(index=1, icon="Nose")
+    seedling = SceneVisual(index=2, icon="Seedling")
+    assert visual.icon is IconName.WIND
+    assert seedling.icon is IconName.SPROUT
