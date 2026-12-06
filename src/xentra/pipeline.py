@@ -39,6 +39,7 @@ from .schemas import (
     Storyboard,
     VisualDesignPlan,
     VoicePlan,
+    word_count,
 )
 from .script_fit import fit_script_word_count, script_word_count
 from .speech_align import SpeechAlignError, align_speech_to_storyboard
@@ -483,19 +484,25 @@ class Pipeline:
 
         if words < MIN_WORDS:
             current = script
-            for attempt in range(1, 3):
+            for attempt in range(1, 4):
                 words = script_word_count(current)
                 if words >= MIN_WORDS:
                     break
-                needed = MIN_WORDS - words
+                needed = max(MIN_WORDS - words, 295 - words)
+                middle_sorted = sorted(
+                    current.scenes[1:-1],
+                    key=lambda s: word_count(s.narration),
+                )
+                num_to_expand = max(2, min(len(middle_sorted), (needed + 8) // 9))
+                target_indices = [s.index for s in middle_sorted[:num_to_expand]]
                 feedback = (
-                    f"Naskah saat ini baru {words} kata, masih kurang {needed} kata "
-                    f"dari rentang wajib {MIN_WORDS}-{MAX_WORDS} kata. "
-                    "Perluas narasi di adegan tengah dengan detail faktual, angka, "
-                    "atau penjelasan sebab-akibat yang diambil langsung dari "
-                    "research_facts (DILARANG memakai kalimat pengisi klise atau "
-                    "fakta di luar riset). Pertahankan jumlah adegan, hook di "
-                    "adegan 1, dan pertanyaan penutup."
+                    f"Naskah saat ini baru {words} kata, masih kurang {MIN_WORDS - words} "
+                    f"kata dari batas minimal {MIN_WORDS} kata (target ideal: 295 kata). "
+                    f"WAJIB perpanjang adegan nomor {target_indices} dengan menambahkan "
+                    "1 kalimat baru (9-12 kata) di MASING-MASING adegan tersebut berisi "
+                    "detail kronologi, angka, atau fakta konkret dari research_facts. "
+                    "JANGAN memendekkan adegan lain dan DILARANG memakai kalimat klise "
+                    "atau fakta di luar research_facts."
                 )
                 current = self._role(
                     run_dir,
@@ -507,6 +514,9 @@ class Pipeline:
                     artifact_name=f"script_expand_{stage}_{attempt}",
                 )
             final_words = script_word_count(current)
+            if final_words < MIN_WORDS and research is not None:
+                current = self._expand_from_research(current, research)
+                final_words = script_word_count(current)
             if final_words > MAX_WORDS:
                 current = fit_script_word_count(current)
                 final_words = script_word_count(current)
@@ -584,6 +594,44 @@ class Pipeline:
             f"script {stage} stayed outside {MIN_WORDS}-{MAX_WORDS} words "
             f"after trimming; got {fitted_words}"
         )
+
+    @staticmethod
+    def _expand_from_research(
+        script: ScriptDraft, research: ResearchDossier
+    ) -> ScriptDraft:
+        """Append unused factual details from research if LLM expansion stays short."""
+        scenes = list(script.scenes)
+        existing_lower = " ".join(s.narration.lower() for s in scenes)
+        fact_pool = [
+            fact.explanation.strip()
+            for fact in research.facts
+            if fact.explanation.strip()
+            and fact.explanation.strip()[:28].lower() not in existing_lower
+        ] + [
+            fact.claim.strip()
+            for fact in research.facts
+            if fact.claim.strip()
+            and fact.claim.strip()[:28].lower() not in existing_lower
+        ]
+        if not fact_pool:
+            return script
+
+        middle_indices = sorted(
+            range(1, len(scenes) - 1),
+            key=lambda idx: word_count(scenes[idx].narration),
+        )
+        for fact_text, scene_idx in zip(fact_pool, middle_indices, strict=False):
+            if sum(word_count(s.narration) for s in scenes) >= MIN_WORDS:
+                break
+            base = scenes[scene_idx].narration.strip()
+            sep = " " if base.endswith((".", "!", "?")) else ". "
+            addition = fact_text.split(".")[0].strip()
+            if addition and not addition.endswith((".", "!", "?")):
+                addition += "."
+            scenes[scene_idx] = scenes[scene_idx].model_copy(
+                update={"narration": f"{base}{sep}{addition}"}
+            )
+        return script.model_copy(update={"scenes": scenes})
 
     def _ensure_sound_assets(self, sound: SoundDesignPlan) -> SoundDesignPlan:
         bgm_dir = self.settings.remotion_public_dir / "bgm"

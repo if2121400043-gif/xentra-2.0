@@ -634,7 +634,11 @@ def script_revision_input(
             "title": script.title,
             "hook": script.hook,
             "scenes": [
-                {"index": scene.index, "narration": scene.narration}
+                {
+                    "index": scene.index,
+                    "word_count": word_count(scene.narration),
+                    "narration": scene.narration,
+                }
                 for scene in script.scenes
             ],
             "closing_question": script.closing_question,

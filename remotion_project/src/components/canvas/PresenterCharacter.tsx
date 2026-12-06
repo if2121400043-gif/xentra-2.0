@@ -532,8 +532,8 @@ export const PresenterCharacter = ({
         {pose === 'celebrating' ? (
           <g>
             <circle
-              cx="44"
-              cy="44"
+              cx="42"
+              cy="40"
               r="7"
               fill={EDITORIAL.gold}
               stroke={EDITORIAL.ink}
@@ -541,14 +541,14 @@ export const PresenterCharacter = ({
             />
             <circle
               cx="278"
-              cy="48"
+              cy="44"
               r="7"
               fill={EDITORIAL.emerald}
               stroke={EDITORIAL.ink}
               strokeWidth="3"
             />
             <polygon
-              points="160,8 166,20 178,22 169,30 171,42 160,36 149,42 151,30 142,22 154,20"
+              points="232,12 238,24 250,26 241,34 243,46 232,40 221,46 223,34 214,26 226,24"
               fill={EDITORIAL.gold}
               stroke={EDITORIAL.ink}
               strokeWidth="3"

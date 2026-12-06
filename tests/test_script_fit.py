@@ -138,3 +138,12 @@ def test_script_revision_payload_includes_word_count() -> None:
     payload = prompts.script_revision_input(script, "test feedback")
     assert payload["current_word_count"] == 271
     assert payload["word_count_range"] == [MIN_WORDS, MAX_WORDS]
+    assert "word_count" in payload["previous_script"]["scenes"][0]
+
+
+def test_expand_from_research_reaches_min_words() -> None:
+    from xentra.pipeline import Pipeline
+
+    script = _script_with_words(260)
+    expanded = Pipeline._expand_from_research(script, _research())
+    assert script_word_count(expanded) >= MIN_WORDS
