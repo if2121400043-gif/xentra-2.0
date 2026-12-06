@@ -35,6 +35,7 @@ from .schemas import (
     IconName,
     InfographicCardKind,
     LayoutConfig,
+    MindMapBlock,
     MotionBeat,
     NumberGridBlock,
     ProcessBlock,
@@ -46,9 +47,11 @@ from .schemas import (
     SceneLayoutKind,
     SceneTemplate,
     SfxName,
+    SocialPostBlock,
     StatBlock,
     SubtitleStyle,
     Theme,
+    TimelineBlock,
     TransitionType,
     VectorLayerDraft,
     coerce_canvas_tone,
@@ -689,6 +692,132 @@ def _normalize_infographic(
         else IconColumnsBlock().model_dump(mode="json")
     )
 
+    # Social / viral post block
+    raw_social = _as_dict(data.get("social_post"))
+    social_body = (
+        _as_str(raw_social.get("body"))
+        or _as_str(quote.get("text"))
+        or subheadline
+        or headline
+    )[:160]
+    if raw_social or card_kind == InfographicCardKind.SOCIAL_POST.value:
+        social_post = {
+            "handle": (_as_str(raw_social.get("handle")) or "@info_publik")[:40],
+            "tag": (_as_str(raw_social.get("tag")) or "KABAR")[:24],
+            "body": social_body,
+            "footnote": (_as_str(raw_social.get("footnote")) or subheadline)[:80],
+            "stamp_text": (
+                _as_str(raw_social.get("stamp_text"))
+                or _as_str(quote.get("stamp"))
+                or "CEK FAKTA"
+            )[:24],
+            "stamp_tone": _safe_column_tone(
+                raw_social.get("stamp_tone") or ColumnTone.NEGATIVE.value
+            ),
+        }
+    else:
+        social_post = SocialPostBlock().model_dump(mode="json")
+
+    # Mind-map / relationship diagram block
+    raw_mind_map = _as_dict(data.get("mind_map"))
+    mm_branches: list[dict[str, Any]] = []
+    for item in _as_list(raw_mind_map.get("branches"))[:4]:
+        if isinstance(item, Mapping):
+            label = _as_str(item.get("label"))[:36]
+            if label:
+                mm_branches.append(
+                    {
+                        "label": label,
+                        "detail": _as_str(item.get("detail"))[:64],
+                        "icon": _safe_icon(item.get("icon")),
+                        "tone": _safe_column_tone(
+                            item.get("tone") or ColumnTone.NEUTRAL.value
+                        ),
+                    }
+                )
+    if not mm_branches and card_kind == InfographicCardKind.MIND_MAP.value:
+        fallback_items = bullets[:4] or progressive_items[:4] or [subheadline or headline]
+        tones = [
+            ColumnTone.NEUTRAL.value,
+            ColumnTone.POSITIVE.value,
+            ColumnTone.WARNING.value,
+            ColumnTone.NEGATIVE.value,
+        ]
+        icons = [
+            IconName.BRAIN.value,
+            IconName.LIGHTBULB.value,
+            IconName.ACTIVITY.value,
+            IconName.CHECK_CIRCLE.value,
+        ]
+        for idx, text in enumerate(fallback_items):
+            if text:
+                mm_branches.append(
+                    {
+                        "label": truncate_words(text, 4)[:36],
+                        "detail": text[:64],
+                        "icon": icons[idx % len(icons)],
+                        "tone": tones[idx % len(tones)],
+                    }
+                )
+    mind_map = (
+        {
+            "center_label": (_as_str(raw_mind_map.get("center_label")) or headline)[:40],
+            "branches": mm_branches,
+        }
+        if mm_branches
+        else MindMapBlock().model_dump(mode="json")
+    )
+
+    # Vertical timeline flow block
+    raw_timeline = _as_dict(data.get("timeline"))
+    tl_events: list[dict[str, Any]] = []
+    for idx, item in enumerate(_as_list(raw_timeline.get("events"))[:4], start=1):
+        if isinstance(item, Mapping):
+            title = _as_str(item.get("title"))[:48]
+            if title:
+                tl_events.append(
+                    {
+                        "time_label": (_as_str(item.get("time_label")) or f"Tahap {idx}")[:24],
+                        "title": title,
+                        "detail": _as_str(item.get("detail"))[:72],
+                        "tone": _safe_column_tone(
+                            item.get("tone") or ColumnTone.NEUTRAL.value
+                        ),
+                    }
+                )
+    if not tl_events and card_kind == InfographicCardKind.TIMELINE_FLOW.value:
+        step_items = process.get("steps", [])[:4]
+        if step_items:
+            for idx, step in enumerate(step_items, start=1):
+                tl_events.append(
+                    {
+                        "time_label": f"Tahap {idx}",
+                        "title": _as_str(step.get("title"))[:48] or f"Langkah {idx}",
+                        "detail": _as_str(step.get("description"))[:72],
+                        "tone": ColumnTone.POSITIVE.value
+                        if idx == len(step_items)
+                        else ColumnTone.NEUTRAL.value,
+                    }
+                )
+        else:
+            for idx, text in enumerate(
+                (bullets[:4] or [headline]), start=1
+            ):
+                if text:
+                    tl_events.append(
+                        {
+                            "time_label": f"Fase {idx}",
+                            "title": truncate_words(text, 5)[:48],
+                            "detail": text[:72],
+                            "tone": ColumnTone.NEUTRAL.value,
+                        }
+                    )
+    timeline = (
+        {"events": tl_events}
+        if tl_events
+        else TimelineBlock().model_dump(mode="json")
+    )
+
     return {
         "card_kind": card_kind,
         "progressive_items": progressive_items,
@@ -696,6 +825,9 @@ def _normalize_infographic(
         "number_grid": number_grid,
         "formula": formula,
         "icon_columns": icon_columns,
+        "social_post": social_post,
+        "mind_map": mind_map,
+        "timeline": timeline,
     }
 
 

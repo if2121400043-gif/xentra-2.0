@@ -101,7 +101,8 @@ function renderCustomLayer(layer: VectorLayer, idx: number, _draw: number): Reac
 function renderBuiltInProp(
   kind: ContextPropKind,
   mood: ContextPropMood,
-  _draw: number,
+  draw: number,
+  frame: number,
 ): ReactNode {
   const colors = propMoodColors(mood);
   const accent = colors.primary;
@@ -168,7 +169,10 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'network_nodes':
+    case 'network_nodes': {
+      const t = (frame % 36) / 36;
+      const sx1 = 54 + (186 - 54) * t;
+      const sx2 = 120 + (54 - 120) * t;
       return (
         <g>
           <line
@@ -178,6 +182,8 @@ function renderBuiltInProp(
             y2="128"
             stroke={OUTLINE}
             strokeWidth="5"
+            strokeDasharray={110}
+            strokeDashoffset={110 * (1 - draw)}
           />
           <line
             x1="120"
@@ -186,6 +192,8 @@ function renderBuiltInProp(
             y2="128"
             stroke={OUTLINE}
             strokeWidth="5"
+            strokeDasharray={110}
+            strokeDashoffset={110 * (1 - draw)}
           />
           <line
             x1="54"
@@ -194,6 +202,8 @@ function renderBuiltInProp(
             y2="128"
             stroke={OUTLINE}
             strokeWidth="5"
+            strokeDasharray={140}
+            strokeDashoffset={140 * (1 - draw)}
           />
           <line
             x1="54"
@@ -202,6 +212,8 @@ function renderBuiltInProp(
             y2="190"
             stroke={OUTLINE}
             strokeWidth="5"
+            strokeDasharray={100}
+            strokeDashoffset={100 * (1 - draw)}
           />
           <line
             x1="186"
@@ -210,7 +222,11 @@ function renderBuiltInProp(
             y2="190"
             stroke={OUTLINE}
             strokeWidth="5"
+            strokeDasharray={100}
+            strokeDashoffset={100 * (1 - draw)}
           />
+          <circle cx={sx1} cy="128" r="6" fill={secondary} stroke={OUTLINE} strokeWidth="2.5" />
+          <circle cx={sx2} cy={52 + 76 * t} r="6" fill={cream} stroke={OUTLINE} strokeWidth="2.5" />
           <circle
             cx="120"
             cy="52"
@@ -243,9 +259,10 @@ function renderBuiltInProp(
             stroke={OUTLINE}
             strokeWidth={SW}
           />
-          <circle cx="120" cy="122" r="14" fill={navy} stroke={OUTLINE} strokeWidth="3.5" />
+          <circle cx="120" cy="122" r={13 + Math.sin(frame / 6) * 2.5} fill={navy} stroke={OUTLINE} strokeWidth="3.5" />
         </g>
       );
+    }
 
     case 'train_rail':
       return (
@@ -297,7 +314,8 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'thermometer_heat':
+    case 'thermometer_heat': {
+      const mercH = 44 + 60 * draw + Math.sin(frame / 10) * 4;
       return (
         <g>
           <rect
@@ -320,9 +338,9 @@ function renderBuiltInProp(
           />
           <rect
             x="109"
-            y="68"
+            y={172 - mercH}
             width="22"
-            height="104"
+            height={mercH}
             rx="11"
             fill={accent}
           />
@@ -332,8 +350,11 @@ function renderBuiltInProp(
           <line x1="154" y1="122" x2="176" y2="122" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" />
         </g>
       );
+    }
 
-    case 'brain_sleep':
+    case 'brain_sleep': {
+      const synapseX = 88 + ((Math.sin(frame / 8) + 1) * 0.5) * 64;
+      const synapseX2 = 152 - ((Math.sin(frame / 9) + 1) * 0.5) * 64;
       return (
         <g>
           <path
@@ -351,6 +372,8 @@ function renderBuiltInProp(
             strokeWidth="4.5"
             strokeLinecap="round"
           />
+          <circle cx={synapseX} cy="96" r="5.5" fill={secondary} stroke={OUTLINE} strokeWidth="2.5" />
+          <circle cx={synapseX2} cy="118" r="5.5" fill={cream} stroke={OUTLINE} strokeWidth="2.5" />
           <rect
             x="104"
             y="156"
@@ -363,6 +386,7 @@ function renderBuiltInProp(
           />
         </g>
       );
+    }
 
     case 'bed_night':
       return (
@@ -455,7 +479,10 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'chart_trend':
+    case 'chart_trend': {
+      const b1 = 14 + 30 * draw;
+      const b2 = 20 + 50 * draw;
+      const b3 = 28 + 74 * draw;
       return (
         <g>
           <rect
@@ -468,9 +495,9 @@ function renderBuiltInProp(
             stroke={OUTLINE}
             strokeWidth={SW}
           />
-          <rect x="62" y="130" width="24" height="44" rx="5" fill={secondary} stroke={OUTLINE} strokeWidth="3.5" />
-          <rect x="108" y="104" width="24" height="70" rx="5" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
-          <rect x="154" y="72" width="24" height="102" rx="5" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
+          <rect x="62" y={174 - b1} width="24" height={b1} rx="5" fill={secondary} stroke={OUTLINE} strokeWidth="3.5" />
+          <rect x="108" y={174 - b2} width="24" height={b2} rx="5" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
+          <rect x="154" y={174 - b3} width="24" height={b3} rx="5" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
           <path
             d="M64 114 L116 84 L166 56"
             fill="none"
@@ -478,9 +505,12 @@ function renderBuiltInProp(
             strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            strokeDasharray={140}
+            strokeDashoffset={140 * (1 - draw)}
           />
         </g>
       );
+    }
 
     case 'document_receipt':
       return (
@@ -505,24 +535,46 @@ function renderBuiltInProp(
           <rect x="102" y="26" width="36" height="14" rx="6" fill={navy} stroke={OUTLINE} strokeWidth="4" />
           <circle cx="120" cy="122" r="72" fill={cream} stroke={OUTLINE} strokeWidth={SW} />
           <circle cx="120" cy="122" r="56" fill={accent} fillOpacity="0.16" stroke={OUTLINE} strokeWidth="3" />
-          <line x1="120" y1="122" x2="120" y2="82" stroke={OUTLINE} strokeWidth="6" strokeLinecap="round" />
-          <line x1="120" y1="122" x2="150" y2="136" stroke={accent} strokeWidth="6" strokeLinecap="round" />
+          <line
+            x1="120"
+            y1="122"
+            x2="120"
+            y2="82"
+            stroke={OUTLINE}
+            strokeWidth="6"
+            strokeLinecap="round"
+            transform={`rotate(${(frame * 4) % 360} 120 122)`}
+          />
+          <line
+            x1="120"
+            y1="122"
+            x2="150"
+            y2="136"
+            stroke={accent}
+            strokeWidth="6"
+            strokeLinecap="round"
+            transform={`rotate(${(frame * 0.6) % 360} 120 122)`}
+          />
           <circle cx="120" cy="122" r="8" fill={navy} />
         </g>
       );
 
-    case 'scale_balance':
+    case 'scale_balance': {
+      const tilt = mood === 'alert' ? -7 : mood === 'success' ? 7 : Math.sin(frame / 10) * 6;
       return (
         <g>
           <rect x="86" y="180" width="68" height="16" rx="8" fill={navy} stroke={OUTLINE} strokeWidth="4" />
           <line x1="120" y1="54" x2="120" y2="180" stroke={OUTLINE} strokeWidth="7" strokeLinecap="round" />
-          <line x1="50" y1="74" x2="190" y2="74" stroke={OUTLINE} strokeWidth="6" strokeLinecap="round" />
-          <path d="M54 74 L38 124 L70 124 Z" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
-          <path d="M186 74 L170 124 L202 124 Z" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
-          <path d="M32 124 Q54 148 76 124 Z" fill={accent} stroke={OUTLINE} strokeWidth="4" />
-          <path d="M164 124 Q186 148 208 124 Z" fill={secondary} stroke={OUTLINE} strokeWidth="4" />
+          <g transform={`rotate(${tilt} 120 74)`}>
+            <line x1="50" y1="74" x2="190" y2="74" stroke={OUTLINE} strokeWidth="6" strokeLinecap="round" />
+            <path d="M54 74 L38 124 L70 124 Z" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
+            <path d="M186 74 L170 124 L202 124 Z" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
+            <path d="M32 124 Q54 148 76 124 Z" fill={accent} stroke={OUTLINE} strokeWidth="4" />
+            <path d="M164 124 Q186 148 208 124 Z" fill={secondary} stroke={OUTLINE} strokeWidth="4" />
+          </g>
         </g>
       );
+    }
 
     case 'warning_alert':
       return (
@@ -550,12 +602,13 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'battery_energy':
+    case 'battery_energy': {
+      const chargeH = 26 + 56 * draw + Math.sin(frame / 10) * 4;
       return (
         <g>
           <rect x="68" y="54" width="104" height="144" rx="16" fill={cream} stroke={OUTLINE} strokeWidth={SW} />
           <rect x="96" y="38" width="48" height="18" rx="6" fill={navy} stroke={OUTLINE} strokeWidth="4" />
-          <rect x="82" y="102" width="76" height="82" rx="10" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
+          <rect x="82" y={184 - chargeH} width="76" height={chargeH} rx="10" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
           <polygon
             points="126,74 102,120 120,120 112,162 142,110 122,110"
             fill={secondary}
@@ -565,6 +618,7 @@ function renderBuiltInProp(
           />
         </g>
       );
+    }
 
     case 'server_rack':
       return (
@@ -592,7 +646,9 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'megaphone_voice':
+    case 'megaphone_voice': {
+      const arc1 = 0.4 + 0.6 * ((Math.sin(frame / 5) + 1) * 0.5);
+      const arc2 = 0.4 + 0.6 * ((Math.sin(frame / 5 - 1.2) + 1) * 0.5);
       return (
         <g>
           <polygon
@@ -604,18 +660,25 @@ function renderBuiltInProp(
           />
           <rect x="42" y="96" width="22" height="38" rx="8" fill={navy} stroke={OUTLINE} strokeWidth="4" />
           <rect x="74" y="132" width="18" height="44" rx="8" fill={secondary} stroke={OUTLINE} strokeWidth="4" />
-          <path d="M186 86 Q204 115 186 144" fill="none" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" />
-          <path d="M202 72 Q226 115 202 158" fill="none" stroke={secondary} strokeWidth="5" strokeLinecap="round" />
+          <path d="M186 86 Q204 115 186 144" fill="none" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" opacity={arc1} />
+          <path d="M202 72 Q226 115 202 158" fill="none" stroke={secondary} strokeWidth="5" strokeLinecap="round" opacity={arc2} />
         </g>
       );
+    }
 
     case 'factory_gear':
       return (
         <g>
-          <circle cx="104" cy="124" r="52" fill={accent} stroke={OUTLINE} strokeWidth={SW} />
-          <circle cx="104" cy="124" r="22" fill={cream} stroke={OUTLINE} strokeWidth="4" />
-          <circle cx="168" cy="78" r="34" fill={secondary} stroke={OUTLINE} strokeWidth={SW} />
-          <circle cx="168" cy="78" r="14" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
+          <g transform={`rotate(${(frame * 2.4) % 360} 104 124)`}>
+            <circle cx="104" cy="124" r="52" fill={accent} stroke={OUTLINE} strokeWidth={SW} strokeDasharray="18 10" />
+            <circle cx="104" cy="124" r="44" fill={accent} stroke={OUTLINE} strokeWidth="3.5" />
+            <circle cx="104" cy="124" r="22" fill={cream} stroke={OUTLINE} strokeWidth="4" />
+          </g>
+          <g transform={`rotate(${-(frame * 3.6) % 360} 168 78)`}>
+            <circle cx="168" cy="78" r="34" fill={secondary} stroke={OUTLINE} strokeWidth={SW} strokeDasharray="14 8" />
+            <circle cx="168" cy="78" r="28" fill={secondary} stroke={OUTLINE} strokeWidth="3" />
+            <circle cx="168" cy="78" r="14" fill={cream} stroke={OUTLINE} strokeWidth="3.5" />
+          </g>
         </g>
       );
 
@@ -651,9 +714,11 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'heart_pulse':
+    case 'heart_pulse': {
+      const beat = 1 + Math.sin(frame * 0.35) * 0.04;
+      const ecgOffset = -((frame * 5) % 240);
       return (
-        <g>
+        <g transform={`translate(120 118) scale(${beat}) translate(-120 -118)`}>
           <path
             d="M120 194 C60 152 38 112 38 82 C38 56 58 40 82 40 C100 40 112 52 120 64 C128 52 140 40 158 40 C182 40 202 56 202 82 C202 112 180 152 120 194 Z"
             fill={accent}
@@ -668,9 +733,12 @@ function renderBuiltInProp(
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"
+            strokeDasharray="160 60"
+            strokeDashoffset={ecgOffset}
           />
         </g>
       );
+    }
 
     case 'volcano_mountain':
       return (
@@ -727,20 +795,22 @@ function renderBuiltInProp(
         </g>
       );
 
-    case 'rocket_launch':
+    case 'rocket_launch': {
+      const flameH = 200 + Math.sin(frame * 1.4) * 10;
       return (
-        <g>
+        <g transform={`translate(0 ${Math.sin(frame / 6) * 3})`}>
           <polygon points="74,140 48,176 84,168" fill={secondary} stroke={OUTLINE} strokeWidth="4" strokeLinejoin="round" />
           <polygon points="166,140 192,176 156,168" fill={secondary} stroke={OUTLINE} strokeWidth="4" strokeLinejoin="round" />
           <path d="M120 30 C152 62 156 122 146 164 L94 164 C84 122 88 62 120 30 Z" fill={cream} stroke={OUTLINE} strokeWidth={SW} strokeLinejoin="round" />
           <circle cx="120" cy="96" r="18" fill={accent} stroke={OUTLINE} strokeWidth="4" />
-          <polygon points="104,164 136,164 120,204" fill={secondary} stroke={OUTLINE} strokeWidth="4" strokeLinejoin="round" />
+          <polygon points={`104,164 136,164 120,${flameH}`} fill={secondary} stroke={OUTLINE} strokeWidth="4" strokeLinejoin="round" />
         </g>
       );
+    }
 
     case 'magnifying_glass':
       return (
-        <g>
+        <g transform={`translate(${Math.sin(frame / 14) * 7} ${Math.cos(frame / 14) * 4})`}>
           <line x1="146" y1="146" x2="196" y2="196" stroke={navy} strokeWidth="18" strokeLinecap="round" />
           <line x1="146" y1="146" x2="196" y2="196" stroke={OUTLINE} strokeWidth="5" strokeLinecap="round" />
           <circle cx="104" cy="104" r="56" fill={cream} stroke={OUTLINE} strokeWidth={SW} />
@@ -852,7 +922,7 @@ export const TopicSceneArt = ({
             />
             {hasCustomLayers
               ? prop.layers.map((layer, index) => renderCustomLayer(layer, index, draw))
-              : renderBuiltInProp(prop.prop_kind, prop.mood, draw)}
+              : renderBuiltInProp(prop.prop_kind, prop.mood, draw, frame)}
           </svg>
 
           {prop.mood !== 'normal' ? (
@@ -916,7 +986,7 @@ export const TopicSceneArt = ({
         <svg viewBox="0 0 240 240" width="100%" height="100%">
           {hasCustomLayers
             ? prop.layers.map((layer, index) => renderCustomLayer(layer, index, draw))
-            : renderBuiltInProp(prop.prop_kind, prop.mood, draw)}
+            : renderBuiltInProp(prop.prop_kind, prop.mood, draw, frame)}
         </svg>
 
         {prop.mood !== 'normal' ? (

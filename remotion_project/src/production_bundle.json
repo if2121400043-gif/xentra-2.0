@@ -13,7 +13,7 @@
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 240,
-    "generated_at": "2026-12-06T11:05:44.447597Z"
+    "generated_at": "2026-12-06T12:44:15.898240Z"
   },
   "render": {
     "composition_id": "XentraShort",
@@ -136,6 +136,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -335,7 +350,7 @@
         "keywords": []
       },
       "infographic": {
-        "card_kind": "icon_columns",
+        "card_kind": "mind_map",
         "progressive_items": [
           "Poin satu",
           "Poin dua"
@@ -362,32 +377,53 @@
           "result_tone": "positive"
         },
         "icon_columns": {
-          "columns": [
+          "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "Fungsi Tidur Dalam",
+          "branches": [
             {
-              "title": "Memori Kuat",
-              "subtitle": "Ingatan tersimpan rapi",
+              "label": "Memori Jangka Panjang",
+              "detail": "Sinapsis dirapikan",
               "icon": "Brain",
               "tone": "neutral"
             },
             {
-              "title": "Mood Stabil",
-              "subtitle": "Emosi lebih terkontrol",
-              "icon": "HeartPulse",
+              "label": "Pembersihan Limbah",
+              "detail": "Sistem glimfatik aktif",
+              "icon": "Droplets",
               "tone": "positive"
             },
             {
-              "title": "Energi Penuh",
-              "subtitle": "Siap beraktivitas",
-              "icon": "Zap",
+              "label": "Stabilitas Emosi",
+              "detail": "Amigdala kembali tenang",
+              "icon": "HeartPulse",
               "tone": "warning"
+            },
+            {
+              "label": "Perbaikan Sel",
+              "detail": "Hormon pulih optimal",
+              "icon": "Sparkles",
+              "tone": "positive"
             }
           ]
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
         "tone": "mint",
-        "layout_mode": "stat_spotlight",
-        "motion_beat": "step_stagger",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "line_draw",
         "chapter_kicker": "BAGIAN 01 · PEMBUKA",
         "chapter_title": "Kenapa Tidur Menentukan Fokus?",
         "highlight_words": [
@@ -395,7 +431,7 @@
           "Fokus"
         ],
         "presenter_pose": "confident",
-        "speech_bubble": "Tiga pilar",
+        "speech_bubble": "Jaringan otak!",
         "motif": "grid",
         "source_note": "",
         "props": [
@@ -625,6 +661,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -863,6 +914,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -1121,6 +1187,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -1359,6 +1440,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -1563,7 +1659,7 @@
         "keywords": []
       },
       "infographic": {
-        "card_kind": "icon_columns",
+        "card_kind": "social_post",
         "progressive_items": [
           "Poin satu",
           "Poin dua"
@@ -1590,40 +1686,36 @@
           "result_tone": "positive"
         },
         "icon_columns": {
-          "columns": [
-            {
-              "title": "Memori Kuat",
-              "subtitle": "Ingatan tersimpan rapi",
-              "icon": "Brain",
-              "tone": "neutral"
-            },
-            {
-              "title": "Mood Stabil",
-              "subtitle": "Emosi lebih terkontrol",
-              "icon": "HeartPulse",
-              "tone": "positive"
-            },
-            {
-              "title": "Energi Penuh",
-              "subtitle": "Siap beraktivitas",
-              "icon": "Zap",
-              "tone": "warning"
-            }
-          ]
+          "columns": []
+        },
+        "social_post": {
+          "handle": "@info_tidur",
+          "tag": "VIRAL",
+          "body": "Kurang tidur katanya bisa diganti tidur panjang di akhir pekan.",
+          "footnote": "Utang tidur tidak bisa langsung lunas dalam semalam.",
+          "stamp_text": "MITOS KELIRU",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
         "tone": "paper",
-        "layout_mode": "stat_spotlight",
-        "motion_beat": "step_stagger",
+        "layout_mode": "character_reaction",
+        "motion_beat": "stamp_slam",
         "chapter_kicker": "BAGIAN 02 · MEKANISME",
         "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
         "highlight_words": [
           "Otak",
           "Tidur"
         ],
-        "presenter_pose": "confident",
-        "speech_bubble": "",
+        "presenter_pose": "pointing",
+        "speech_bubble": "Cek fakta!",
         "motif": "burst",
         "source_note": "",
         "props": [
@@ -1853,6 +1945,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -2091,6 +2198,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -2306,7 +2428,7 @@
         "keywords": []
       },
       "infographic": {
-        "card_kind": "formula_flow",
+        "card_kind": "timeline_flow",
         "progressive_items": [
           "Poin satu",
           "Poin dua"
@@ -2327,34 +2449,53 @@
           "unit_label": ""
         },
         "formula": {
-          "steps": [
-            {
-              "step_number": 1,
-              "label": "Jam konsisten",
-              "badge_text": "Ritme stabil",
-              "icon": "Clock",
-              "tone": "positive"
-            },
-            {
-              "step_number": 2,
-              "label": "Ruang gelap",
-              "badge_text": "Melatonin naik",
-              "icon": "Moon",
-              "tone": "neutral"
-            }
-          ],
-          "result_label": "HASIL",
-          "result_value": "Tidur nyenyak & otak pulih",
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
           "result_tone": "positive"
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": [
+            {
+              "time_label": "Menit 15",
+              "title": "Otak melambat",
+              "detail": "Gelombang alfa menurun",
+              "tone": "neutral"
+            },
+            {
+              "time_label": "Menit 45",
+              "title": "Masuk fase dalam",
+              "detail": "Suhu inti tubuh turun",
+              "tone": "positive"
+            },
+            {
+              "time_label": "Menit 90",
+              "title": "Fase REM aktif",
+              "detail": "Memori disusun ulang",
+              "tone": "warning"
+            }
+          ]
         }
       },
       "canvas": {
         "tone": "sky",
-        "layout_mode": "split_comparison",
-        "motion_beat": "line_draw",
+        "layout_mode": "progressive_diagram",
+        "motion_beat": "step_stagger",
         "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
         "chapter_title": "Efek Kurang Tidur ke Tubuh",
         "highlight_words": [
@@ -2587,6 +2728,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -2838,6 +2994,21 @@
               "tone": "warning"
             }
           ]
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -3081,6 +3252,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -3319,6 +3505,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -3577,6 +3778,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {
@@ -3824,6 +4040,21 @@
         },
         "icon_columns": {
           "columns": []
+        },
+        "social_post": {
+          "handle": "",
+          "tag": "",
+          "body": "",
+          "footnote": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "mind_map": {
+          "center_label": "",
+          "branches": []
+        },
+        "timeline": {
+          "events": []
         }
       },
       "canvas": {

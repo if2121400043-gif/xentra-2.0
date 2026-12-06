@@ -204,6 +204,25 @@ def _infographic_block(visual: SceneVisual) -> dict[str, Any]:
         "icon_columns": {
             "columns": [col.model_dump(mode="json") for col in visual.icon_columns],
         },
+        "social_post": {
+            "handle": visual.social_handle,
+            "tag": visual.social_tag,
+            "body": visual.social_body,
+            "footnote": visual.social_footnote,
+            "stamp_text": visual.stamp_text,
+            "stamp_tone": visual.stamp_tone.value,
+        },
+        "mind_map": {
+            "center_label": visual.mind_map_center,
+            "branches": [
+                branch.model_dump(mode="json") for branch in visual.mind_map_branches
+            ],
+        },
+        "timeline": {
+            "events": [
+                event.model_dump(mode="json") for event in visual.timeline_events
+            ],
+        },
     }
 
 

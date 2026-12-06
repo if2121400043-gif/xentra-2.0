@@ -88,8 +88,8 @@ def _prop(
 CANVAS_BY_INDEX = [
     # 1: hook_kinetic
     ("hero_illustration", "stat_callout", "highlight_sweep", "explaining", "Cek faktanya!", _prop("bed_night", "Waktu Tidur", "bed_night", "normal", 1.05)),
-    # 2: hero_spotlight
-    ("stat_spotlight", "icon_columns", "step_stagger", "confident", "Tiga pilar", _prop("brain_sleep", "Otak Segar", "brain_sleep", "success")),
+    # 2: hero_spotlight (mind_map showcase)
+    ("progressive_diagram", "mind_map", "line_draw", "confident", "Jaringan otak!", _prop("brain_sleep", "Otak Segar", "brain_sleep", "success")),
     # 3: data_counter
     ("split_comparison", "stat_callout", "count_up", "pointing", "Ini datanya", _prop("chart_trend", "Skor Fokus", "chart_trend", "normal")),
     # 4: split_compare
@@ -98,14 +98,14 @@ CANVAS_BY_INDEX = [
     ("progressive_diagram", "formula_flow", "line_draw", "explaining", "", _prop("clock_timer", "Ritme Harian", "clock_timer", "success")),
     # 6: callout_quote
     ("character_reaction", "receipt_stamp", "stamp_slam", "surprised", "Wajib catat!", _prop("brain_sleep", "Bebas Lelah", "brain_sleep", "alert")),
-    # 7: hero_spotlight
-    ("stat_spotlight", "icon_columns", "step_stagger", "confident", "", _prop("heart_pulse", "Detak Stabil", "heart_pulse", "success")),
+    # 7: hero_spotlight (social_post showcase)
+    ("character_reaction", "social_post", "stamp_slam", "pointing", "Cek fakta!", _prop("heart_pulse", "Detak Stabil", "heart_pulse", "success")),
     # 8: data_counter (number_grid showcase)
     ("split_comparison", "number_grid", "count_up", "pointing", "28 hari!", _prop("clock_timer", "Siklus Rutin", "clock_timer", "success")),
     # 9: split_compare
     ("progressive_diagram", "two_column_compare", "step_stagger", "none", "", _prop("smartphone_chat", "Paparan Layar", "smartphone_chat", "alert")),
-    # 10: process_flow
-    ("split_comparison", "formula_flow", "line_draw", "explaining", "", _prop("bed_night", "Kamar Gelap", "bed_night", "normal")),
+    # 10: process_flow (timeline_flow showcase)
+    ("progressive_diagram", "timeline_flow", "step_stagger", "explaining", "", _prop("bed_night", "Kamar Gelap", "bed_night", "normal")),
     # 11: callout_quote
     ("character_reaction", "receipt_stamp", "stamp_slam", "surprised", "Jangan sepele!", _prop("warning_alert", "Utang Tidur", "warning_alert", "alert")),
     # 12: hero_spotlight
@@ -268,6 +268,36 @@ def build_raw_bundle() -> dict[str, Any]:
                     ]
                 }
                 if card_kind == "icon_columns"
+                else {},
+                "social_post": {
+                    "handle": "@info_tidur",
+                    "tag": "VIRAL",
+                    "body": "Kurang tidur katanya bisa diganti tidur panjang di akhir pekan.",
+                    "footnote": "Utang tidur tidak bisa langsung lunas dalam semalam.",
+                    "stamp_text": "MITOS KELIRU",
+                    "stamp_tone": "negative",
+                }
+                if card_kind == "social_post"
+                else {},
+                "mind_map": {
+                    "center_label": "Fungsi Tidur Dalam",
+                    "branches": [
+                        {"label": "Memori Jangka Panjang", "detail": "Sinapsis dirapikan", "icon": "Brain", "tone": "neutral"},
+                        {"label": "Pembersihan Limbah", "detail": "Sistem glimfatik aktif", "icon": "Droplets", "tone": "positive"},
+                        {"label": "Stabilitas Emosi", "detail": "Amigdala kembali tenang", "icon": "HeartPulse", "tone": "warning"},
+                        {"label": "Perbaikan Sel", "detail": "Hormon pulih optimal", "icon": "Sparkles", "tone": "positive"},
+                    ],
+                }
+                if card_kind == "mind_map"
+                else {},
+                "timeline": {
+                    "events": [
+                        {"time_label": "Menit 15", "title": "Otak melambat", "detail": "Gelombang alfa menurun", "tone": "neutral"},
+                        {"time_label": "Menit 45", "title": "Masuk fase dalam", "detail": "Suhu inti tubuh turun", "tone": "positive"},
+                        {"time_label": "Menit 90", "title": "Fase REM aktif", "detail": "Memori disusun ulang", "tone": "warning"},
+                    ],
+                }
+                if card_kind == "timeline_flow"
                 else {},
             },
             "canvas": {

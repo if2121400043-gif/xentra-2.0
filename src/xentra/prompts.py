@@ -365,8 +365,8 @@ def visual_input(
             "per_scene_rule": (
                 "Baca narration scene satu per satu sebelum memilih layout_mode, "
                 "card_kind, presenter_pose, dan prop_mood. Jika narasi menyebut "
-                "risiko/masalah/panas/bahaya, ubah presenter_pose ke panicked atau "
-                "showing_proof dan prop_mood ke alert. Jangan memakai layout_mode "
+                "risiko/masalah/panas/bahaya, ubah presenter_pose ke surprised atau "
+                "pointing dan prop_mood ke alert. Jangan memakai layout_mode "
                 "yang sama berturut-turut untuk semua scene."
             ),
             "uniqueness_rule": (
@@ -403,11 +403,14 @@ def visual_input(
                 "Pilih card_kind yang paling cocok dengan informasi scene dan isi "
                 "datanya agar muncul bertahap (progressive reveal): receipt_stamp "
                 "(struk rincian + stempel miring kontekstual), number_grid "
-                "(matriks kotak angka tercentang), two_column_compare (2 kolom "
-                "bebas sesuai topik, JANGAN hardcode MITOS vs FAKTA), formula_flow "
-                "([Langkah 1] + [Langkah 2] -> Hasil), icon_columns (2-3 pilar "
-                "ikon), stat_callout (angka kunci + progres), quiz_cta (pertanyaan "
-                "+ opsi A/B/C)."
+                "(matriks kotak angka tercentang; wajib grid_total 4-35 & "
+                "grid_columns 3-7), two_column_compare (2 kolom bebas sesuai topik, "
+                "JANGAN hardcode MITOS vs FAKTA), formula_flow ([Langkah 1] + "
+                "[Langkah 2] -> Hasil), icon_columns (2-3 pilar ikon), stat_callout "
+                "(angka kunci + progres), social_post (mockup postingan viral/klaim "
+                "+ stempel cek fakta), mind_map (simpul pusat + 2-4 cabang relasi "
+                "berpanah sinyal), timeline_flow (kronologi vertikal 2-4 fase "
+                "bertahap), quiz_cta (pertanyaan + opsi A/B/C)."
             ),
             "chapter_persistence_rule": (
                 "Kelompokkan scene berurutan dalam sub-bab yang sama dengan "

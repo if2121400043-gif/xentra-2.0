@@ -119,6 +119,9 @@ class InfographicCardKind(str, Enum):
     ICON_COLUMNS = "icon_columns"
     STAT_CALLOUT = "stat_callout"
     QUIZ_CTA = "quiz_cta"
+    SOCIAL_POST = "social_post"
+    MIND_MAP = "mind_map"
+    TIMELINE_FLOW = "timeline_flow"
 
 
 class SceneLayoutKind(str, Enum):
@@ -637,6 +640,17 @@ _CARD_KIND_ALIASES = {
     "data_counter": "stat_callout",
     "quiz": "quiz_cta",
     "discussion_cta": "quiz_cta",
+    "social": "social_post",
+    "viral": "social_post",
+    "post": "social_post",
+    "fact_check": "social_post",
+    "mindmap": "mind_map",
+    "network": "mind_map",
+    "nodes": "mind_map",
+    "relation": "mind_map",
+    "timeline": "timeline_flow",
+    "chronology": "timeline_flow",
+    "kronologi": "timeline_flow",
 }
 
 _PROP_MOOD_ALIASES = {
@@ -1593,6 +1607,60 @@ class QuizOptionDraft(AIContract):
         return _clip_str(value, 64) or "Opsi"
 
 
+class MindMapBranchDraft(AIContract):
+    label: str = Field(min_length=1, max_length=36)
+    detail: str = Field(default="", max_length=64)
+    icon: IconName = IconName.LIGHTBULB
+    tone: ColumnTone = ColumnTone.NEUTRAL
+
+    @field_validator("label", mode="before")
+    @classmethod
+    def clip_label(cls, value: object) -> str:
+        return _clip_str(value, 36) or "Simpul"
+
+    @field_validator("detail", mode="before")
+    @classmethod
+    def clip_detail(cls, value: object) -> str:
+        return _clip_str(value, 64)
+
+    @field_validator("icon", mode="before")
+    @classmethod
+    def normalize_icon(cls, value: object) -> IconName:
+        return _coerce_icon(value)
+
+    @field_validator("tone", mode="before")
+    @classmethod
+    def normalize_tone(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
+
+
+class TimelineEventDraft(AIContract):
+    time_label: str = Field(min_length=1, max_length=24)
+    title: str = Field(min_length=1, max_length=48)
+    detail: str = Field(default="", max_length=72)
+    tone: ColumnTone = ColumnTone.NEUTRAL
+
+    @field_validator("time_label", mode="before")
+    @classmethod
+    def clip_time_label(cls, value: object) -> str:
+        return _clip_str(value, 24) or "Tahap"
+
+    @field_validator("title", mode="before")
+    @classmethod
+    def clip_title(cls, value: object) -> str:
+        return _clip_str(value, 48) or "Peristiwa"
+
+    @field_validator("detail", mode="before")
+    @classmethod
+    def clip_detail(cls, value: object) -> str:
+        return _clip_str(value, 72)
+
+    @field_validator("tone", mode="before")
+    @classmethod
+    def normalize_tone(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
+
+
 class SceneVisual(AIContract):
     index: int = Field(ge=1, le=MAX_SCENES)
     icon: IconName = IconName.LIGHTBULB
@@ -1641,6 +1709,20 @@ class SceneVisual(AIContract):
 
     icon_columns: list[IconColumnDraft] = Field(default_factory=list, max_length=3)
     quiz_options: list[QuizOptionDraft] = Field(default_factory=list, max_length=3)
+
+    social_handle: str = Field(default="", max_length=40)
+    social_tag: str = Field(default="", max_length=24)
+    social_body: str = Field(default="", max_length=160)
+    social_footnote: str = Field(default="", max_length=80)
+
+    mind_map_center: str = Field(default="", max_length=40)
+    mind_map_branches: list[MindMapBranchDraft] = Field(
+        default_factory=list, max_length=4
+    )
+
+    timeline_events: list[TimelineEventDraft] = Field(
+        default_factory=list, max_length=4
+    )
 
     illustration_props: list[IllustrationPropDraft] = Field(
         default_factory=list, max_length=2
@@ -1739,6 +1821,31 @@ class SceneVisual(AIContract):
     @classmethod
     def cap_props(cls, value: object) -> list[Any]:
         return _clip_list(value, 2)
+
+    @field_validator("mind_map_branches", "timeline_events", mode="before")
+    @classmethod
+    def cap_diagram_items(cls, value: object) -> list[Any]:
+        return _clip_list(value, 4)
+
+    @field_validator("social_handle", "mind_map_center", mode="before")
+    @classmethod
+    def clip_social_40(cls, value: object) -> str:
+        return _clip_str(value, 40)
+
+    @field_validator("social_tag", mode="before")
+    @classmethod
+    def clip_social_tag(cls, value: object) -> str:
+        return _clip_str(value, 24)
+
+    @field_validator("social_footnote", mode="before")
+    @classmethod
+    def clip_social_footnote(cls, value: object) -> str:
+        return _clip_str(value, 80)
+
+    @field_validator("social_body", mode="before")
+    @classmethod
+    def clip_social_body(cls, value: object) -> str:
+        return _clip_str(value, 160)
 
     @field_validator("chapter_kicker", "receipt_total_label", "receipt_total_value", "grid_unit_label", mode="before")
     @classmethod
@@ -2219,6 +2326,38 @@ class IconColumnsBlock(FinalContract):
     columns: list[IconColumnItem] = Field(default_factory=list, max_length=3)
 
 
+class SocialPostBlock(FinalContract):
+    handle: str = Field(default="", max_length=40)
+    tag: str = Field(default="", max_length=24)
+    body: str = Field(default="", max_length=160)
+    footnote: str = Field(default="", max_length=80)
+    stamp_text: str = Field(default="", max_length=24)
+    stamp_tone: ColumnTone = ColumnTone.NEGATIVE
+
+
+class MindMapBranch(FinalContract):
+    label: str = Field(default="", max_length=36)
+    detail: str = Field(default="", max_length=64)
+    icon: IconName = IconName.LIGHTBULB
+    tone: ColumnTone = ColumnTone.NEUTRAL
+
+
+class MindMapBlock(FinalContract):
+    center_label: str = Field(default="", max_length=40)
+    branches: list[MindMapBranch] = Field(default_factory=list, max_length=4)
+
+
+class TimelineEvent(FinalContract):
+    time_label: str = Field(default="", max_length=24)
+    title: str = Field(default="", max_length=48)
+    detail: str = Field(default="", max_length=72)
+    tone: ColumnTone = ColumnTone.NEUTRAL
+
+
+class TimelineBlock(FinalContract):
+    events: list[TimelineEvent] = Field(default_factory=list, max_length=4)
+
+
 class InfographicBlock(FinalContract):
     card_kind: InfographicCardKind = InfographicCardKind.STAT_CALLOUT
     progressive_items: list[str] = Field(default_factory=list, max_length=8)
@@ -2226,6 +2365,9 @@ class InfographicBlock(FinalContract):
     number_grid: NumberGridBlock = Field(default_factory=NumberGridBlock)
     formula: FormulaBlock = Field(default_factory=FormulaBlock)
     icon_columns: IconColumnsBlock = Field(default_factory=IconColumnsBlock)
+    social_post: SocialPostBlock = Field(default_factory=SocialPostBlock)
+    mind_map: MindMapBlock = Field(default_factory=MindMapBlock)
+    timeline: TimelineBlock = Field(default_factory=TimelineBlock)
 
 
 class VectorLayer(FinalContract):

@@ -44,6 +44,9 @@ export const INFOGRAPHIC_CARD_KINDS = [
   'icon_columns',
   'stat_callout',
   'quiz_cta',
+  'social_post',
+  'mind_map',
+  'timeline_flow',
 ] as const;
 
 export const SCENE_LAYOUT_KINDS = [
@@ -427,6 +430,38 @@ export interface IconColumnsBlock {
   columns: IconColumnItem[];
 }
 
+export interface SocialPostBlock {
+  handle: string;
+  tag: string;
+  body: string;
+  footnote: string;
+  stamp_text: string;
+  stamp_tone: ColumnTone;
+}
+
+export interface MindMapBranch {
+  label: string;
+  detail: string;
+  icon: IconName;
+  tone: ColumnTone;
+}
+
+export interface MindMapBlock {
+  center_label: string;
+  branches: MindMapBranch[];
+}
+
+export interface TimelineEvent {
+  time_label: string;
+  title: string;
+  detail: string;
+  tone: ColumnTone;
+}
+
+export interface TimelineBlock {
+  events: TimelineEvent[];
+}
+
 export interface InfographicBlock {
   card_kind: InfographicCardKind;
   progressive_items: string[];
@@ -434,6 +469,9 @@ export interface InfographicBlock {
   number_grid: NumberGridBlock;
   formula: FormulaBlock;
   icon_columns: IconColumnsBlock;
+  social_post: SocialPostBlock;
+  mind_map: MindMapBlock;
+  timeline: TimelineBlock;
 }
 
 export interface VectorLayer {

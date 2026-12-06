@@ -469,3 +469,38 @@ def test_scene_visual_clamps_grid_bounds_and_maps_neuron_icon() -> None:
     assert visual.grid_columns == 3
     assert visual.grid_filled == 4
     assert len(visual.speech_bubble) <= 42
+
+
+def test_scene_visual_supports_social_mindmap_timeline() -> None:
+    from xentra.schemas import InfographicCardKind
+
+    social = SceneVisual(
+        index=1,
+        card_kind="social",
+        social_handle="@cek_info",
+        social_tag="VIRAL",
+        social_body="Klaim viral di media sosial tentang otak.",
+        stamp_text="BELUM TERBUKTI",
+    )
+    mindmap = SceneVisual(
+        index=2,
+        card_kind="mindmap",
+        mind_map_center="Koneksi Otak",
+        mind_map_branches=[
+            {"label": "Kiri", "detail": "Bahasa", "icon": "Neuron", "tone": "neutral"},
+            {"label": "Kanan", "detail": "Spasial", "icon": "Sparkles", "tone": "positive"},
+        ],
+    )
+    timeline = SceneVisual(
+        index=3,
+        card_kind="timeline",
+        timeline_events=[
+            {"time_label": "Fase 1", "title": "Rangsangan awal", "detail": "Sinyal masuk"},
+            {"time_label": "Fase 2", "title": "Respons otak", "detail": "Keputusan cepat"},
+        ],
+    )
+
+    assert social.card_kind is InfographicCardKind.SOCIAL_POST
+    assert mindmap.card_kind is InfographicCardKind.MIND_MAP
+    assert mindmap.mind_map_branches[0].icon is IconName.BRAIN
+    assert timeline.card_kind is InfographicCardKind.TIMELINE_FLOW
