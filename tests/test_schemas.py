@@ -560,5 +560,21 @@ def test_storyboard_scene_clips_overlong_quote_stamp_and_maps_nature_icons() -> 
 
     visual = SceneVisual(index=1, icon="Nose")
     seedling = SceneVisual(index=2, icon="Seedling")
+    splash = SceneVisual(index=3, icon="Splash")
     assert visual.icon is IconName.WIND
     assert seedling.icon is IconName.SPROUT
+    assert splash.icon is IconName.DROPLETS
+
+
+def test_storyboard_allows_narrative_data_counter_without_fake_stats() -> None:
+    from xentra.schemas import StoryboardScene
+
+    narrative_counter = StoryboardScene(
+        index=2,
+        scene_template=SceneTemplate.DATA_COUNTER,
+        headline="Bau tanah muncul saat tetes hujan jatuh",
+        visual_intent="Orang menghirup udara sejuk di halaman rumah saat hujan.",
+        estimated_seconds=7.0,
+    )
+    assert narrative_counter.stat_value == ""
+    assert narrative_counter.stat_bars == []

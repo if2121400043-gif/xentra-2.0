@@ -501,6 +501,7 @@ _ICON_SYNONYMS: dict[str, IconName] = {
     "smile": IconName.SPARKLES,
     "snow": IconName.SNOWFLAKE,
     "soil": IconName.MOUNTAIN,
+    "splash": IconName.DROPLETS,
     "sprout": IconName.SPROUT,
     "stethoscope": IconName.STETHOSCOPE,
     "synapse": IconName.ACTIVITY,
@@ -1349,46 +1350,65 @@ class StoryboardScene(AIContract):
     @classmethod
     def limit_headline_words(cls, value: str) -> str:
         if word_count(value) > 9:
-            raise ValueError("headline must be at most 9 words")
+            return " ".join(value.split()[:9])[:80]
         return value
 
     @field_validator("subheadline")
     @classmethod
     def limit_subheadline_words(cls, value: str) -> str:
         if value and word_count(value) > 14:
-            raise ValueError("subheadline must be at most 14 words")
+            return " ".join(value.split()[:14])[:120]
         return value
 
     @model_validator(mode="after")
     def require_template_content(self) -> StoryboardScene:
         template = self.scene_template
 
-        if template == SceneTemplate.DATA_COUNTER:
-            if not self.stat_value or not self.stat_label:
-                raise ValueError(
-                    "data_counter requires stat_value and stat_label"
-                )
-            if not self.stat_bars:
-                raise ValueError("data_counter requires at least one stat bar")
+        if template == SceneTemplate.DATA_COUNTER and self.stat_value and not self.stat_label:
+            self.stat_label = self.headline[:120]
 
         if template == SceneTemplate.SPLIT_COMPARE:
-            if not self.compare_left_title or not self.compare_right_title:
-                raise ValueError("split_compare requires both side titles")
-            if len(self.compare_left_points) < 2 or len(self.compare_right_points) < 2:
-                raise ValueError(
-                    "split_compare requires at least two points per side"
-                )
+            if not self.compare_left_title:
+                self.compare_left_title = "Sisi Pertama"
+            if not self.compare_right_title:
+                self.compare_right_title = "Sisi Kedua"
+            if len(self.compare_left_points) < 2:
+                fallback_left = [b for b in self.bullets[:2] if b] or [
+                    self.subheadline or self.headline,
+                    "Aspek awal sesuai konteks",
+                ]
+                while len(fallback_left) < 2:
+                    fallback_left.append(self.headline)
+                self.compare_left_points = fallback_left[:4]
+            if len(self.compare_right_points) < 2:
+                fallback_right = [b for b in self.bullets[1:3] if b] or [
+                    self.headline,
+                    "Dampak lanjutan sesuai konteks",
+                ]
+                while len(fallback_right) < 2:
+                    fallback_right.append(self.subheadline or self.headline)
+                self.compare_right_points = fallback_right[:4]
 
-        if template == SceneTemplate.PROCESS_FLOW and not 2 <= len(
-            self.process_steps
-        ) <= 4:
-            raise ValueError("process_flow requires 2-4 steps")
+        if template == SceneTemplate.PROCESS_FLOW and len(self.process_steps) < 2:
+            steps = [
+                ProcessStepDraft(title=b[:60] or f"Tahap {idx}")
+                for idx, b in enumerate(self.bullets[:3], start=1)
+                if b
+            ]
+            while len(steps) < 2:
+                idx = len(steps) + 1
+                steps.append(
+                    ProcessStepDraft(
+                        title=(self.headline if idx == 1 else (self.subheadline or self.headline))[:60]
+                    )
+                )
+            self.process_steps = steps[:4]
 
         if template == SceneTemplate.CALLOUT_QUOTE and not self.quote_text:
-            raise ValueError("callout_quote requires quote_text")
+            self.quote_text = (self.subheadline or self.headline)[:300]
 
         if template == SceneTemplate.DISCUSSION_CTA and not self.cta_question:
-            raise ValueError("discussion_cta requires cta_question")
+            self.cta_question = self.headline[:200]
 
         return self
 
@@ -2900,13 +2920,8 @@ def template_content_issues(scene: Scene) -> list[str]:
     ):
         issues.append(f"{template.value}: headline is empty")
 
-    if template == SceneTemplate.DATA_COUNTER:
-        if not scene.stat.value:
-            issues.append("data_counter: stat.value is empty")
-        if not scene.stat.label:
-            issues.append("data_counter: stat.label is empty")
-        if not scene.stat.bars:
-            issues.append("data_counter: at least one bar is required")
+    if template == SceneTemplate.DATA_COUNTER and scene.stat.value and not scene.stat.label:
+        issues.append("data_counter: stat.label is empty")
 
     if template == SceneTemplate.SPLIT_COMPARE:
         if not scene.comparison.left.title or not scene.comparison.right.title:

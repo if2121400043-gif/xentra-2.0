@@ -317,11 +317,8 @@ def _normalize_stat(
             }
         )
 
-    if template == SceneTemplate.DATA_COUNTER:
-        value = value or "73%"
+    if template == SceneTemplate.DATA_COUNTER and (value or bars):
         label = label or (subheadline or headline or "Data Utama")[:120]
-        if not bars:
-            bars = [{"label": label[:60], "value": 73.0, "display_value": value}]
     elif not value and not label and not bars:
         return StatBlock().model_dump(mode="json")
 
