@@ -36,6 +36,77 @@ export const SCENE_TEMPLATES = [
   'discussion_cta',
 ] as const;
 
+export const INFOGRAPHIC_CARD_KINDS = [
+  'receipt_stamp',
+  'number_grid',
+  'two_column_compare',
+  'formula_flow',
+  'icon_columns',
+  'stat_callout',
+  'quiz_cta',
+] as const;
+
+export const LAYOUT_MODES = [
+  'hero_stage',
+  'split_editorial',
+  'infographic_focus',
+  'presenter_spotlight',
+  'story_panel',
+  'quiz_stage',
+] as const;
+
+export const PRESENTER_POSES = [
+  'none',
+  'neutral',
+  'confident',
+  'panicked',
+  'showing_proof',
+  'explaining',
+  'celebrating',
+] as const;
+
+export const CONTEXT_PROP_MOODS = ['normal', 'alert', 'success'] as const;
+
+export const COLUMN_TONES = [
+  'positive',
+  'negative',
+  'neutral',
+  'warning',
+] as const;
+
+export const CONTEXT_PROP_KINDS = [
+  'custom',
+  'coin_ledger',
+  'network_nodes',
+  'brain_sleep',
+  'bed_night',
+  'train_rail',
+  'thermometer_heat',
+  'battery_energy',
+  'shield_lock',
+  'chart_trend',
+  'clock_timer',
+  'document_receipt',
+  'coffee_cup',
+  'microscope_lab',
+  'heart_pulse',
+  'volcano_mountain',
+  'sun_solar',
+  'water_wave',
+  'leaf_nature',
+  'smartphone_chat',
+  'lightbulb_idea',
+  'scale_balance',
+  'server_rack',
+  'warning_alert',
+  'compass_map',
+  'rocket_launch',
+  'globe_earth',
+  'factory_gear',
+  'magnifying_glass',
+  'megaphone_voice',
+] as const;
+
 export const TRANSITION_TYPES = [
   'cut',
   'fade',
@@ -55,99 +126,23 @@ export const BGM_MOODS = [
   'warm',
 ] as const;
 
-export const BACKGROUND_VARIANTS = [
-  'aurora',
-  'grid',
-  'orb',
-  'particles',
-  'waves',
-  'nebula',
-  'spotlight',
-] as const;
-
-export const DIORAMA_ENVIRONMENTS = [
-  'room',
-  'island',
-  'ocean_surface',
-  'ocean_floor',
-  'datacenter',
-  'space',
-  'abstract',
-  'mountain',
-  'forest',
-  'desert',
-  'savanna',
-  'city',
-  'arctic',
-  'laboratory',
-] as const;
-
-export const DIORAMA_CAMERAS = [
-  'push_in',
-  'orbit',
-  'top_down',
-  'macro',
-  'pan_left',
-  'pan_right',
-  'rise',
-  'static',
-] as const;
-
-export const DIORAMA_LIGHTING = [
-  'day',
-  'sunset',
-  'underwater',
-  'studio',
-  'night',
-] as const;
-
-export const DIORAMA_GROUNDS = [
-  'grass',
+export const CANVAS_TONES = [
+  'paper',
+  'cream',
+  'mint',
+  'sky',
   'sand',
-  'seabed',
-  'concrete',
-  'water',
+  'blush',
+  'sage',
+] as const;
+
+export const MOTIFS = [
   'none',
-  'snow',
-  'dirt',
-  'rock',
-  'wood',
-] as const;
-
-export const DIORAMA_PROP_KINDS = [
-  'phone',
-  'package',
-  'package_stack',
-  'router',
-  'tower',
-  'building',
-  'cable',
-  'repeater',
-  'satellite',
-  'clock',
-  'server_rack',
-  'pixel_grid',
-  'tree',
-  'palm',
-  'rock',
-  'sign',
-  'boat',
-  'anchor',
-  'arrow',
-  'data_packet',
-  'number_card',
-  'heart',
-  'dna',
-  'custom',
-] as const;
-
-export const PRIMITIVE_KINDS = [
-  'box',
-  'sphere',
-  'cone',
-  'cylinder',
-  'torus',
-  'capsule',
+  'dots',
+  'grid',
+  'rings',
+  'waves',
+  'burst',
 ] as const;
 
 export const ICON_NAMES = [
@@ -286,15 +281,17 @@ export const ICON_NAMES = [
 ] as const;
 
 export type SceneTemplate = (typeof SCENE_TEMPLATES)[number];
+export type InfographicCardKind = (typeof INFOGRAPHIC_CARD_KINDS)[number];
+export type LayoutMode = (typeof LAYOUT_MODES)[number];
+export type PresenterPose = (typeof PRESENTER_POSES)[number];
+export type ContextPropMood = (typeof CONTEXT_PROP_MOODS)[number];
+export type ColumnTone = (typeof COLUMN_TONES)[number];
+export type ContextPropKind = (typeof CONTEXT_PROP_KINDS)[number];
 export type TransitionType = (typeof TRANSITION_TYPES)[number];
 export type SfxName = (typeof SFX_NAMES)[number];
 export type BgmMood = (typeof BGM_MOODS)[number];
-export type BackgroundVariant = (typeof BACKGROUND_VARIANTS)[number];
-export type DioramaEnvironment = (typeof DIORAMA_ENVIRONMENTS)[number];
-export type DioramaCamera = (typeof DIORAMA_CAMERAS)[number];
-export type DioramaLighting = (typeof DIORAMA_LIGHTING)[number];
-export type DioramaGround = (typeof DIORAMA_GROUNDS)[number];
-export type DioramaPropKind = (typeof DIORAMA_PROP_KINDS)[number];
+export type CanvasTone = (typeof CANVAS_TONES)[number];
+export type Motif = (typeof MOTIFS)[number];
 export type IconName = (typeof ICON_NAMES)[number];
 
 export interface WordTimestamp {
@@ -321,12 +318,14 @@ export interface StatBlock {
   value: string;
   label: string;
   caption: string;
+  tone: ColumnTone;
   bars: StatBar[];
 }
 
 export interface ComparisonSide {
   label: string;
   title: string;
+  tone: ColumnTone;
   points: string[];
 }
 
@@ -352,45 +351,122 @@ export interface QuoteBlock {
   stamp: string;
 }
 
+export interface QuizOption {
+  key: 'A' | 'B' | 'C';
+  text: string;
+  highlight: boolean;
+}
+
 export interface CtaBlock {
   question: string;
   prompt: string;
+  options: QuizOption[];
   keywords: string[];
 }
 
-export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
-
-export interface PrimitiveShape {
-  shape: PrimitiveKind;
-  position: [number, number, number];
-  scale: [number, number, number];
-  rotation: [number, number, number];
-  color: string;
-  emissive: number;
+export interface ReceiptRow {
+  label: string;
+  value: string;
+  highlight: boolean;
 }
 
-export interface DioramaProp {
-  kind: DioramaPropKind;
-  object_id: string;
+export interface ReceiptBlock {
+  title: string;
+  rows: ReceiptRow[];
+  total_label: string;
+  total_value: string;
+  stamp_text: string;
+  stamp_tone: ColumnTone;
+}
+
+export interface NumberGridBlock {
+  title: string;
+  total: number;
+  filled: number;
+  columns: number;
+  unit_label: string;
+}
+
+export interface FormulaStep {
+  step_number: number;
+  label: string;
+  badge_text: string;
+  icon: IconName;
+  tone: ColumnTone;
+}
+
+export interface FormulaBlock {
+  steps: FormulaStep[];
+  result_label: string;
+  result_value: string;
+  result_tone: ColumnTone;
+}
+
+export interface IconColumnItem {
+  title: string;
+  subtitle: string;
+  icon: IconName;
+  tone: ColumnTone;
+}
+
+export interface IconColumnsBlock {
+  columns: IconColumnItem[];
+}
+
+export interface InfographicBlock {
+  card_kind: InfographicCardKind;
+  progressive_items: string[];
+  receipt: ReceiptBlock;
+  number_grid: NumberGridBlock;
+  formula: FormulaBlock;
+  icon_columns: IconColumnsBlock;
+}
+
+export interface VectorLayer {
+  kind: 'rect' | 'circle' | 'ellipse' | 'polygon' | 'path' | 'line';
+  fill: string;
+  stroke: string;
+  stroke_width: number;
   x: number;
   y: number;
-  z: number;
-  scale: number;
-  rotation_y: number;
-  emphasis: boolean;
-  primitives: PrimitiveShape[];
+  width: number;
+  height: number;
+  rx: number;
+  cx: number;
+  cy: number;
+  r: number;
+  ry: number;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  points: string;
+  d: string;
+  rotation: number;
 }
 
-export interface DioramaConfig {
-  environment: DioramaEnvironment;
-  camera: DioramaCamera;
-  lighting: DioramaLighting;
-  ground: DioramaGround;
-  fog: number;
-  sky_color: string;
-  ground_color: string;
-  accent_color: string;
-  props: DioramaProp[];
+export interface ContextProp {
+  object_id: string;
+  label: string;
+  prop_kind: ContextPropKind;
+  mood: ContextPropMood;
+  scale: number;
+  rotation: number;
+  emphasis: boolean;
+  layers: VectorLayer[];
+}
+
+export interface SceneCanvas {
+  tone: CanvasTone;
+  layout_mode: LayoutMode;
+  chapter_kicker: string;
+  chapter_title: string;
+  highlight_words: string[];
+  presenter_pose: PresenterPose;
+  speech_bubble: string;
+  motif: Motif;
+  source_note: string;
+  props: ContextProp[];
 }
 
 export interface Scene {
@@ -404,7 +480,6 @@ export interface Scene {
   subheadline: string;
   icon: IconName;
   accent_color: string;
-  background_variant: BackgroundVariant;
   transition_in: TransitionType;
   transition_out: TransitionType;
   bullets: string[];
@@ -413,7 +488,8 @@ export interface Scene {
   process: ProcessBlock;
   quote: QuoteBlock;
   cta: CtaBlock;
-  diorama: DioramaConfig;
+  infographic: InfographicBlock;
+  canvas: SceneCanvas;
   sfx: SceneSfxCue[];
   words: WordTimestamp[];
 }
@@ -427,6 +503,7 @@ export interface Theme {
   text: string;
   muted: string;
   success: string;
+  danger: string;
   gradient_start: string;
   gradient_end: string;
   font_family: string;
@@ -510,18 +587,21 @@ export interface ProductionBundle {
   social: SocialMetadata;
 }
 
-/**
- * Small runtime guard for the few invariants that would otherwise crash
- * Remotion at frame 0. Python performs the exhaustive validation; this guard
- * turns a bad hand-edited JSON file into a clear error instead of `undefined`.
- */
-export function assertProductionBundle(value: unknown): asserts value is ProductionBundle {
+export function assertProductionBundle(
+  value: unknown,
+): asserts value is ProductionBundle {
   if (typeof value !== 'object' || value === null) {
     throw new Error('production_bundle.json: root must be an object');
   }
 
   const bundle = value as Partial<ProductionBundle>;
-  if (!bundle.meta || !bundle.render || !bundle.theme || !bundle.audio || !bundle.social) {
+  if (
+    !bundle.meta ||
+    !bundle.render ||
+    !bundle.theme ||
+    !bundle.audio ||
+    !bundle.social
+  ) {
     throw new Error('production_bundle.json: missing meta/render/theme/audio/social');
   }
   if (!Array.isArray(bundle.scenes)) {
@@ -532,19 +612,33 @@ export function assertProductionBundle(value: unknown): asserts value is Product
       `production_bundle.json: expected ${MIN_SCENES}-${MAX_SCENES} scenes, got ${bundle.scenes.length}`,
     );
   }
-  if (bundle.meta.total_duration_in_frames !== bundle.scenes.reduce((sum, scene) => sum + scene.duration_in_frames, 0)) {
+  if (
+    bundle.meta.total_duration_in_frames !==
+    bundle.scenes.reduce((sum, scene) => sum + scene.duration_in_frames, 0)
+  ) {
     throw new Error('production_bundle.json: scene durations do not match meta');
   }
 
   for (const scene of bundle.scenes) {
     if (!Array.isArray(scene.words) || !Array.isArray(scene.sfx)) {
-      throw new Error(`production_bundle.json: ${scene.id} is missing words/sfx arrays`);
+      throw new Error(
+        `production_bundle.json: ${scene.id} is missing words/sfx arrays`,
+      );
     }
-    if (!scene.stat || !scene.comparison || !scene.process || !scene.quote || !scene.cta) {
-      throw new Error(`production_bundle.json: ${scene.id} is missing a content block`);
+    if (
+      !scene.stat ||
+      !scene.comparison ||
+      !scene.process ||
+      !scene.quote ||
+      !scene.cta ||
+      !scene.infographic
+    ) {
+      throw new Error(
+        `production_bundle.json: ${scene.id} is missing a content/infographic block`,
+      );
     }
-    if (!scene.diorama || !Array.isArray(scene.diorama.props)) {
-      throw new Error(`production_bundle.json: ${scene.id} is missing its diorama`);
+    if (!scene.canvas || !Array.isArray(scene.canvas.props)) {
+      throw new Error(`production_bundle.json: ${scene.id} is missing its canvas`);
     }
   }
 }

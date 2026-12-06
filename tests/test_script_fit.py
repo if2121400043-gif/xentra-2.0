@@ -66,14 +66,12 @@ def test_script_draft_allows_a_short_draft() -> None:
     assert script_word_count(script) == 271
 
 
-def test_fit_script_word_count_pads_short_draft() -> None:
+def test_fit_script_word_count_does_not_inject_generic_filler() -> None:
     script = _script_with_words(271)
     fitted = fit_script_word_count(script)
 
-    assert MIN_WORDS <= script_word_count(fitted) <= MAX_WORDS
-    assert len(fitted.scenes) == len(script.scenes)
-    assert fitted.scenes[0].narration == script.scenes[0].narration
-    assert fitted.scenes[-1].narration == script.scenes[-1].narration
+    assert fitted is script
+    assert script_word_count(fitted) == 271
 
 
 def test_fit_script_word_count_trims_long_draft() -> None:

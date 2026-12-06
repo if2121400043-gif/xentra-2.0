@@ -65,22 +65,19 @@ def _topic_object(object_id: str = "sleep_brain") -> dict:
         "id": object_id,
         "label": "Otak yang sedang tidur",
         "description": "Otak dengan gelombang tidur dan memori yang mengendap.",
-        "primitives": [
-            {
-                "shape": "sphere",
-                "position": [0, 1.0, 0],
-                "scale": [1.6, 1.2, 1.4],
-                "color": "pink",
-            },
-            {
-                "shape": "torus",
-                "position": [0, 1.9, 0],
-                "scale": [0.8, 0.4, 0.8],
-                "rotation": [90, 0, 0],
-                "color": "#F5B942",
-            },
-        ],
+        "prop_kind": "brain_sleep",
+        "layers": [],
     }
+
+
+_LAYOUT_CYCLE = [
+    "hero_stage",
+    "split_editorial",
+    "infographic_focus",
+    "presenter_spotlight",
+    "story_panel",
+    "quiz_stage",
+]
 
 
 def _visual_scene(
@@ -91,10 +88,12 @@ def _visual_scene(
     return SceneVisual(
         index=index,
         icon=icon,
-        diorama_props=[
+        layout_mode=_LAYOUT_CYCLE[index % len(_LAYOUT_CYCLE)],
+        illustration_props=[
             {
-                "kind": "custom",
                 "object_id": object_id,
+                "mood": "normal",
+                "scale": 1.0,
                 "emphasis": True,
             }
         ],
@@ -114,7 +113,7 @@ def test_visual_plan_accepts_egg_scenes() -> None:
     assert plan.scenes[2].icon is IconName.EGG
     assert plan.scenes[3].icon is IconName.EGG
     assert plan.topic_objects[0].id == "sleep_brain"
-    assert plan.scenes[0].diorama_props[0].kind.value == "custom"
+    assert plan.scenes[0].illustration_props[0].object_id == "sleep_brain"
 
 
 def test_visual_plan_auto_injects_topic_object_in_every_scene() -> None:
@@ -123,15 +122,15 @@ def test_visual_plan_auto_injects_topic_object_in_every_scene() -> None:
         _visual_scene(index, icon)
         for index, icon in enumerate(icons, start=1)
     ]
-    scenes[4].diorama_props = []
+    scenes[4].illustration_props = []
 
     plan = VisualDesignPlan(
         topic_objects=[_topic_object()],
         scenes=scenes,
     )
 
-    assert plan.scenes[4].diorama_props[0].kind.value == "custom"
-    assert plan.scenes[4].diorama_props[0].object_id == "sleep_brain"
+    assert plan.scenes[4].illustration_props[0].object_id == "sleep_brain"
+    assert plan.scenes[4].illustration_props[0].emphasis is True
 
 
 def test_visual_plan_repairs_unknown_topic_object_reference() -> None:
@@ -145,36 +144,77 @@ def test_visual_plan_repairs_unknown_topic_object_reference() -> None:
     )
 
     assert all(
-        scene.diorama_props[0].object_id == "sleep_brain"
+        scene.illustration_props[0].object_id == "sleep_brain"
         for scene in plan.scenes
     )
 
 
-def test_topic_object_normalizes_id_and_primitive_values() -> None:
-    from xentra.schemas import PrimitiveKind, TopicObject
+def test_visual_plan_requires_dynamic_layout_variety() -> None:
+    icons = ["Eye", "Brain", "Egg", "Flame", "Sparkles"] + ["Sparkles"] * 10
+    scenes = [
+        SceneVisual(
+            index=index,
+            icon=icon,
+            layout_mode="split_editorial",
+            illustration_props=[{"object_id": "sleep_brain"}],
+        )
+        for index, icon in enumerate(icons, start=1)
+    ]
+
+    with pytest.raises(ValidationError, match="at least 3 distinct layout_mode"):
+        VisualDesignPlan(
+            topic_objects=[_topic_object()],
+            scenes=scenes,
+        )
+
+
+def test_scene_visual_normalizes_canvas_fields() -> None:
+    visual = SceneVisual(
+        index=1,
+        canvas_tone="warm",
+        motif="lines",
+        presenter_pose="pointing",
+        card_kind="receipt",
+        layout_mode="hero",
+        chapter_title="Asal usul",
+        highlight_words=["tidur", "tidur", "otak"],
+    )
+
+    assert visual.canvas_tone.value == "paper"
+    assert visual.motif.value == "grid"
+    assert visual.presenter_pose.value == "explaining"
+    assert visual.card_kind.value == "receipt_stamp"
+    assert visual.layout_mode.value == "hero_stage"
+    assert visual.highlight_words == ["tidur", "otak"]
+
+
+def test_topic_object_normalizes_id_and_vector_layers() -> None:
+    from xentra.schemas import ContextPropKind, TopicObject
 
     obj = TopicObject.model_validate(
         {
             "id": "Komodo Dragon!",
             "label": "Komodo",
-            "primitives": [
+            "prop_kind": "custom",
+            "layers": [
                 {
-                    "shape": "pyramid",
-                    "position": {"x": 99, "y": -4},
-                    "scale": [0, 99, 1],
-                    "rotation": [0, 0, 0],
-                    "color": "brown",
+                    "kind": "polygon",
+                    "points": "40,160 200,160 120,60",
+                    "cx": 999,
+                    "stroke_width": 99,
+                    "fill": "brown",
                 }
             ],
         }
     )
 
     assert obj.id == "komodo_dragon"
-    primitive = obj.primitives[0]
-    assert primitive.shape is PrimitiveKind.CONE
-    assert primitive.position == (4.0, 0.0, 0.0)
-    assert primitive.scale == (0.05, 6.0, 1.0)
-    assert primitive.color == "#7A5236"
+    assert obj.prop_kind is ContextPropKind.CUSTOM
+    layer = obj.layers[0]
+    assert layer.kind == "polygon"
+    assert layer.cx == 280.0
+    assert layer.stroke_width == 12.0
+    assert layer.fill == "#7A5236"
 
 
 def test_dummy_bundle_is_valid(dummy_bundle: ProductionBundle) -> None:

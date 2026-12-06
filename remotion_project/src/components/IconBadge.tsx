@@ -28,32 +28,16 @@ export const IconBadge = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: size * 0.28,
-        background: `linear-gradient(145deg, ${withAlpha(
-          accent,
-          muted ? 0.14 : 0.26,
-        )} 0%, ${withAlpha(theme.surface, 0.82)} 100%)`,
-        border: `1.5px solid ${withAlpha(accent, muted ? 0.24 : 0.52)}`,
-        boxShadow: `0 24px 60px ${withAlpha('#000000', 0.32)}, inset 0 1px 0 ${withAlpha(
-          '#FFFFFF',
-          0.18,
-        )}, 0 0 50px ${withAlpha(accent, muted ? 0.12 : 0.28)}`,
-        backdropFilter: 'blur(16px)',
+        borderRadius: size * 0.24,
+        background: withAlpha(accent, muted ? 0.14 : 0.28),
+        border: `3px solid ${theme.text}`,
+        boxShadow: `4px 5px 0 ${withAlpha(theme.text, 0.16)}`,
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: size * 0.1,
-          borderRadius: size * 0.2,
-          border: `1px solid ${withAlpha('#FFFFFF', 0.08)}`,
-        }}
-      />
       <Icon
-        size={size * 0.48}
-        color={accent}
-        strokeWidth={1.65}
-        style={{filter: `drop-shadow(0 0 16px ${withAlpha(accent, 0.7)})`}}
+        size={size * 0.46}
+        color={theme.text}
+        strokeWidth={1.9}
       />
     </div>
   );

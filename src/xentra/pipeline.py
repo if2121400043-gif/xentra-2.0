@@ -465,19 +465,38 @@ class Pipeline:
             return script
 
         if words < MIN_WORDS:
-            fitted = fit_script_word_count(script)
-            fitted_words = script_word_count(fitted)
-            if MIN_WORDS <= fitted_words <= MAX_WORDS:
-                logger.warning(
-                    "Script %s had %s words; padded to %s with neutral transitions",
-                    stage,
-                    words,
-                    fitted_words,
+            if deterministic:
+                raise PipelineError(
+                    f"script {stage} has {words} words, below {MIN_WORDS} "
+                    "minimum without generic filler padding"
                 )
-                return fitted
+            current = script
+            for attempt in range(1, 3):
+                words = script_word_count(current)
+                if words >= MIN_WORDS:
+                    return current
+                feedback = (
+                    f"Naskah saat ini {words} kata, kurang dari batas minimal "
+                    f"{MIN_WORDS} kata. Tambahkan sekitar {MIN_WORDS - words} "
+                    "kata berisi detail teknis atau contoh nyata yang sudah ada "
+                    "di riset (tanpa kalimat pengisi generik). Pertahankan "
+                    "jumlah adegan dan pertanyaan penutup."
+                )
+                current = self._role(
+                    run_dir,
+                    "scriptwriter",
+                    prompts.script_revision_input(current, feedback),
+                    ScriptDraft,
+                    artifact_name=f"script_expand_{stage}_{attempt}",
+                )
+            final_words = script_word_count(current)
+            if MIN_WORDS <= final_words <= MAX_WORDS:
+                return current
+            if final_words > MAX_WORDS:
+                return fit_script_word_count(current)
             raise PipelineError(
-                f"script {stage} has {words} words and could not be padded into "
-                f"the {MIN_WORDS}-{MAX_WORDS} range"
+                f"script {stage} stayed below {MIN_WORDS} words after "
+                f"expansion; got {final_words}"
             )
 
         if deterministic:

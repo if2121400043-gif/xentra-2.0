@@ -10,8 +10,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .schemas import DioramaPropKind, ScriptDraft, TopicObject, VisualDesignPlan
-from .script_fit import PAD_SENTENCES
+from .schemas import ScriptDraft, TopicObject, VisualDesignPlan
 
 # Function words are deliberately excluded so the overlap check compares the
 # concrete subject/action, not "yang", "dan", or "di".
@@ -206,16 +205,6 @@ def _anchor_gate_state(
     return required, shared, focus_content, literal_content
 
 
-def _pad_spans(narration: str) -> list[tuple[int, int]]:
-    spans: list[tuple[int, int]] = []
-    for sentence in PAD_SENTENCES:
-        start = narration.find(sentence)
-        while start != -1:
-            spans.append((start, start + len(sentence)))
-            start = narration.find(sentence, start + 1)
-    return spans
-
-
 def _best_anchor(
     narration: str,
     reference: str,
@@ -226,8 +215,7 @@ def _best_anchor(
 
     This is a safety net for anchors that were paraphrased or omitted. It only
     changes the quote, never the visual description, so the model still has to
-    describe props and action that match the narration. Neutral padding
-    sentences are excluded because they are not scene-specific.
+    describe props and action that match the narration.
     """
 
     matches = list(_TOKEN_PATTERN.finditer(narration))
@@ -235,46 +223,35 @@ def _best_anchor(
         return ""
     tokens = [match.group(0).lower() for match in matches]
     reference_content = _content_tokens(reference)
-    pad_spans = _pad_spans(narration)
     best: tuple[tuple[int, int, int, int, int, int], int, int] | None = None
 
-    for allow_padding in (False, True):
-        for width in range(3, min(16, len(tokens)) + 1):
-            for start in range(len(tokens) - width + 1):
-                window = tokens[start : start + width]
-                key = " ".join(window)
-                if key in used:
-                    continue
-                char_start = matches[start].start()
-                end = start + width - 1
-                char_end = matches[end].end()
-                if not allow_padding and any(
-                    char_start < pad_end and pad_start < char_end
-                    for pad_start, pad_end in pad_spans
-                ):
-                    continue
-                content = {
-                    token
-                    for token in window
-                    if len(token) >= 3 and token not in _STOPWORDS
-                }
-                focus = (content - topic_content) or content
-                required = _focus_required_count(focus)
-                shared = len(focus & reference_content)
-                missing = max(0, required - shared)
-                score = (
-                    1 if shared >= required else 0,
-                    -missing,
-                    1 if tokens[end] not in _TRAILING_BAD else 0,
-                    -abs(width - 9),
-                    len(focus),
-                    shared,
-                    -start,
-                )
-                if best is None or score > best[0]:
-                    best = (score, start, start + width)
-        if best is not None:
-            break
+    for width in range(3, min(16, len(tokens)) + 1):
+        for start in range(len(tokens) - width + 1):
+            window = tokens[start : start + width]
+            key = " ".join(window)
+            if key in used:
+                continue
+            end = start + width - 1
+            content = {
+                token
+                for token in window
+                if len(token) >= 3 and token not in _STOPWORDS
+            }
+            focus = (content - topic_content) or content
+            required = _focus_required_count(focus)
+            shared = len(focus & reference_content)
+            missing = max(0, required - shared)
+            score = (
+                1 if shared >= required else 0,
+                -missing,
+                1 if tokens[end] not in _TRAILING_BAD else 0,
+                -abs(width - 9),
+                len(focus),
+                shared,
+                -start,
+            )
+            if best is None or score > best[0]:
+                best = (score, start, start + width)
     if best is None:
         return ""
     _, start, end = best
@@ -383,11 +360,7 @@ def visual_scene_repair_targets(
         script_scene = script_by_index.get(scene.index)
         anchor_content = _content_tokens(scene.context_anchor)
         literal_content = _content_tokens(scene.literal_visual)
-        custom_ids = [
-            prop.object_id
-            for prop in scene.diorama_props
-            if prop.kind is DioramaPropKind.CUSTOM
-        ]
+        custom_ids = [prop.object_id for prop in scene.illustration_props]
         topic_content: set[str] = set()
         for object_id in custom_ids:
             topic_content |= _topic_tokens(topic_by_id, object_id)
@@ -407,15 +380,20 @@ def visual_scene_repair_targets(
                     for object_id in custom_ids
                     if object_id in topic_by_id
                 ],
-                "environment": scene.diorama_environment.value,
-                "ground": scene.diorama_ground.value,
-                "props": [
+                "layout_mode": scene.layout_mode.value,
+                "card_kind": scene.card_kind.value,
+                "canvas_tone": scene.canvas_tone.value,
+                "motif": scene.motif.value,
+                "presenter_pose": scene.presenter_pose.value,
+                "prop_mood": scene.prop_mood.value,
+                "illustrations": [
                     {
-                        "kind": prop.kind.value,
                         "object_id": prop.object_id,
+                        "mood": prop.mood.value,
+                        "scale": prop.scale,
                         "emphasis": prop.emphasis,
                     }
-                    for prop in scene.diorama_props
+                    for prop in scene.illustration_props
                 ],
             }
         )
@@ -430,9 +408,9 @@ def visual_context_issues(
 
     The checks are intentionally literal. An anchor must be a verbatim slice of
     the scene narration, and the literal visual must reuse its concrete
-    subject/action and mention the scene's custom topic object. This catches the
-    common failure where every scene gets the same generic diorama regardless of
-    what the narration is actually explaining.
+    subject/action and mention the scene's topic illustration. This catches the
+    common failure where every scene gets the same generic vector layout
+    regardless of what the narration is actually explaining.
     """
 
     issues: list[str] = []
@@ -493,11 +471,7 @@ def visual_context_issues(
                 "subject, action, or place"
             )
 
-        custom_ids = [
-            prop.object_id
-            for prop in scene.diorama_props
-            if prop.kind is DioramaPropKind.CUSTOM
-        ]
+        custom_ids = [prop.object_id for prop in scene.illustration_props]
         topic_content: set[str] = set()
         for object_id in custom_ids:
             topic_content |= _topic_tokens(topic_by_id, object_id)
@@ -534,7 +508,7 @@ def visual_context_issues(
         if topic_content and literal_content and not (topic_content & literal_content):
             issues.append(
                 f"scene {scene.index}: literal_visual does not mention the "
-                "custom topic object it puts on screen"
+                "topic illustration it puts on screen"
             )
 
         anchor_key = " ".join(anchor_tokens)

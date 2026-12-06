@@ -5,7 +5,7 @@ import pytest
 from xentra.bundle_builder import (
     BundleBuildError,
     _fit_scene_durations,
-    _resolve_props,
+    _resolve_illustrations,
 )
 from xentra.schemas import (
     MAX_TOTAL_FRAMES,
@@ -56,54 +56,55 @@ def _komodo() -> TopicObject:
         {
             "id": "komodo",
             "label": "Komodo",
-            "primitives": [
+            "prop_kind": "custom",
+            "layers": [
                 {
-                    "shape": "capsule",
-                    "position": [0, 0.6, 0],
-                    "scale": [0.9, 0.6, 2.2],
-                    "color": "#6B5A45",
+                    "kind": "ellipse",
+                    "cx": 120,
+                    "cy": 130,
+                    "rx": 65,
+                    "ry": 32,
+                    "fill": "#6B5A45",
                 },
                 {
-                    "shape": "cone",
-                    "position": [0, 0.9, 1.3],
-                    "scale": [0.5, 0.5, 0.7],
-                    "color": "brown",
+                    "kind": "polygon",
+                    "points": "175,115 215,125 180,145",
+                    "fill": "brown",
                 },
             ],
         }
     )
 
 
-def test_resolve_props_embeds_topic_object_primitives() -> None:
+def test_resolve_illustrations_embeds_topic_object_layers() -> None:
     visual = SceneVisual(
         index=2,
-        diorama_props=[
+        illustration_props=[
             {
-                "kind": "custom",
                 "object_id": "komodo",
-                "x": 0.4,
+                "mood": "alert",
+                "scale": 1.1,
+                "rotation": -5.0,
                 "emphasis": True,
             },
-            {"kind": "rock", "x": -2.0},
         ],
     )
 
-    props = _resolve_props(visual, {"komodo": _komodo()})
+    props = _resolve_illustrations(visual, {"komodo": _komodo()})
 
-    assert props[0]["kind"] == "custom"
     assert props[0]["object_id"] == "komodo"
-    assert len(props[0]["primitives"]) == 2
-    assert props[0]["primitives"][0]["shape"] == "capsule"
-    assert props[1]["primitives"] == []
+    assert props[0]["label"] == "Komodo"
+    assert props[0]["mood"] == "alert"
+    assert props[0]["prop_kind"] == "custom"
+    assert len(props[0]["layers"]) == 2
+    assert props[0]["layers"][0]["kind"] == "ellipse"
 
 
-def test_resolve_props_rejects_missing_topic_object() -> None:
+def test_resolve_illustrations_rejects_missing_topic_object() -> None:
     visual = SceneVisual(
         index=2,
-        diorama_props=[
-            {"kind": "custom", "object_id": "missing_object"},
-        ],
+        illustration_props=[{"object_id": "missing_object"}],
     )
 
     with pytest.raises(BundleBuildError, match="unknown topic object"):
-        _resolve_props(visual, {"komodo": _komodo()})
+        _resolve_illustrations(visual, {"komodo": _komodo()})

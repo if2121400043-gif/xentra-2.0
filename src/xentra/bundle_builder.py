@@ -14,9 +14,6 @@ from .schemas import (
     MIN_WORDS,
     SCENE_TAIL_FRAMES,
     ContentBrief,
-    DioramaGround,
-    DioramaLighting,
-    DioramaPropKind,
     ProductionBundle,
     ResearchDossier,
     SceneVisual,
@@ -24,6 +21,7 @@ from .schemas import (
     SocialMetadata,
     SoundDesignPlan,
     Storyboard,
+    StoryboardScene,
     VisualDesignPlan,
     VoicePlan,
     word_count,
@@ -98,8 +96,6 @@ def _fit_scene_durations(
 
     surplus = total - MAX_TOTAL_FRAMES
 
-    # The final scene's tail is silence after the last word. Trim it first so
-    # no narration word moves relative to its visual scene.
     last_floor = max(min_frames, audio_frames[-1])
     take = min(durations[-1] - last_floor, surplus)
     durations[-1] -= take
@@ -129,103 +125,84 @@ def _fit_scene_durations(
     return durations
 
 
-def _mix_hex(start: str, end: str, amount: float) -> str:
-    """Blend two validated hex colors without pulling in a color library."""
-    span = max(0.0, min(1.0, amount))
-
-    def channels(value: str) -> tuple[int, int, int]:
-        raw = value.lstrip("#")
-        return tuple(int(raw[index : index + 2], 16) for index in (0, 2, 4))
-
-    left = channels(start)
-    right = channels(end)
-    return "#" + "".join(
-        f"{round(a + (b - a) * span):02X}"
-        for a, b in zip(left, right, strict=True)
-    )
-
-
-def _diorama_colors(
-    palette: Any,
-    lighting: DioramaLighting,
-    ground: DioramaGround,
-) -> tuple[str, str]:
-    if lighting == DioramaLighting.DAY:
-        sky = _mix_hex(palette.secondary, palette.background, 0.28)
-    elif lighting == DioramaLighting.SUNSET:
-        sky = _mix_hex(palette.accent, palette.gradient_start, 0.42)
-    elif lighting == DioramaLighting.UNDERWATER:
-        sky = _mix_hex(palette.background, palette.primary, 0.34)
-    elif lighting == DioramaLighting.NIGHT:
-        sky = _mix_hex(palette.background, "#020617", 0.42)
-    else:
-        sky = _mix_hex(palette.surface, palette.background, 0.45)
-
-    if ground == DioramaGround.SAND:
-        ground_color = "#D5CEC3"
-    elif ground == DioramaGround.GRASS:
-        ground_color = _mix_hex(palette.secondary, palette.success, 0.55)
-    elif ground == DioramaGround.SEABED:
-        ground_color = _mix_hex(palette.primary, palette.background, 0.5)
-    elif ground == DioramaGround.WATER:
-        ground_color = _mix_hex(palette.secondary, palette.primary, 0.45)
-    elif ground == DioramaGround.CONCRETE:
-        ground_color = _mix_hex(palette.surface, palette.background, 0.3)
-    elif ground == DioramaGround.SNOW:
-        ground_color = _mix_hex("#E8EEF2", palette.secondary, 0.12)
-    elif ground == DioramaGround.DIRT:
-        ground_color = _mix_hex("#6B543C", palette.surface, 0.35)
-    elif ground == DioramaGround.ROCK:
-        ground_color = _mix_hex("#5C6168", palette.surface, 0.3)
-    elif ground == DioramaGround.WOOD:
-        ground_color = _mix_hex("#6B4A2F", palette.surface, 0.25)
-    else:
-        ground_color = palette.background
-    return sky, ground_color
-
-
-def _resolve_props(
+def _resolve_illustrations(
     visual: SceneVisual,
     topic_objects: dict[str, Any],
 ) -> list[dict[str, Any]]:
+    """Resolve 2D topic prop placements into concrete vector prop definitions."""
     props: list[dict[str, Any]] = []
-    for prop in visual.diorama_props:
-        data = prop.model_dump(mode="json")
-        if prop.kind == DioramaPropKind.CUSTOM:
-            source = topic_objects.get(prop.object_id)
-            if source is None:
-                raise BundleBuildError(
-                    f"scene {visual.index} references unknown topic object "
-                    f"{prop.object_id!r}"
-                )
-            data["primitives"] = [
-                primitive.model_dump(mode="json")
-                for primitive in source.primitives
-            ]
-        else:
-            data["primitives"] = []
-        props.append(data)
+    for prop in visual.illustration_props:
+        source = topic_objects.get(prop.object_id)
+        if source is None:
+            raise BundleBuildError(
+                f"scene {visual.index} references unknown topic object "
+                f"{prop.object_id!r}"
+            )
+        mood = prop.mood.value if prop.mood else visual.prop_mood.value
+        props.append(
+            {
+                "object_id": prop.object_id,
+                "label": source.label,
+                "prop_kind": source.prop_kind.value,
+                "mood": mood,
+                "scale": prop.scale,
+                "rotation": prop.rotation,
+                "emphasis": prop.emphasis,
+                "layers": [
+                    layer.model_dump(mode="json") for layer in source.layers
+                ],
+            }
+        )
     return props
 
 
-def _diorama_block(
+def _canvas_block(
     visual: SceneVisual,
-    palette: Any,
+    story: StoryboardScene,
     topic_objects: dict[str, Any],
 ) -> dict[str, Any]:
-    sky, ground_color = _diorama_colors(
-        palette, visual.diorama_lighting, visual.diorama_ground
-    )
     return {
-        "environment": visual.diorama_environment.value,
-        "camera": visual.diorama_camera.value,
-        "lighting": visual.diorama_lighting.value,
-        "ground": visual.diorama_ground.value,
-        "fog": max(0.0, min(1.0, visual.diorama_fog)),
-        "sky_color": sky,
-        "ground_color": ground_color,
-        "accent_color": visual.accent_color,
-        "props": _resolve_props(visual, topic_objects),
+        "tone": visual.canvas_tone.value,
+        "layout_mode": visual.layout_mode.value,
+        "chapter_kicker": visual.chapter_kicker or story.chapter_kicker,
+        "chapter_title": visual.chapter_title or story.chapter_title or story.headline,
+        "highlight_words": visual.highlight_words,
+        "presenter_pose": visual.presenter_pose.value,
+        "speech_bubble": visual.speech_bubble,
+        "motif": visual.motif.value,
+        "source_note": visual.source_note or story.source_note,
+        "props": _resolve_illustrations(visual, topic_objects),
+    }
+
+
+def _infographic_block(visual: SceneVisual) -> dict[str, Any]:
+    return {
+        "card_kind": visual.card_kind.value,
+        "progressive_items": visual.progressive_items,
+        "receipt": {
+            "title": visual.receipt_title,
+            "rows": [row.model_dump(mode="json") for row in visual.receipt_rows],
+            "total_label": visual.receipt_total_label,
+            "total_value": visual.receipt_total_value,
+            "stamp_text": visual.stamp_text,
+            "stamp_tone": visual.stamp_tone.value,
+        },
+        "number_grid": {
+            "title": visual.grid_title,
+            "total": visual.grid_total,
+            "filled": visual.grid_filled,
+            "columns": visual.grid_columns,
+            "unit_label": visual.grid_unit_label,
+        },
+        "formula": {
+            "steps": [step.model_dump(mode="json") for step in visual.formula_steps],
+            "result_label": visual.formula_result_label,
+            "result_value": visual.formula_result_value,
+            "result_tone": visual.formula_result_tone.value,
+        },
+        "icon_columns": {
+            "columns": [col.model_dump(mode="json") for col in visual.icon_columns],
+        },
     }
 
 
@@ -285,6 +262,12 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
             for word in speech.words
         ]
 
+        cta_options = (
+            [opt.model_dump(mode="json") for opt in visual.quiz_options]
+            if visual.quiz_options
+            else []
+        )
+
         scenes.append(
             {
                 "id": f"scene_{story.index:02d}",
@@ -297,7 +280,6 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                 "subheadline": story.subheadline,
                 "icon": visual.icon.value,
                 "accent_color": visual.accent_color,
-                "background_variant": visual.background_variant.value,
                 "transition_in": story.transition_in.value,
                 "transition_out": story.transition_out.value,
                 "bullets": story.bullets,
@@ -313,11 +295,13 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                     "left": {
                         "label": story.compare_left_label,
                         "title": story.compare_left_title,
+                        "tone": story.compare_left_tone.value,
                         "points": story.compare_left_points,
                     },
                     "right": {
                         "label": story.compare_right_label,
                         "title": story.compare_right_title,
+                        "tone": story.compare_right_tone.value,
                         "points": story.compare_right_points,
                     },
                     "verdict": story.compare_verdict,
@@ -336,9 +320,11 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
                 "cta": {
                     "question": story.cta_question,
                     "prompt": story.cta_prompt,
+                    "options": cta_options,
                     "keywords": story.cta_keywords,
                 },
-                "diorama": _diorama_block(visual, palette, topic_objects),
+                "infographic": _infographic_block(visual),
+                "canvas": _canvas_block(visual, story, topic_objects),
                 "sfx": _scene_sfx(inputs.sound, story.index, duration),
                 "words": words,
             }
@@ -383,23 +369,24 @@ def build_bundle(inputs: BundleInputs) -> ProductionBundle:
             "text": palette.text,
             "muted": palette.muted,
             "success": palette.success,
+            "danger": palette.danger,
             "gradient_start": palette.gradient_start,
             "gradient_end": palette.gradient_end,
         },
         "layout": {
-            "safe_area_top": 170,
-            "safe_area_bottom": 300,
-            "side_padding": 64,
+            "safe_area_top": 190,
+            "safe_area_bottom": 220,
+            "side_padding": 44,
         },
         "subtitle": {
-            "style": "clean",
-            "active_color": "#F5B942",
-            "inactive_color": "#FFFFFF",
-            "stroke_color": "#0A0A0A",
-            "panel_color": "#02061700",
-            "font_size": 64,
-            "max_words_per_line": 4,
-            "bottom_offset": 430,
+            "style": "panel",
+            "active_color": "#F4B844",
+            "inactive_color": "#1E242B",
+            "stroke_color": "#1E242B",
+            "panel_color": "#FFFFFFFF",
+            "font_size": 44,
+            "max_words_per_line": 6,
+            "bottom_offset": 64,
         },
         "scenes": scenes,
         "audio": {

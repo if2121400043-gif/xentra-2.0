@@ -24,17 +24,23 @@ from .schemas import (
     MIN_SCENES,
     MIN_TOTAL_FRAMES,
     MIN_WORDS,
-    BackgroundVariant,
+    ColumnTone,
     ComparisonBlock,
+    ContextPropKind,
+    ContextPropMood,
     CtaBlock,
-    DioramaGround,
-    DioramaLighting,
+    FormulaBlock,
+    IconColumnsBlock,
     IconName,
+    InfographicCardKind,
     LayoutConfig,
-    PrimitiveShapeDraft,
+    LayoutMode,
+    NumberGridBlock,
+    PresenterPose,
     ProcessBlock,
     ProductionBundle,
     QuoteBlock,
+    ReceiptBlock,
     RenderConfig,
     Scene,
     SceneTemplate,
@@ -43,16 +49,22 @@ from .schemas import (
     SubtitleStyle,
     Theme,
     TransitionType,
-    coerce_diorama_camera,
-    coerce_diorama_environment,
-    coerce_diorama_ground,
-    coerce_diorama_lighting,
-    coerce_diorama_prop_kind,
+    VectorLayerDraft,
+    coerce_canvas_tone,
+    coerce_card_kind,
+    coerce_column_tone,
+    coerce_layout_mode,
+    coerce_motif,
+    coerce_presenter_pose,
+    coerce_prop_kind,
+    coerce_prop_mood,
     template_content_issues,
     word_count,
 )
 from .utils.frames import distribute_evenly, fit_durations, frames_to_ms, ms_to_frames
 from .utils.text import slugify, truncate_words
+
+_TRAILING_PUNCT_RE = re.compile(r"^[.,!?;:…\)\]}”’\"']+$")
 
 
 class NormalizationError(RuntimeError):
@@ -106,11 +118,36 @@ def _safe_icon(value: Any) -> str:
         return IconName.LIGHTBULB.value
 
 
-def _safe_background(value: Any) -> str:
-    try:
-        return BackgroundVariant(_as_str(value)).value
-    except ValueError:
-        return BackgroundVariant.AURORA.value
+def _safe_tone(value: Any) -> str:
+    return coerce_canvas_tone(value).value
+
+
+def _safe_motif(value: Any) -> str:
+    return coerce_motif(value).value
+
+
+def _safe_presenter_pose(value: Any) -> str:
+    return coerce_presenter_pose(value).value
+
+
+def _safe_layout_mode(value: Any) -> str:
+    return coerce_layout_mode(value).value
+
+
+def _safe_card_kind(value: Any) -> str:
+    return coerce_card_kind(value).value
+
+
+def _safe_prop_mood(value: Any) -> str:
+    return coerce_prop_mood(value).value
+
+
+def _safe_prop_kind(value: Any) -> str:
+    return coerce_prop_kind(value).value
+
+
+def _safe_column_tone(value: Any) -> str:
+    return coerce_column_tone(value).value
 
 
 def _safe_transition(value: Any) -> str:
@@ -194,6 +231,13 @@ def _normalize_words(
         start_ms = max(0, start_ms)
         end_ms = max(start_ms + 1, end_ms)
 
+        if words and _TRAILING_PUNCT_RE.match(word):
+            prev = words[-1]
+            prev["word"] = f"{prev['word']}{word}"[:80]
+            prev["end_ms"] = max(prev["end_ms"], end_ms)
+            prev["end_frame"] = max(prev["end_frame"], end_frame)
+            continue
+
         words.append(
             {
                 "word": word[:80],
@@ -244,6 +288,7 @@ def _normalize_stat(
     value = _as_str(data.get("value"))[:40]
     label = _as_str(data.get("label"))[:120]
     caption = _as_str(data.get("caption"))[:200]
+    tone = _safe_column_tone(data.get("tone") or ColumnTone.NEUTRAL.value)
 
     bars: list[dict[str, Any]] = []
     for item in _as_list(data.get("bars"))[:5]:
@@ -259,13 +304,19 @@ def _normalize_stat(
 
     if template == SceneTemplate.DATA_COUNTER:
         value = value or "73%"
-        label = label or (subheadline or "Angka mengejutkan")[:120]
+        label = label or (subheadline or headline or "Data Utama")[:120]
         if not bars:
             bars = [{"label": label[:60], "value": 73.0, "display_value": value}]
     elif not value and not label and not bars:
         return StatBlock().model_dump(mode="json")
 
-    return {"value": value, "label": label, "caption": caption, "bars": bars}
+    return {
+        "value": value,
+        "label": label,
+        "caption": caption,
+        "tone": tone,
+        "bars": bars,
+    }
 
 
 def _normalize_comparison(
@@ -278,10 +329,11 @@ def _normalize_comparison(
     left = _as_dict(data.get("left"))
     right = _as_dict(data.get("right"))
 
-    def side(source: Mapping[str, Any]) -> dict[str, Any]:
+    def side(source: Mapping[str, Any], default_tone: str) -> dict[str, Any]:
         return {
             "label": _as_str(source.get("label"))[:40],
             "title": _as_str(source.get("title"))[:80],
+            "tone": _safe_column_tone(source.get("tone") or default_tone),
             "points": [
                 _as_str(point)[:120]
                 for point in _as_list(source.get("points"))[:4]
@@ -289,24 +341,24 @@ def _normalize_comparison(
             ],
         }
 
-    normalized_left = side(left)
-    normalized_right = side(right)
+    normalized_left = side(left, ColumnTone.NEGATIVE.value)
+    normalized_right = side(right, ColumnTone.POSITIVE.value)
     verdict = _as_str(data.get("verdict"))[:160]
 
     if template == SceneTemplate.SPLIT_COMPARE:
         if not normalized_left["title"]:
-            normalized_left["title"] = "Yang sering dipercaya"
+            normalized_left["title"] = "Kondisi Awal"
         if not normalized_left["label"]:
-            normalized_left["label"] = "MITOS"
+            normalized_left["label"] = normalized_left["title"][:20].upper()
         if len(normalized_left["points"]) < 2:
-            normalized_left["points"] = ["Terlihat masuk akal", "Tidak didukung data"]
+            normalized_left["points"] = ["Pola lama tanpa penyesuaian", "Risiko tidak terkontrol"]
         if not normalized_right["title"]:
-            normalized_right["title"] = "Yang sebenarnya"
+            normalized_right["title"] = "Kondisi Optimal"
         if not normalized_right["label"]:
-            normalized_right["label"] = "FAKTA"
+            normalized_right["label"] = normalized_right["title"][:20].upper()
         if len(normalized_right["points"]) < 2:
-            normalized_right["points"] = ["Didukung penelitian", "Bisa dijelaskan"]
-        verdict = verdict or "Faktanya sering berbeda."
+            normalized_right["points"] = ["Didukung mekanisme terukur", "Hasil lebih stabil"]
+        verdict = verdict or (subheadline or headline)[:160]
     elif not any(
         [
             normalized_left["title"],
@@ -346,13 +398,13 @@ def _normalize_process(
     if template == SceneTemplate.PROCESS_FLOW and len(steps) < 2:
         steps = [
             {
-                "title": "Langkah pertama",
+                "title": "Tahap pertama",
                 "description": headline[:180],
                 "icon": IconName.LIGHTBULB.value,
             },
             {
-                "title": "Langkah kedua",
-                "description": (subheadline or "Hasilnya terasa.")[:180],
+                "title": "Tahap kedua",
+                "description": (subheadline or "Mekanisme bekerja efektif.")[:180],
                 "icon": IconName.CHECK_CIRCLE.value,
             },
         ]
@@ -370,7 +422,7 @@ def _normalize_quote(
     data = _as_dict(raw)
     text = _as_str(data.get("text"))[:300]
     attribution = _as_str(data.get("attribution"))[:120]
-    stamp = _as_str(data.get("stamp"))[:24] or "FAKTA"
+    stamp = _as_str(data.get("stamp"))[:24] or "CATATAN"
 
     if template == SceneTemplate.CALLOUT_QUOTE and not text:
         text = headline[:300]
@@ -381,7 +433,11 @@ def _normalize_quote(
     return {"text": text, "attribution": attribution, "stamp": stamp}
 
 
-def _normalize_cta(raw: Any, template: SceneTemplate) -> dict[str, Any]:
+def _normalize_cta(
+    raw: Any,
+    template: SceneTemplate,
+    bullets: list[str],
+) -> dict[str, Any]:
     data = _as_dict(raw)
     question = _as_str(data.get("question"))[:200]
     prompt = _as_str(data.get("prompt"))[:160]
@@ -391,224 +447,420 @@ def _normalize_cta(raw: Any, template: SceneTemplate) -> dict[str, Any]:
         if _as_str(keyword)
     ]
 
+    options: list[dict[str, Any]] = []
+    keys = ("A", "B", "C")
+    for idx, item in enumerate(_as_list(data.get("options"))[:3]):
+        if isinstance(item, Mapping):
+            text = _as_str(item.get("text"))[:64]
+            if not text:
+                continue
+            key = _as_str(item.get("key")).upper()
+            options.append(
+                {
+                    "key": key if key in keys else keys[idx],
+                    "text": text,
+                    "highlight": bool(item.get("highlight", idx == 0)),
+                }
+            )
+        elif isinstance(item, str) and item.strip():
+            options.append(
+                {
+                    "key": keys[idx],
+                    "text": item.strip()[:64],
+                    "highlight": idx == 0,
+                }
+            )
+
     if template == SceneTemplate.DISCUSSION_CTA:
-        question = question or "Menurutmu, apa yang paling mengejutkan?"
-        prompt = prompt or "Tulis pendapatmu di komentar."
+        question = question or "Menurutmu, bagian mana yang paling menentukan?"
+        prompt = prompt or "Tulis pilihan dan pendapatmu di kolom komentar."
         if not keywords:
-            keywords = ["fakta", "edukasi"]
-    elif not question and not prompt and not keywords:
+            keywords = bullets[:3] or ["A", "B", "C"]
+        if not options and keywords:
+            for idx, kw in enumerate(keywords[:3]):
+                options.append(
+                    {
+                        "key": keys[idx],
+                        "text": kw[:64],
+                        "highlight": idx == 0,
+                    }
+                )
+    elif not question and not prompt and not keywords and not options:
         return CtaBlock().model_dump(mode="json")
 
-    return {"question": question, "prompt": prompt, "keywords": keywords}
-
-
-_DIORAMA_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
-    SceneTemplate.HOOK_KINETIC: {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.2, "emphasis": True},
-            {"kind": "arrow", "x": 1.7, "y": 0.0, "z": 0.8, "scale": 1.0, "rotation_y": -35.0},
-        ],
-    },
-    SceneTemplate.HERO_SPOTLIGHT: {
-        "environment": "room",
-        "camera": "orbit",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.3, "emphasis": True},
-            {"kind": "arrow", "x": 1.9, "y": 0.0, "z": 0.9, "scale": 1.0},
-        ],
-    },
-    SceneTemplate.DATA_COUNTER: {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.3, "scale": 1.2, "emphasis": True},
-            {"kind": "arrow", "x": 1.8, "y": 0.0, "z": 0.9, "scale": 0.9},
-        ],
-    },
-    SceneTemplate.SPLIT_COMPARE: {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            {"kind": "sign", "x": -1.9, "y": 0.0, "z": 0.6, "scale": 1.1, "emphasis": True},
-            {"kind": "number_card", "x": 1.9, "y": 0.0, "z": 0.4, "scale": 1.1},
-            {"kind": "arrow", "x": 0.0, "y": 0.0, "z": 1.9, "scale": 0.8, "rotation_y": 90.0},
-        ],
-    },
-    SceneTemplate.PROCESS_FLOW: {
-        "environment": "abstract",
-        "camera": "pan_right",
-        "lighting": "studio",
-        "ground": "none",
-        "props": [
-            {"kind": "number_card", "x": -1.7, "y": 0.0, "z": 0.2, "scale": 1.1, "emphasis": True},
-            {"kind": "arrow", "x": 1.3, "y": 0.0, "z": 0.6, "scale": 1.1, "rotation_y": 90.0},
-            {"kind": "sign", "x": 2.5, "y": 0.0, "z": -1.3, "scale": 0.8},
-        ],
-    },
-    SceneTemplate.CALLOUT_QUOTE: {
-        "environment": "abstract",
-        "camera": "rise",
-        "lighting": "studio",
-        "ground": "none",
-        "props": [
-            {"kind": "number_card", "x": -1.5, "y": 0.0, "z": 0.2, "scale": 1.1, "emphasis": True},
-            {"kind": "arrow", "x": 1.3, "y": 0.0, "z": 0.6, "scale": 1.0},
-            {"kind": "sign", "x": 0.0, "y": 0.0, "z": -1.7, "scale": 0.9},
-        ],
-    },
-    SceneTemplate.DISCUSSION_CTA: {
-        "environment": "abstract",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "none",
-        "props": [
-            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": 0.4, "scale": 1.2, "emphasis": True},
-            {"kind": "arrow", "x": 1.9, "y": 0.0, "z": -0.6, "scale": 1.0},
-            {"kind": "sign", "x": -1.9, "y": 0.0, "z": -0.8, "scale": 0.9},
-        ],
-    },
-}
-
-_DIORAMA_FOG_DEFAULT = {
-    DioramaLighting.DAY: 0.24,
-    DioramaLighting.SUNSET: 0.34,
-    DioramaLighting.UNDERWATER: 0.62,
-    DioramaLighting.STUDIO: 0.20,
-    DioramaLighting.NIGHT: 0.46,
-}
-
-_DIORAMA_SKY_DEFAULT = {
-    DioramaLighting.DAY: "#9FD3D8",
-    DioramaLighting.SUNSET: "#F2C879",
-    DioramaLighting.UNDERWATER: "#0E3A4A",
-    DioramaLighting.STUDIO: "#1B2B36",
-    DioramaLighting.NIGHT: "#0A1420",
-}
-
-_DIORAMA_GROUND_DEFAULT = {
-    DioramaGround.GRASS: "#6E8B5A",
-    DioramaGround.SAND: "#D5CEC3",
-    DioramaGround.SEABED: "#3E5C5E",
-    DioramaGround.CONCRETE: "#3A4650",
-    DioramaGround.WATER: "#2E7D8C",
-    DioramaGround.NONE: "#0E2230",
-    DioramaGround.SNOW: "#E8EEF2",
-    DioramaGround.DIRT: "#6B543C",
-    DioramaGround.ROCK: "#5C6168",
-    DioramaGround.WOOD: "#6B4A2F",
-}
-
-
-def _normalize_primitive(item: Any) -> dict[str, Any] | None:
-    if not isinstance(item, Mapping):
-        return None
-    try:
-        shape = PrimitiveShapeDraft.model_validate(item)
-    except ValueError:  # pragma: no cover - defensive fallback
-        return None
-    return shape.model_dump(mode="json")
-
-
-def _normalize_diorama_prop(item: Any) -> dict[str, Any] | None:
-    if isinstance(item, str):
-        item = {"kind": item}
-    if not isinstance(item, Mapping):
-        return None
-
-    kind = coerce_diorama_prop_kind(item.get("kind")).value
-    object_id = re.sub(
-        r"[^a-z0-9]+", "_", _as_str(item.get("object_id")).lower()
-    ).strip("_")[:40]
-
-    primitives: list[dict[str, Any]] = []
-    if kind == "custom":
-        for raw in _as_list(item.get("primitives"))[:24]:
-            primitive = _normalize_primitive(raw)
-            if primitive is not None:
-                primitives.append(primitive)
-        if not object_id or not primitives:
-            return None
-
     return {
-        "kind": kind,
-        "object_id": object_id,
-        "x": max(-7.0, min(7.0, _as_float(item.get("x"), 0.0))),
-        "y": max(0.0, min(4.0, _as_float(item.get("y"), 0.0))),
-        "z": max(-6.0, min(6.0, _as_float(item.get("z"), 0.0))),
-        "scale": max(0.3, min(3.0, _as_float(item.get("scale"), 1.0))),
-        "rotation_y": max(
-            -180.0, min(180.0, _as_float(item.get("rotation_y"), 0.0))
-        ),
-        "emphasis": bool(item.get("emphasis", False)),
-        "primitives": primitives,
+        "question": question,
+        "prompt": prompt,
+        "options": options,
+        "keywords": keywords,
     }
 
 
-def _normalize_diorama(
+_DEFAULT_CARD_BY_TEMPLATE: dict[SceneTemplate, InfographicCardKind] = {
+    SceneTemplate.HOOK_KINETIC: InfographicCardKind.STAT_CALLOUT,
+    SceneTemplate.HERO_SPOTLIGHT: InfographicCardKind.ICON_COLUMNS,
+    SceneTemplate.DATA_COUNTER: InfographicCardKind.STAT_CALLOUT,
+    SceneTemplate.SPLIT_COMPARE: InfographicCardKind.TWO_COLUMN_COMPARE,
+    SceneTemplate.PROCESS_FLOW: InfographicCardKind.FORMULA_FLOW,
+    SceneTemplate.CALLOUT_QUOTE: InfographicCardKind.RECEIPT_STAMP,
+    SceneTemplate.DISCUSSION_CTA: InfographicCardKind.QUIZ_CTA,
+}
+
+
+def _normalize_infographic(
     raw: Any,
     template: SceneTemplate,
-    accent: str,
+    *,
+    headline: str,
+    subheadline: str,
+    bullets: list[str],
+    stat: dict[str, Any],
+    process: dict[str, Any],
+    quote: dict[str, Any],
 ) -> dict[str, Any]:
     data = _as_dict(raw)
-    defaults = _DIORAMA_DEFAULTS[template]
+    default_card = _DEFAULT_CARD_BY_TEMPLATE[template].value
+    card_kind = _safe_card_kind(data.get("card_kind") or default_card)
 
-    environment = coerce_diorama_environment(
-        data.get("environment") or defaults["environment"]
-    )
-    camera = coerce_diorama_camera(data.get("camera") or defaults["camera"])
-    lighting = coerce_diorama_lighting(
-        data.get("lighting") or defaults["lighting"]
-    )
-    ground = coerce_diorama_ground(data.get("ground") or defaults["ground"])
+    progressive_items = [
+        _as_str(item)[:80]
+        for item in _as_list(data.get("progressive_items"))[:8]
+        if _as_str(item)
+    ]
 
+    # Receipt block
+    raw_receipt = _as_dict(data.get("receipt"))
+    receipt_rows: list[dict[str, Any]] = []
+    for item in _as_list(raw_receipt.get("rows"))[:5]:
+        if isinstance(item, Mapping):
+            label = _as_str(item.get("label"))[:64]
+            if label:
+                receipt_rows.append(
+                    {
+                        "label": label,
+                        "value": _as_str(item.get("value"))[:32],
+                        "highlight": bool(item.get("highlight", False)),
+                    }
+                )
+    if not receipt_rows and card_kind == InfographicCardKind.RECEIPT_STAMP.value:
+        source_lines = bullets or [quote.get("text") or headline]
+        receipt_rows = [
+            {
+                "label": line[:64],
+                "value": f"#{idx}",
+                "highlight": idx == len(source_lines),
+            }
+            for idx, line in enumerate(source_lines[:4], start=1)
+            if line
+        ]
+
+    receipt = {
+        "title": (_as_str(raw_receipt.get("title")) or headline)[:48],
+        "rows": receipt_rows,
+        "total_label": _as_str(raw_receipt.get("total_label"))[:32]
+        or ("Ringkasan" if receipt_rows else ""),
+        "total_value": _as_str(raw_receipt.get("total_value"))[:32]
+        or (quote.get("attribution")[:32] if receipt_rows else ""),
+        "stamp_text": (
+            _as_str(raw_receipt.get("stamp_text"))
+            or _as_str(quote.get("stamp"))
+            or "TERCATAT"
+        )[:24],
+        "stamp_tone": _safe_column_tone(
+            raw_receipt.get("stamp_tone") or ColumnTone.NEGATIVE.value
+        ),
+    }
+    if card_kind != InfographicCardKind.RECEIPT_STAMP.value and not receipt_rows:
+        receipt = ReceiptBlock().model_dump(mode="json")
+
+    # Number grid block
+    raw_grid = _as_dict(data.get("number_grid"))
+    if raw_grid or card_kind == InfographicCardKind.NUMBER_GRID.value:
+        total = max(4, min(35, _as_int(raw_grid.get("total"), 28)))
+        filled = max(0, min(total, _as_int(raw_grid.get("filled"), max(1, total - 4))))
+        columns = max(3, min(7, _as_int(raw_grid.get("columns"), 7)))
+        number_grid = {
+            "title": (_as_str(raw_grid.get("title")) or headline)[:48],
+            "total": total,
+            "filled": filled,
+            "columns": columns,
+            "unit_label": (
+                _as_str(raw_grid.get("unit_label"))
+                or stat.get("label")
+                or subheadline
+            )[:32],
+        }
+    else:
+        number_grid = NumberGridBlock().model_dump(mode="json")
+
+    # Formula flow block
+    raw_formula = _as_dict(data.get("formula"))
+    formula_steps: list[dict[str, Any]] = []
+    for idx, item in enumerate(_as_list(raw_formula.get("steps"))[:3], start=1):
+        if isinstance(item, Mapping):
+            label = _as_str(item.get("label"))[:48]
+            if label:
+                formula_steps.append(
+                    {
+                        "step_number": max(1, min(4, _as_int(item.get("step_number"), idx))),
+                        "label": label,
+                        "badge_text": _as_str(item.get("badge_text"))[:24],
+                        "icon": _safe_icon(item.get("icon")),
+                        "tone": _safe_column_tone(
+                            item.get("tone") or ColumnTone.POSITIVE.value
+                        ),
+                    }
+                )
+    if not formula_steps and card_kind == InfographicCardKind.FORMULA_FLOW.value:
+        for idx, step in enumerate(process.get("steps", [])[:3], start=1):
+            formula_steps.append(
+                {
+                    "step_number": idx,
+                    "label": _as_str(step.get("title"))[:48] or f"Langkah {idx}",
+                    "badge_text": _as_str(step.get("description"))[:24],
+                    "icon": _safe_icon(step.get("icon")),
+                    "tone": ColumnTone.POSITIVE.value,
+                }
+            )
+    if formula_steps:
+        formula = {
+            "steps": formula_steps,
+            "result_label": (_as_str(raw_formula.get("result_label")) or "Hasil")[:40],
+            "result_value": (
+                _as_str(raw_formula.get("result_value"))
+                or subheadline
+                or headline
+            )[:60],
+            "result_tone": _safe_column_tone(
+                raw_formula.get("result_tone") or ColumnTone.POSITIVE.value
+            ),
+        }
+    else:
+        formula = FormulaBlock().model_dump(mode="json")
+
+    # Icon columns block
+    raw_cols = _as_dict(data.get("icon_columns"))
+    columns_list: list[dict[str, Any]] = []
+    for item in _as_list(raw_cols.get("columns"))[:3]:
+        if isinstance(item, Mapping):
+            title = _as_str(item.get("title"))[:48]
+            if title:
+                columns_list.append(
+                    {
+                        "title": title,
+                        "subtitle": _as_str(item.get("subtitle"))[:96],
+                        "icon": _safe_icon(item.get("icon")),
+                        "tone": _safe_column_tone(
+                            item.get("tone") or ColumnTone.NEUTRAL.value
+                        ),
+                    }
+                )
+    if not columns_list and card_kind == InfographicCardKind.ICON_COLUMNS.value:
+        source_bullets = bullets[:3] if bullets else [subheadline or headline]
+        default_tones = [
+            ColumnTone.NEUTRAL.value,
+            ColumnTone.POSITIVE.value,
+            ColumnTone.WARNING.value,
+        ]
+        default_icons = [
+            IconName.LIGHTBULB.value,
+            IconName.CHECK_CIRCLE.value,
+            IconName.SPARKLES.value,
+        ]
+        for idx, text in enumerate(source_bullets):
+            if text:
+                columns_list.append(
+                    {
+                        "title": truncate_words(text, 4)[:48],
+                        "subtitle": text[:96],
+                        "icon": default_icons[idx % len(default_icons)],
+                        "tone": default_tones[idx % len(default_tones)],
+                    }
+                )
+    icon_columns = (
+        {"columns": columns_list}
+        if columns_list
+        else IconColumnsBlock().model_dump(mode="json")
+    )
+
+    return {
+        "card_kind": card_kind,
+        "progressive_items": progressive_items,
+        "receipt": receipt,
+        "number_grid": number_grid,
+        "formula": formula,
+        "icon_columns": icon_columns,
+    }
+
+
+_CANVAS_DEFAULTS: dict[SceneTemplate, dict[str, Any]] = {
+    SceneTemplate.HOOK_KINETIC: {
+        "tone": "paper",
+        "layout_mode": LayoutMode.HERO_STAGE.value,
+        "motif": "burst",
+        "presenter_pose": PresenterPose.EXPLAINING.value,
+        "prop_kind": ContextPropKind.LIGHTBULB_IDEA.value,
+    },
+    SceneTemplate.HERO_SPOTLIGHT: {
+        "tone": "cream",
+        "layout_mode": LayoutMode.STORY_PANEL.value,
+        "motif": "rings",
+        "presenter_pose": PresenterPose.CONFIDENT.value,
+        "prop_kind": ContextPropKind.COMPASS_MAP.value,
+    },
+    SceneTemplate.DATA_COUNTER: {
+        "tone": "sky",
+        "layout_mode": LayoutMode.SPLIT_EDITORIAL.value,
+        "motif": "grid",
+        "presenter_pose": PresenterPose.SHOWING_PROOF.value,
+        "prop_kind": ContextPropKind.CHART_TREND.value,
+    },
+    SceneTemplate.SPLIT_COMPARE: {
+        "tone": "paper",
+        "layout_mode": LayoutMode.INFOGRAPHIC_FOCUS.value,
+        "motif": "dots",
+        "presenter_pose": PresenterPose.NONE.value,
+        "prop_kind": ContextPropKind.SCALE_BALANCE.value,
+    },
+    SceneTemplate.PROCESS_FLOW: {
+        "tone": "sand",
+        "layout_mode": LayoutMode.INFOGRAPHIC_FOCUS.value,
+        "motif": "waves",
+        "presenter_pose": PresenterPose.EXPLAINING.value,
+        "prop_kind": ContextPropKind.FACTORY_GEAR.value,
+    },
+    SceneTemplate.CALLOUT_QUOTE: {
+        "tone": "blush",
+        "layout_mode": LayoutMode.PRESENTER_SPOTLIGHT.value,
+        "motif": "burst",
+        "presenter_pose": PresenterPose.PANICKED.value,
+        "prop_kind": ContextPropKind.DOCUMENT_RECEIPT.value,
+    },
+    SceneTemplate.DISCUSSION_CTA: {
+        "tone": "mint",
+        "layout_mode": LayoutMode.QUIZ_STAGE.value,
+        "motif": "rings",
+        "presenter_pose": PresenterPose.CELEBRATING.value,
+        "prop_kind": ContextPropKind.MEGAPHONE_VOICE.value,
+    },
+}
+
+
+def _normalize_vector_layer(item: Any) -> dict[str, Any] | None:
+    if not isinstance(item, Mapping):
+        return None
+    try:
+        layer = VectorLayerDraft.model_validate(item)
+    except ValueError:
+        return None
+    return layer.model_dump(mode="json")
+
+
+def _normalize_context_prop(
+    item: Any,
+    default_mood: str,
+) -> dict[str, Any] | None:
+    if isinstance(item, str):
+        item = {"object_id": item}
+    if not isinstance(item, Mapping):
+        return None
+
+    object_id = re.sub(
+        r"[^a-z0-9]+", "_", _as_str(item.get("object_id")).lower()
+    ).strip("_")[:40]
+    if not object_id:
+        return None
+
+    prop_kind = _safe_prop_kind(item.get("prop_kind") or ContextPropKind.CUSTOM.value)
+    layers: list[dict[str, Any]] = []
+    for raw in _as_list(item.get("layers"))[:18]:
+        layer = _normalize_vector_layer(raw)
+        if layer is not None:
+            layers.append(layer)
+
+    if prop_kind == ContextPropKind.CUSTOM.value and not layers:
+        # Infer a semantic built-in prop kind from object_id if layers omitted
+        inferred = coerce_prop_kind(object_id)
+        if inferred is not ContextPropKind.CUSTOM:
+            prop_kind = inferred.value
+        else:
+            prop_kind = ContextPropKind.LIGHTBULB_IDEA.value
+
+    return {
+        "object_id": object_id,
+        "label": _as_str(item.get("label"))[:80],
+        "prop_kind": prop_kind,
+        "mood": _safe_prop_mood(item.get("mood") or default_mood),
+        "scale": max(0.5, min(1.6, _as_float(item.get("scale"), 1.0))),
+        "rotation": max(-20.0, min(20.0, _as_float(item.get("rotation"), 0.0))),
+        "emphasis": bool(item.get("emphasis", False)),
+        "layers": layers,
+    }
+
+
+def _fallback_prop(prop_kind: str, mood: str) -> dict[str, Any]:
+    return {
+        "object_id": "topic_prop",
+        "label": "Konteks Topik",
+        "prop_kind": prop_kind,
+        "mood": mood,
+        "scale": 1.0,
+        "rotation": 0.0,
+        "emphasis": True,
+        "layers": [],
+    }
+
+
+def _normalize_canvas(
+    raw: Any,
+    template: SceneTemplate,
+    headline: str,
+) -> dict[str, Any]:
+    data = _as_dict(raw)
+    defaults = _CANVAS_DEFAULTS[template]
+
+    default_mood = _safe_prop_mood(data.get("prop_mood") or ContextPropMood.NORMAL.value)
+    raw_props = data.get("props") if "props" in data else data.get("illustrations")
     props: list[dict[str, Any]] = []
-    raw_props = _as_list(data.get("props")) or defaults["props"]
-    for item in raw_props[:6]:
-        prop = _normalize_diorama_prop(item)
+    for item in _as_list(raw_props)[:2]:
+        prop = _normalize_context_prop(item, default_mood)
         if prop is not None:
             props.append(prop)
     if not props:
-        props = [
-            {
-                "kind": "rock",
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "scale": 1.0,
-                "rotation_y": 0.0,
-                "emphasis": False,
-            }
-        ]
+        props = [_fallback_prop(defaults["prop_kind"], default_mood)]
+
+    highlights: list[str] = []
+    for item in _as_list(data.get("highlight_words")):
+        text = _as_str(item)
+        if text and text.casefold() not in {word.casefold() for word in highlights}:
+            highlights.append(text[:24])
+        if len(highlights) >= 4:
+            break
+
+    chapter_kicker = (
+        _as_str(data.get("chapter_kicker"))
+        or _as_str(data.get("section_label"))
+    )[:32]
+    chapter_title = (
+        _as_str(data.get("chapter_title"))
+        or _as_str(data.get("chapter_label"))
+        or headline
+    )[:60]
+
+    pose_raw = data.get("presenter_pose") or data.get("guide_pose") or defaults["presenter_pose"]
 
     return {
-        "environment": environment.value,
-        "camera": camera.value,
-        "lighting": lighting.value,
-        "ground": ground.value,
-        "fog": max(
-            0.0,
-            min(
-                1.0,
-                _as_float(data.get("fog"), _DIORAMA_FOG_DEFAULT[lighting]),
-            ),
+        "tone": _safe_tone(data.get("tone") or defaults["tone"]),
+        "layout_mode": _safe_layout_mode(
+            data.get("layout_mode") or defaults["layout_mode"]
         ),
-        "sky_color": _safe_color(
-            data.get("sky_color"), _DIORAMA_SKY_DEFAULT[lighting]
-        ),
-        "ground_color": _safe_color(
-            data.get("ground_color"), _DIORAMA_GROUND_DEFAULT[ground]
-        ),
-        "accent_color": _safe_color(data.get("accent_color"), accent),
+        "chapter_kicker": chapter_kicker,
+        "chapter_title": chapter_title,
+        "highlight_words": highlights,
+        "presenter_pose": _safe_presenter_pose(pose_raw),
+        "speech_bubble": _as_str(data.get("speech_bubble"))[:42],
+        "motif": _safe_motif(data.get("motif") or defaults["motif"]),
+        "source_note": _as_str(data.get("source_note"))[:120],
         "props": props,
     }
 
@@ -647,9 +899,29 @@ def _normalize_scene(
 
     bullets = [
         _as_str(item)[:120]
-        for item in _as_list(data.get("bullets"))[:3]
+        for item in _as_list(data.get("bullets"))[:4]
         if _as_str(item)
     ]
+
+    stat = _normalize_stat(data.get("stat"), template, headline, subheadline)
+    comparison = _normalize_comparison(
+        data.get("comparison"), template, headline, subheadline
+    )
+    process = _normalize_process(
+        data.get("process"), template, headline, subheadline
+    )
+    quote = _normalize_quote(data.get("quote"), template, headline)
+    cta = _normalize_cta(data.get("cta"), template, bullets)
+    infographic = _normalize_infographic(
+        data.get("infographic"),
+        template,
+        headline=headline,
+        subheadline=subheadline,
+        bullets=bullets,
+        stat=stat,
+        process=process,
+        quote=quote,
+    )
 
     scene_dict: dict[str, Any] = {
         "id": scene_id,
@@ -662,24 +934,16 @@ def _normalize_scene(
         "subheadline": subheadline,
         "icon": _safe_icon(data.get("icon")),
         "accent_color": _safe_color(data.get("accent_color"), default_accent),
-        "background_variant": _safe_background(data.get("background_variant")),
         "transition_in": _safe_transition(data.get("transition_in")),
         "transition_out": _safe_transition(data.get("transition_out")),
         "bullets": bullets,
-        "stat": _normalize_stat(data.get("stat"), template, headline, subheadline),
-        "comparison": _normalize_comparison(
-            data.get("comparison"), template, headline, subheadline
-        ),
-        "process": _normalize_process(
-            data.get("process"), template, headline, subheadline
-        ),
-        "quote": _normalize_quote(data.get("quote"), template, headline),
-        "cta": _normalize_cta(data.get("cta"), template),
-        "diorama": _normalize_diorama(
-            data.get("diorama"),
-            template,
-            _safe_color(data.get("accent_color"), default_accent),
-        ),
+        "stat": stat,
+        "comparison": comparison,
+        "process": process,
+        "quote": quote,
+        "cta": cta,
+        "infographic": infographic,
+        "canvas": _normalize_canvas(data.get("canvas"), template, headline),
         "sfx": _normalize_sfx(data.get("sfx"), duration),
         "words": _normalize_words(data.get("words"), narration, duration),
     }
@@ -716,18 +980,31 @@ def _normalize_subtitle(raw: Any) -> dict[str, Any]:
     defaults = SubtitleStyle().model_dump(mode="json")
     data = _as_dict(raw)
     style = _as_str(data.get("style"), str(defaults["style"])).lower()
-    defaults["style"] = style if style in {"clean", "panel"} else "clean"
+    defaults["style"] = style if style in {"clean", "panel"} else "panel"
     for key in ("active_color", "inactive_color", "stroke_color"):
         defaults[key] = _safe_color(data.get(key), str(defaults[key]))
     defaults["panel_color"] = _safe_color_alpha(
         data.get("panel_color"), str(defaults["panel_color"])
     )
-    defaults["font_size"] = max(32, min(80, _as_int(data.get("font_size"), 64)))
+    defaults["font_size"] = max(
+        28, min(80, _as_int(data.get("font_size"), int(defaults["font_size"])))
+    )
     defaults["max_words_per_line"] = max(
-        2, min(6, _as_int(data.get("max_words_per_line"), 4))
+        2,
+        min(
+            8,
+            _as_int(
+                data.get("max_words_per_line"),
+                int(defaults["max_words_per_line"]),
+            ),
+        ),
     )
     defaults["bottom_offset"] = max(
-        100, min(600, _as_int(data.get("bottom_offset"), 430))
+        40,
+        min(
+            600,
+            _as_int(data.get("bottom_offset"), int(defaults["bottom_offset"])),
+        ),
     )
     return defaults
 

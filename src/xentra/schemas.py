@@ -109,6 +109,93 @@ class SceneTemplate(str, Enum):
     DISCUSSION_CTA = "discussion_cta"
 
 
+class InfographicCardKind(str, Enum):
+    """Editorial 2D infographic card modules with progressive staggered reveal."""
+
+    RECEIPT_STAMP = "receipt_stamp"
+    NUMBER_GRID = "number_grid"
+    TWO_COLUMN_COMPARE = "two_column_compare"
+    FORMULA_FLOW = "formula_flow"
+    ICON_COLUMNS = "icon_columns"
+    STAT_CALLOUT = "stat_callout"
+    QUIZ_CTA = "quiz_cta"
+
+
+class LayoutMode(str, Enum):
+    """Story-driven dynamic composition modes for the 2D editorial stage."""
+
+    HERO_STAGE = "hero_stage"
+    SPLIT_EDITORIAL = "split_editorial"
+    INFOGRAPHIC_FOCUS = "infographic_focus"
+    PRESENTER_SPOTLIGHT = "presenter_spotlight"
+    STORY_PANEL = "story_panel"
+    QUIZ_STAGE = "quiz_stage"
+
+
+class PresenterPose(str, Enum):
+    """Expressive 2D vector presenter poses."""
+
+    NONE = "none"
+    NEUTRAL = "neutral"
+    CONFIDENT = "confident"
+    PANICKED = "panicked"
+    SHOWING_PROOF = "showing_proof"
+    EXPLAINING = "explaining"
+    CELEBRATING = "celebrating"
+
+
+class ContextPropMood(str, Enum):
+    """Visual mood/state for the 2D context illustration."""
+
+    NORMAL = "normal"
+    ALERT = "alert"
+    SUCCESS = "success"
+
+
+class ColumnTone(str, Enum):
+    """Semantic color role for comparison columns, badges, and stamps."""
+
+    POSITIVE = "positive"
+    NEGATIVE = "negative"
+    NEUTRAL = "neutral"
+    WARNING = "warning"
+
+
+class ContextPropKind(str, Enum):
+    """Concrete 2D editorial vector prop library plus ``custom`` SVG layers."""
+
+    CUSTOM = "custom"
+    COIN_LEDGER = "coin_ledger"
+    NETWORK_NODES = "network_nodes"
+    BRAIN_SLEEP = "brain_sleep"
+    BED_NIGHT = "bed_night"
+    TRAIN_RAIL = "train_rail"
+    THERMOMETER_HEAT = "thermometer_heat"
+    BATTERY_ENERGY = "battery_energy"
+    SHIELD_LOCK = "shield_lock"
+    CHART_TREND = "chart_trend"
+    CLOCK_TIMER = "clock_timer"
+    DOCUMENT_RECEIPT = "document_receipt"
+    COFFEE_CUP = "coffee_cup"
+    MICROSCOPE_LAB = "microscope_lab"
+    HEART_PULSE = "heart_pulse"
+    VOLCANO_MOUNTAIN = "volcano_mountain"
+    SUN_SOLAR = "sun_solar"
+    WATER_WAVE = "water_wave"
+    LEAF_NATURE = "leaf_nature"
+    SMARTPHONE_CHAT = "smartphone_chat"
+    LIGHTBULB_IDEA = "lightbulb_idea"
+    SCALE_BALANCE = "scale_balance"
+    SERVER_RACK = "server_rack"
+    WARNING_ALERT = "warning_alert"
+    COMPASS_MAP = "compass_map"
+    ROCKET_LAUNCH = "rocket_launch"
+    GLOBE_EARTH = "globe_earth"
+    FACTORY_GEAR = "factory_gear"
+    MAGNIFYING_GLASS = "magnifying_glass"
+    MEGAPHONE_VOICE = "megaphone_voice"
+
+
 class TransitionType(str, Enum):
     CUT = "cut"
     FADE = "fade"
@@ -133,101 +220,27 @@ class BgmMood(str, Enum):
     WARM = "warm"
 
 
-class BackgroundVariant(str, Enum):
-    AURORA = "aurora"
-    GRID = "grid"
-    ORB = "orb"
-    PARTICLES = "particles"
-    WAVES = "waves"
-    NEBULA = "nebula"
-    SPOTLIGHT = "spotlight"
+class CanvasTone(str, Enum):
+    """Light textured paper tones for the Flat 2D Editorial canvas."""
 
-
-class DioramaEnvironment(str, Enum):
-    ROOM = "room"
-    ISLAND = "island"
-    OCEAN_SURFACE = "ocean_surface"
-    OCEAN_FLOOR = "ocean_floor"
-    DATACENTER = "datacenter"
-    SPACE = "space"
-    ABSTRACT = "abstract"
-    MOUNTAIN = "mountain"
-    FOREST = "forest"
-    DESERT = "desert"
-    SAVANNA = "savanna"
-    CITY = "city"
-    ARCTIC = "arctic"
-    LABORATORY = "laboratory"
-
-
-class DioramaCamera(str, Enum):
-    PUSH_IN = "push_in"
-    ORBIT = "orbit"
-    TOP_DOWN = "top_down"
-    MACRO = "macro"
-    PAN_LEFT = "pan_left"
-    PAN_RIGHT = "pan_right"
-    RISE = "rise"
-    STATIC = "static"
-
-
-class DioramaLighting(str, Enum):
-    DAY = "day"
-    SUNSET = "sunset"
-    UNDERWATER = "underwater"
-    STUDIO = "studio"
-    NIGHT = "night"
-
-
-class DioramaGround(str, Enum):
-    GRASS = "grass"
+    PAPER = "paper"
+    CREAM = "cream"
+    MINT = "mint"
+    SKY = "sky"
     SAND = "sand"
-    SEABED = "seabed"
-    CONCRETE = "concrete"
-    WATER = "water"
+    BLUSH = "blush"
+    SAGE = "sage"
+
+
+class Motif(str, Enum):
+    """Subtle editorial paper motifs behind the stage."""
+
     NONE = "none"
-    SNOW = "snow"
-    DIRT = "dirt"
-    ROCK = "rock"
-    WOOD = "wood"
-
-
-class DioramaPropKind(str, Enum):
-    PHONE = "phone"
-    PACKAGE = "package"
-    PACKAGE_STACK = "package_stack"
-    ROUTER = "router"
-    TOWER = "tower"
-    BUILDING = "building"
-    CABLE = "cable"
-    REPEATER = "repeater"
-    SATELLITE = "satellite"
-    CLOCK = "clock"
-    SERVER_RACK = "server_rack"
-    PIXEL_GRID = "pixel_grid"
-    TREE = "tree"
-    PALM = "palm"
-    ROCK = "rock"
-    SIGN = "sign"
-    BOAT = "boat"
-    ANCHOR = "anchor"
-    ARROW = "arrow"
-    DATA_PACKET = "data_packet"
-    NUMBER_CARD = "number_card"
-    HEART = "heart"
-    DNA = "dna"
-    CUSTOM = "custom"
-
-
-class PrimitiveKind(str, Enum):
-    """Geometry primitives the AI can compose into a topic-specific prop."""
-
-    BOX = "box"
-    SPHERE = "sphere"
-    CONE = "cone"
-    CYLINDER = "cylinder"
-    TORUS = "torus"
-    CAPSULE = "capsule"
+    DOTS = "dots"
+    GRID = "grid"
+    RINGS = "rings"
+    WAVES = "waves"
+    BURST = "burst"
 
 
 SpeechRate = Literal[
@@ -407,8 +420,6 @@ _ICON_FALLBACKS = (
     IconName.HEART,
 )
 
-# Common model choices that are not in the curated allowlist. Mapping them is
-# safer than failing the whole run after the visual role has already succeeded.
 _ICON_SYNONYMS: dict[str, IconName] = {
     "baby": IconName.HEART,
     "birth": IconName.EGG,
@@ -492,249 +503,206 @@ def _coerce_enum(
         return default
 
 
-_DIORAMA_ENV_ALIASES = {
-    "beach": "island",
-    "coast": "island",
-    "tropical": "island",
-    "ocean": "ocean_surface",
-    "sea": "ocean_surface",
-    "water": "ocean_surface",
-    "surface": "ocean_surface",
-    "underwater": "ocean_floor",
-    "sea_floor": "ocean_floor",
-    "seabed": "ocean_floor",
-    "deep_sea": "ocean_floor",
-    "data_center": "datacenter",
-    "server": "datacenter",
-    "server_room": "datacenter",
-    "cosmos": "space",
-    "galaxy": "space",
-    "sky": "space",
-    "studio": "room",
-    "indoor": "room",
-    "interior": "room",
-    "void": "abstract",
-    "minimal": "abstract",
-    "forest": "forest",
-    "jungle": "forest",
-    "rainforest": "forest",
-    "woods": "forest",
-    "woodland": "forest",
-    "mountain": "mountain",
-    "mountains": "mountain",
-    "hill": "mountain",
-    "highland": "mountain",
-    "volcano": "mountain",
-    "desert": "desert",
-    "dunes": "desert",
-    "sahara": "desert",
-    "savanna": "savanna",
-    "savannah": "savanna",
-    "grassland": "savanna",
-    "steppe": "savanna",
-    "city": "city",
-    "urban": "city",
-    "street": "city",
-    "downtown": "city",
-    "arctic": "arctic",
-    "ice": "arctic",
-    "tundra": "arctic",
-    "snow": "arctic",
-    "laboratory": "laboratory",
-    "lab": "laboratory",
-    "clinic": "laboratory",
-    "research": "laboratory",
+_CANVAS_TONE_ALIASES = {
+    "warm": "paper",
+    "grey": "paper",
+    "gray": "paper",
+    "light": "paper",
+    "off_white": "cream",
+    "green": "mint",
+    "teal": "mint",
+    "blue": "sky",
+    "lilac": "sky",
+    "lavender": "sky",
+    "purple": "sky",
+    "yellow": "sand",
+    "gold": "sand",
+    "pink": "blush",
+    "rose": "blush",
 }
 
-_DIORAMA_CAMERA_ALIASES = {
-    "zoom": "push_in",
-    "zoom_in": "push_in",
-    "dolly_in": "push_in",
-    "rotate": "orbit",
-    "arc": "orbit",
-    "top": "top_down",
-    "aerial": "top_down",
-    "overhead": "top_down",
-    "isometric": "top_down",
-    "close_up": "macro",
-    "closeup": "macro",
-    "detail": "macro",
-    "pan": "pan_right",
-    "up": "rise",
-    "crane": "rise",
-    "tilt_up": "rise",
-    "still": "static",
-    "none": "static",
+_MOTIF_ALIASES = {
+    "none": "none",
+    "plain": "none",
+    "dot": "dots",
+    "spots": "dots",
+    "lines": "grid",
+    "squares": "grid",
+    "circle": "rings",
+    "ring": "rings",
+    "wave": "waves",
+    "rays": "burst",
+    "spark": "burst",
 }
 
-_DIORAMA_LIGHT_ALIASES = {
-    "golden_hour": "sunset",
-    "warm": "sunset",
-    "dusk": "sunset",
-    "under_water": "underwater",
-    "deep": "underwater",
-    "neutral": "studio",
-    "soft": "studio",
-    "indoor": "studio",
-    "daylight": "day",
-    "moon": "night",
-    "moonlight": "night",
-    "dark": "night",
+_PRESENTER_POSE_ALIASES = {
+    "none": "none",
+    "idle": "neutral",
+    "standing": "neutral",
+    "point": "explaining",
+    "pointing": "explaining",
+    "explain": "explaining",
+    "present": "confident",
+    "presenting": "confident",
+    "happy": "confident",
+    "think": "neutral",
+    "thinking": "neutral",
+    "panic": "panicked",
+    "shocked": "panicked",
+    "worried": "panicked",
+    "proof": "showing_proof",
+    "phone": "showing_proof",
+    "card": "showing_proof",
+    "wave": "celebrating",
+    "waving": "celebrating",
+    "celebrate": "celebrating",
+    "cta": "celebrating",
 }
 
-_DIORAMA_GROUND_ALIASES = {
-    "beach": "sand",
-    "desert": "sand",
-    "sea": "seabed",
-    "ocean_floor": "seabed",
-    "underwater": "seabed",
-    "floor": "concrete",
-    "road": "concrete",
-    "studio": "concrete",
-    "datacenter": "concrete",
-    "grassland": "grass",
-    "field": "grass",
-    "ocean": "water",
-    "surface": "water",
-    "void": "none",
-    "air": "none",
-    "space": "none",
-    "soil": "dirt",
-    "earth": "dirt",
-    "ground": "dirt",
-    "stone": "rock",
-    "rocky": "rock",
-    "timber": "wood",
-    "wooden": "wood",
-    "snowy": "snow",
-    "ice": "snow",
+_LAYOUT_MODE_ALIASES = {
+    "hero": "hero_stage",
+    "split": "split_editorial",
+    "four_zone": "split_editorial",
+    "infographic": "infographic_focus",
+    "card_focus": "infographic_focus",
+    "presenter": "presenter_spotlight",
+    "panel": "story_panel",
+    "comic": "story_panel",
+    "quiz": "quiz_stage",
+    "cta": "quiz_stage",
 }
 
-_DIORAMA_PROP_ALIASES = {
-    "cellphone": "phone",
-    "smartphone": "phone",
-    "mobile": "phone",
-    "box": "package",
-    "parcel": "package",
-    "boxes": "package_stack",
-    "stack": "package_stack",
-    "wifi": "router",
-    "modem": "router",
-    "antenna": "tower",
-    "cell_tower": "tower",
-    "city": "building",
-    "house": "building",
-    "wire": "cable",
-    "fiber": "cable",
-    "fiber_optic": "cable",
-    "relay": "repeater",
-    "station": "repeater",
-    "space_station": "satellite",
-    "dish": "satellite",
-    "time": "clock",
-    "timer": "clock",
+_CARD_KIND_ALIASES = {
+    "receipt": "receipt_stamp",
+    "stamp": "receipt_stamp",
+    "callout_quote": "receipt_stamp",
+    "grid": "number_grid",
+    "matrix": "number_grid",
+    "compare": "two_column_compare",
+    "split_compare": "two_column_compare",
+    "formula": "formula_flow",
+    "process_flow": "formula_flow",
+    "columns": "icon_columns",
+    "pillars": "icon_columns",
+    "hero_spotlight": "icon_columns",
+    "stat": "stat_callout",
+    "data_counter": "stat_callout",
+    "quiz": "quiz_cta",
+    "discussion_cta": "quiz_cta",
+}
+
+_PROP_MOOD_ALIASES = {
+    "default": "normal",
+    "blue": "normal",
+    "neutral": "normal",
+    "warning": "alert",
+    "danger": "alert",
+    "red": "alert",
+    "risk": "alert",
+    "positive": "success",
+    "green": "success",
+    "ok": "success",
+}
+
+_COLUMN_TONE_ALIASES = {
+    "green": "positive",
+    "emerald": "positive",
+    "good": "positive",
+    "red": "negative",
+    "coral": "negative",
+    "bad": "negative",
+    "risk": "negative",
+    "blue": "neutral",
+    "info": "neutral",
+    "gold": "warning",
+    "yellow": "warning",
+}
+
+_PROP_KIND_ALIASES = {
+    "bitcoin": "coin_ledger",
+    "coin": "coin_ledger",
+    "money": "coin_ledger",
+    "blockchain": "network_nodes",
+    "network": "network_nodes",
+    "brain": "brain_sleep",
+    "sleep": "bed_night",
+    "bed": "bed_night",
+    "train": "train_rail",
+    "rail": "train_rail",
+    "heat": "thermometer_heat",
+    "temperature": "thermometer_heat",
+    "battery": "battery_energy",
+    "energy": "battery_energy",
+    "shield": "shield_lock",
+    "lock": "shield_lock",
+    "security": "shield_lock",
+    "chart": "chart_trend",
+    "graph": "chart_trend",
+    "clock": "clock_timer",
+    "timer": "clock_timer",
+    "document": "document_receipt",
+    "receipt": "document_receipt",
+    "coffee": "coffee_cup",
+    "microscope": "microscope_lab",
+    "lab": "microscope_lab",
+    "heart": "heart_pulse",
+    "volcano": "volcano_mountain",
+    "mountain": "volcano_mountain",
+    "sun": "sun_solar",
+    "water": "water_wave",
+    "ocean": "water_wave",
+    "leaf": "leaf_nature",
+    "plant": "leaf_nature",
+    "phone": "smartphone_chat",
+    "smartphone": "smartphone_chat",
+    "idea": "lightbulb_idea",
+    "lightbulb": "lightbulb_idea",
+    "scale": "scale_balance",
+    "balance": "scale_balance",
     "server": "server_rack",
-    "rack": "server_rack",
-    "pixels": "pixel_grid",
-    "grid": "pixel_grid",
-    "plant": "tree",
-    "forest": "tree",
-    "palm_tree": "palm",
-    "coconut": "palm",
-    "stone": "rock",
-    "boulder": "rock",
-    "board": "sign",
-    "label": "sign",
-    "ship": "boat",
-    "sailboat": "boat",
-    "hook": "anchor",
-    "pointer": "arrow",
-    "direction": "arrow",
-    "packet": "data_packet",
-    "data": "data_packet",
-    "card": "number_card",
-    "number": "number_card",
-    "love": "heart",
-    "helix": "dna",
-    "genetics": "dna",
-    "custom": "custom",
-    "topic": "custom",
-    "topic_object": "custom",
-    "object": "custom",
-    "model": "custom",
+    "alert": "warning_alert",
+    "warning": "warning_alert",
+    "compass": "compass_map",
+    "map": "compass_map",
+    "rocket": "rocket_launch",
+    "globe": "globe_earth",
+    "earth": "globe_earth",
+    "gear": "factory_gear",
+    "factory": "factory_gear",
+    "search": "magnifying_glass",
+    "megaphone": "megaphone_voice",
 }
-
-_PRIMITIVE_ALIASES = {
-    "cube": "box",
-    "cuboid": "box",
-    "ball": "sphere",
-    "icosphere": "sphere",
-    "globe": "sphere",
-    "pyramid": "cone",
-    "prism": "cylinder",
-    "tube": "cylinder",
-    "ring": "torus",
-    "donut": "torus",
-    "pill": "capsule",
-    "rounded": "capsule",
-}
-
-
-def _coerce_diorama_prop(value: object) -> DioramaPropKind:
-    return _coerce_enum(
-        value,
-        DioramaPropKind,
-        DioramaPropKind.ROCK,
-        _DIORAMA_PROP_ALIASES,
-    )
-
-
-def _coerce_primitive(value: object) -> PrimitiveKind:
-    return _coerce_enum(
-        value,
-        PrimitiveKind,
-        PrimitiveKind.BOX,
-        _PRIMITIVE_ALIASES,
-    )
 
 
 _COLOR_NAMES = {
-    "black": "#101014",
-    "white": "#F6F1E7",
-    "cream": "#F6F1E7",
-    "ivory": "#EFE7D6",
+    "black": "#1E242B",
+    "ink": "#1E242B",
+    "navy": "#1D2B36",
+    "white": "#FFFFFF",
+    "cream": "#FAF7F0",
+    "paper": "#EAECE8",
     "gray": "#8A9299",
     "grey": "#8A9299",
     "silver": "#C0C6CC",
     "brown": "#7A5236",
-    "dark_brown": "#4A3022",
     "tan": "#C8A678",
     "sand": "#D5CEC3",
-    "beige": "#D9CDBA",
-    "red": "#C94F45",
-    "crimson": "#A8323A",
+    "red": "#E05246",
+    "coral": "#E05246",
     "orange": "#E07A3F",
-    "amber": "#E8A33C",
-    "gold": "#F5B942",
-    "yellow": "#F2D25C",
-    "lime": "#9CCB5A",
-    "green": "#5E8C4A",
-    "dark_green": "#2F5D3A",
-    "olive": "#7A7A3F",
-    "teal": "#2E7D8C",
-    "turquoise": "#3FB6B2",
-    "cyan": "#67D5D8",
-    "blue": "#3A6EA5",
-    "navy": "#0E2230",
+    "amber": "#F4B844",
+    "gold": "#F4B844",
+    "yellow": "#F4B844",
+    "green": "#1A9E75",
+    "emerald": "#1A9E75",
+    "teal": "#1A9E75",
+    "blue": "#3B78B8",
     "purple": "#6B4F9E",
-    "violet": "#8C6BC7",
     "pink": "#D98BA6",
-    "magenta": "#C05299",
-    "maroon": "#6E2A32",
 }
 
 
-def _coerce_hex_color(value: object, default: str = "#D5CEC3") -> str:
+def _coerce_hex_color(value: object, default: str = "#3B78B8") -> str:
     text = str(value or "").strip().lower().replace(" ", "_")
     if text in _COLOR_NAMES:
         return _COLOR_NAMES[text]
@@ -744,6 +712,13 @@ def _coerce_hex_color(value: object, default: str = "#D5CEC3") -> str:
         digits = text.lstrip("#")
         return "#" + "".join(ch * 2 for ch in digits).upper()
     return default
+
+
+def _coerce_svg_paint(value: object, default: str = "#3B78B8") -> str:
+    text = str(value or "").strip().lower()
+    if text == "none":
+        return "none"
+    return _coerce_hex_color(value, default)
 
 
 def _clamp_float(value: object, low: float, high: float, default: float) -> float:
@@ -756,67 +731,71 @@ def _clamp_float(value: object, low: float, high: float, default: float) -> floa
     return max(low, min(high, number))
 
 
-def _vec3(
-    value: object,
-    *,
-    default: tuple[float, float, float],
-    low: tuple[float, float, float],
-    high: tuple[float, float, float],
-) -> tuple[float, float, float]:
-    if isinstance(value, (int, float)):
-        values = [value, value, value]
-    elif isinstance(value, Mapping):
-        values = [value.get("x"), value.get("y"), value.get("z")]
-    elif isinstance(value, (list, tuple)):
-        values = list(value[:3])
-    else:
-        values = []
-    padded = values + list(default[len(values) :])
-    return (
-        _clamp_float(padded[0], low[0], high[0], default[0]),
-        _clamp_float(padded[1], low[1], high[1], default[1]),
-        _clamp_float(padded[2], low[2], high[2], default[2]),
-    )
-
-
-def coerce_diorama_environment(value: object) -> DioramaEnvironment:
+def coerce_canvas_tone(value: object) -> CanvasTone:
     return _coerce_enum(
         value,
-        DioramaEnvironment,
-        DioramaEnvironment.ABSTRACT,
-        _DIORAMA_ENV_ALIASES,
+        CanvasTone,
+        CanvasTone.PAPER,
+        _CANVAS_TONE_ALIASES,
     )
 
 
-def coerce_diorama_camera(value: object) -> DioramaCamera:
+def coerce_motif(value: object) -> Motif:
+    return _coerce_enum(value, Motif, Motif.DOTS, _MOTIF_ALIASES)
+
+
+def coerce_presenter_pose(value: object) -> PresenterPose:
     return _coerce_enum(
         value,
-        DioramaCamera,
-        DioramaCamera.PUSH_IN,
-        _DIORAMA_CAMERA_ALIASES,
+        PresenterPose,
+        PresenterPose.NEUTRAL,
+        _PRESENTER_POSE_ALIASES,
     )
 
 
-def coerce_diorama_lighting(value: object) -> DioramaLighting:
+def coerce_layout_mode(value: object) -> LayoutMode:
     return _coerce_enum(
         value,
-        DioramaLighting,
-        DioramaLighting.DAY,
-        _DIORAMA_LIGHT_ALIASES,
+        LayoutMode,
+        LayoutMode.SPLIT_EDITORIAL,
+        _LAYOUT_MODE_ALIASES,
     )
 
 
-def coerce_diorama_ground(value: object) -> DioramaGround:
+def coerce_card_kind(value: object) -> InfographicCardKind:
     return _coerce_enum(
         value,
-        DioramaGround,
-        DioramaGround.NONE,
-        _DIORAMA_GROUND_ALIASES,
+        InfographicCardKind,
+        InfographicCardKind.STAT_CALLOUT,
+        _CARD_KIND_ALIASES,
     )
 
 
-def coerce_diorama_prop_kind(value: object) -> DioramaPropKind:
-    return _coerce_diorama_prop(value)
+def coerce_prop_mood(value: object) -> ContextPropMood:
+    return _coerce_enum(
+        value,
+        ContextPropMood,
+        ContextPropMood.NORMAL,
+        _PROP_MOOD_ALIASES,
+    )
+
+
+def coerce_column_tone(value: object) -> ColumnTone:
+    return _coerce_enum(
+        value,
+        ColumnTone,
+        ColumnTone.NEUTRAL,
+        _COLUMN_TONE_ALIASES,
+    )
+
+
+def coerce_prop_kind(value: object) -> ContextPropKind:
+    return _coerce_enum(
+        value,
+        ContextPropKind,
+        ContextPropKind.CUSTOM,
+        _PROP_KIND_ALIASES,
+    )
 
 
 # =============================================================================
@@ -914,10 +893,6 @@ class ScriptDraft(AIContract):
         indices = [scene.index for scene in self.scenes]
         if indices != list(range(1, len(self.scenes) + 1)):
             raise ValueError("scene indices must be contiguous and start at 1")
-
-        # Word count is a production target, not a structural contract. The
-        # pipeline fits short/long drafts after fact-checking, and the final
-        # ProductionBundle still enforces 280-310 words.
 
         first = self.scenes[0].narration
         if _INTRO_RE.match(first):
@@ -1019,35 +994,47 @@ class StoryboardScene(AIContract):
     estimated_seconds: float = Field(gt=2.0, le=15.0)
     transition_in: TransitionType = TransitionType.FADE
     transition_out: TransitionType = TransitionType.FADE
-    bullets: list[str] = Field(default_factory=list, max_length=3)
+    bullets: list[str] = Field(default_factory=list, max_length=4)
 
-    # data_counter
+    # Chapter & source metadata
+    chapter_kicker: str = Field(default="", max_length=32)
+    chapter_title: str = Field(default="", max_length=60)
+    source_note: str = Field(default="", max_length=120)
+
+    # data_counter / stat_callout
     stat_value: str = Field(default="", max_length=40)
     stat_label: str = Field(default="", max_length=120)
     stat_caption: str = Field(default="", max_length=200)
     stat_bars: list[StatBarDraft] = Field(default_factory=list, max_length=5)
 
-    # split_compare
+    # split_compare / two_column_compare
     compare_left_label: str = Field(default="", max_length=40)
     compare_left_title: str = Field(default="", max_length=80)
+    compare_left_tone: ColumnTone = ColumnTone.NEGATIVE
     compare_left_points: list[str] = Field(default_factory=list, max_length=4)
     compare_right_label: str = Field(default="", max_length=40)
     compare_right_title: str = Field(default="", max_length=80)
+    compare_right_tone: ColumnTone = ColumnTone.POSITIVE
     compare_right_points: list[str] = Field(default_factory=list, max_length=4)
     compare_verdict: str = Field(default="", max_length=160)
 
-    # process_flow
+    # process_flow / formula_flow
     process_steps: list[ProcessStepDraft] = Field(default_factory=list, max_length=4)
 
-    # callout_quote
+    # callout_quote / receipt_stamp
     quote_text: str = Field(default="", max_length=300)
     quote_attribution: str = Field(default="", max_length=120)
-    quote_stamp: str = Field(default="FAKTA", max_length=24)
+    quote_stamp: str = Field(default="", max_length=24)
 
-    # discussion_cta
+    # discussion_cta / quiz_cta
     cta_question: str = Field(default="", max_length=200)
     cta_prompt: str = Field(default="", max_length=160)
     cta_keywords: list[str] = Field(default_factory=list, max_length=6)
+
+    @field_validator("compare_left_tone", "compare_right_tone", mode="before")
+    @classmethod
+    def normalize_column_tone(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
 
     @field_validator("headline")
     @classmethod
@@ -1114,13 +1101,7 @@ _STORYBOARD_REBALANCE_PREFERENCE = {
 
 
 def storyboard_template_budget(scene_count: int) -> dict[SceneTemplate, int]:
-    """Return a legal, balanced template budget for a storyboard.
-
-    Hook and discussion are fixed anchors. The remaining scenes are spread
-    evenly across the five middle templates, with any remainder going to the
-    most versatile templates first. The result always satisfies the schema:
-    every template is used and none exceeds ``STORYBOARD_TEMPLATE_CAP``.
-    """
+    """Return a legal, balanced template budget for a storyboard."""
     if not MIN_SCENES <= scene_count <= MAX_SCENES:
         raise ValueError(f"scene_count must be {MIN_SCENES}-{MAX_SCENES}")
 
@@ -1158,13 +1139,7 @@ def _storyboard_scene_can_absorb(
 
 
 def _rebalance_storyboard_templates(data: Any) -> Any:
-    """Repair a storyboard that repeats one template too often.
-
-    This is a bounded, content-preserving repair: a scene only switches to a
-    template whose required content already exists, or to ``hero_spotlight`` /
-    ``callout_quote`` where existing copy can be reused verbatim. Anything
-    riskier is left for validation and the normal LLM repair loop.
-    """
+    """Repair a storyboard that repeats one template too often."""
     if not isinstance(data, dict):
         return data
 
@@ -1200,8 +1175,6 @@ def _rebalance_storyboard_templates(data: Any) -> Any:
     adjusted_scenes = [dict(scene) for scene in scenes]
     adjusted["scenes"] = adjusted_scenes
 
-    # Reassign the latest occurrences first so earlier narrative beats keep
-    # their intended treatment. The anchors at index 0 and -1 are locked.
     for index in range(len(adjusted_scenes) - 2, 0, -1):
         template = templates[index]
         if counts[template] <= STORYBOARD_TEMPLATE_CAP:
@@ -1319,77 +1292,72 @@ class Storyboard(AIContract):
 
 
 class Palette(AIContract):
-    background: HexColor = "#070B18"
-    surface: HexColor = "#101827"
-    primary: HexColor = "#6366F1"
-    secondary: HexColor = "#22D3EE"
-    accent: HexColor = "#F59E0B"
-    text: HexColor = "#F8FAFC"
-    muted: HexColor = "#94A3B8"
-    success: HexColor = "#34D399"
-    gradient_start: HexColor = "#0B1024"
-    gradient_end: HexColor = "#1E1B4B"
+    """Flat 2D Editorial palette: warm paper, bold ink, semantic accents."""
+
+    background: HexColor = "#EAECE8"
+    surface: HexColor = "#FAF7F0"
+    primary: HexColor = "#1D2B36"
+    secondary: HexColor = "#3B78B8"
+    accent: HexColor = "#F4B844"
+    text: HexColor = "#1E242B"
+    muted: HexColor = "#5A6570"
+    success: HexColor = "#1A9E75"
+    danger: HexColor = "#E05246"
+    gradient_start: HexColor = "#EAECE8"
+    gradient_end: HexColor = "#FAF7F0"
 
 
-class PrimitiveShapeDraft(AIContract):
-    """One low-poly primitive inside an AI-designed topic object.
+class VectorLayerDraft(AIContract):
+    """One flat 2D SVG vector layer inside a 240x240 illustration canvas."""
 
-    Geometry is unit-sized so ``scale`` behaves like full width/height/depth:
-    a box of scale ``[2, 1, 0.5]`` is 2 units wide, 1 tall, and 0.5 deep.
-    Positions and rotations are in the object's local space; +Y is up and +Z
-    points toward the camera.
-    """
+    kind: Literal["rect", "circle", "ellipse", "polygon", "path", "line"] = "rect"
+    fill: str = "#3B78B8"
+    stroke: str = "#1E242B"
+    stroke_width: float = Field(default=4.0, ge=0.0, le=12.0)
+    x: float = 48.0
+    y: float = 48.0
+    width: float = 144.0
+    height: float = 144.0
+    rx: float = 16.0
+    cx: float = 120.0
+    cy: float = 120.0
+    r: float = 52.0
+    ry: float = 40.0
+    x1: float = 40.0
+    y1: float = 120.0
+    x2: float = 200.0
+    y2: float = 120.0
+    points: str = Field(default="", max_length=240)
+    d: str = Field(default="", max_length=600)
+    rotation: float = Field(default=0.0, ge=-180.0, le=180.0)
 
-    shape: PrimitiveKind = PrimitiveKind.BOX
-    position: tuple[float, float, float] = (0.0, 0.0, 0.0)
-    scale: tuple[float, float, float] = (1.0, 1.0, 1.0)
-    rotation: tuple[float, float, float] = (0.0, 0.0, 0.0)
-    color: HexColor = "#D5CEC3"
-    emissive: float = Field(default=0.0, ge=0.0, le=1.0)
-
-    @field_validator("shape", mode="before")
+    @field_validator("fill", mode="before")
     @classmethod
-    def normalize_shape(cls, value: object) -> PrimitiveKind:
-        return _coerce_primitive(value)
+    def normalize_fill(cls, value: object) -> str:
+        return _coerce_svg_paint(value, "#3B78B8")
 
-    @field_validator("color", mode="before")
+    @field_validator("stroke", mode="before")
     @classmethod
-    def normalize_color(cls, value: object) -> str:
-        return _coerce_hex_color(value)
+    def normalize_stroke(cls, value: object) -> str:
+        return _coerce_svg_paint(value, "#1E242B")
 
-    @field_validator("position", mode="before")
+    @field_validator(
+        "x", "y", "width", "height", "rx", "cx", "cy", "r", "ry", "x1", "y1", "x2", "y2",
+        mode="before",
+    )
     @classmethod
-    def clamp_position(
-        cls, value: object
-    ) -> tuple[float, float, float]:
-        return _vec3(
-            value,
-            default=(0.0, 0.0, 0.0),
-            low=(-4.0, 0.0, -4.0),
-            high=(4.0, 5.0, 4.0),
-        )
+    def clamp_coord(cls, value: object) -> float:
+        return _clamp_float(value, -40.0, 280.0, 120.0)
 
-    @field_validator("scale", mode="before")
+    @field_validator("stroke_width", mode="before")
     @classmethod
-    def clamp_scale(cls, value: object) -> tuple[float, float, float]:
-        return _vec3(
-            value,
-            default=(1.0, 1.0, 1.0),
-            low=(0.05, 0.05, 0.05),
-            high=(6.0, 6.0, 6.0),
-        )
+    def clamp_stroke_width(cls, value: object) -> float:
+        return _clamp_float(value, 0.0, 12.0, 4.0)
 
     @field_validator("rotation", mode="before")
     @classmethod
-    def clamp_rotation(
-        cls, value: object
-    ) -> tuple[float, float, float]:
-        return _vec3(
-            value,
-            default=(0.0, 0.0, 0.0),
-            low=(-180.0, -180.0, -180.0),
-            high=(180.0, 180.0, 180.0),
-        )
+    def clamp_rotation(cls, value: object) -> float:
+        return _clamp_float(value, -180.0, 180.0, 0.0)
 
 
 def _snake_key(value: object) -> str:
@@ -1398,17 +1366,23 @@ def _snake_key(value: object) -> str:
 
 
 class TopicObject(AIContract):
-    """A reusable low-poly object designed specifically for the topic."""
+    """A concrete 2D editorial vector prop designed specifically for the topic."""
 
     id: str = Field(min_length=2, max_length=40, pattern=r"^[a-z][a-z0-9_]*$")
     label: str = Field(min_length=2, max_length=80)
     description: str = Field(default="", max_length=240)
-    primitives: list[PrimitiveShapeDraft] = Field(min_length=1, max_length=24)
+    prop_kind: ContextPropKind = ContextPropKind.CUSTOM
+    layers: list[VectorLayerDraft] = Field(default_factory=list, max_length=18)
 
     @field_validator("id", mode="before")
     @classmethod
     def normalize_id(cls, value: object) -> str:
         return _snake_key(value)
+
+    @field_validator("prop_kind", mode="before")
+    @classmethod
+    def normalize_prop_kind(cls, value: object) -> ContextPropKind:
+        return coerce_prop_kind(value)
 
 
 class VisualBible(AIContract):
@@ -1421,146 +1395,201 @@ class VisualBible(AIContract):
     icon_story: list[str] = Field(default_factory=list, max_length=8)
 
 
-class DioramaPropDraft(AIContract):
-    kind: DioramaPropKind = DioramaPropKind.ROCK
-    object_id: str = Field(default="", max_length=40)
-    x: float = 0.0
-    y: float = 0.0
-    z: float = 0.0
-    scale: float = 1.0
-    rotation_y: float = 0.0
-    emphasis: bool = False
+class IllustrationPropDraft(AIContract):
+    """Placement and semantic mood of a 2D topic prop in a scene."""
 
-    @model_validator(mode="before")
-    @classmethod
-    def infer_custom_kind(cls, data: Any) -> Any:
-        if not isinstance(data, dict):
-            return data
-        normalized = dict(data)
-        if not normalized.get("object_id"):
-            for key in ("topic_object_id", "topic_object", "model_id"):
-                value = normalized.get(key)
-                if value:
-                    normalized["object_id"] = value
-                    break
-        object_id = str(normalized.get("object_id") or "").strip()
-        if not object_id:
-            return normalized
-        raw_kind = normalized.get("kind")
-        kind = (
-            raw_kind.value
-            if isinstance(raw_kind, DioramaPropKind)
-            else str(raw_kind or "").strip().lower()
-        )
-        known = {member.value for member in DioramaPropKind} - {"custom"}
-        if not kind or kind not in known:
-            return {**normalized, "kind": "custom"}
-        return normalized
+    object_id: str = Field(min_length=2, max_length=40)
+    mood: ContextPropMood = ContextPropMood.NORMAL
+    scale: float = 1.0
+    rotation: float = 0.0
+    emphasis: bool = False
 
     @field_validator("object_id", mode="before")
     @classmethod
     def normalize_object_id(cls, value: object) -> str:
-        return _snake_key(value) if str(value or "").strip() else ""
+        return _snake_key(value)
 
-    @field_validator("kind", mode="before")
+    @field_validator("mood", mode="before")
     @classmethod
-    def normalize_kind(cls, value: object) -> DioramaPropKind:
-        return _coerce_diorama_prop(value)
+    def normalize_mood(cls, value: object) -> ContextPropMood:
+        return coerce_prop_mood(value)
 
-    @model_validator(mode="after")
-    def require_custom_object_id(self) -> DioramaPropDraft:
-        if self.kind == DioramaPropKind.CUSTOM and not self.object_id:
-            raise ValueError("custom props require object_id")
-        return self
+    @field_validator("scale", mode="before")
+    @classmethod
+    def clamp_scale(cls, value: object) -> float:
+        return _clamp_float(value, 0.5, 1.6, 1.0)
+
+    @field_validator("rotation", mode="before")
+    @classmethod
+    def clamp_rotation(cls, value: object) -> float:
+        return _clamp_float(value, -20.0, 20.0, 0.0)
 
 
-class SceneVisual(AIContract):
-    index: int = Field(ge=1, le=MAX_SCENES)
-    icon: IconName = IconName.LIGHTBULB
-    accent_color: HexColor = "#F59E0B"
-    background_variant: BackgroundVariant = BackgroundVariant.AURORA
-    visual_metaphor: str = Field(default="", max_length=200)
+class ReceiptRowDraft(AIContract):
+    label: str = Field(min_length=1, max_length=64)
+    value: str = Field(default="", max_length=32)
+    highlight: bool = False
 
-    # Narration-to-frame lock. The anchor is a verbatim slice of this scene's
-    # narration; the literal visual describes the concrete subject and action
-    # that must be visible. The pipeline validates both before the bundle is
-    # allowed to render.
-    context_anchor: str = Field(default="", max_length=240)
-    literal_visual: str = Field(default="", max_length=300)
 
-    # 3D low-poly diorama layer. All fields are optional so older role outputs
-    # still validate; the deterministic normalizer injects safe defaults.
-    diorama_environment: DioramaEnvironment = DioramaEnvironment.ABSTRACT
-    diorama_camera: DioramaCamera = DioramaCamera.PUSH_IN
-    diorama_lighting: DioramaLighting = DioramaLighting.DAY
-    diorama_ground: DioramaGround = DioramaGround.NONE
-    diorama_fog: float = 0.35
-    diorama_props: list[DioramaPropDraft] = Field(default_factory=list, max_length=6)
+class FormulaStepDraft(AIContract):
+    step_number: int = Field(default=1, ge=1, le=4)
+    label: str = Field(min_length=1, max_length=48)
+    badge_text: str = Field(default="", max_length=24)
+    icon: IconName = IconName.CHECK_CIRCLE
+    tone: ColumnTone = ColumnTone.POSITIVE
 
     @field_validator("icon", mode="before")
     @classmethod
     def normalize_icon(cls, value: object) -> IconName:
         return _coerce_icon(value)
 
-    @field_validator("diorama_environment", mode="before")
+    @field_validator("tone", mode="before")
     @classmethod
-    def normalize_diorama_environment(cls, value: object) -> DioramaEnvironment:
-        return _coerce_enum(
-            value,
-            DioramaEnvironment,
-            DioramaEnvironment.ABSTRACT,
-            _DIORAMA_ENV_ALIASES,
-        )
+    def normalize_tone(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
 
-    @field_validator("diorama_camera", mode="before")
-    @classmethod
-    def normalize_diorama_camera(cls, value: object) -> DioramaCamera:
-        return _coerce_enum(
-            value,
-            DioramaCamera,
-            DioramaCamera.PUSH_IN,
-            _DIORAMA_CAMERA_ALIASES,
-        )
 
-    @field_validator("diorama_lighting", mode="before")
-    @classmethod
-    def normalize_diorama_lighting(cls, value: object) -> DioramaLighting:
-        return _coerce_enum(
-            value,
-            DioramaLighting,
-            DioramaLighting.DAY,
-            _DIORAMA_LIGHT_ALIASES,
-        )
+class IconColumnDraft(AIContract):
+    title: str = Field(min_length=1, max_length=48)
+    subtitle: str = Field(default="", max_length=96)
+    icon: IconName = IconName.LIGHTBULB
+    tone: ColumnTone = ColumnTone.NEUTRAL
 
-    @field_validator("diorama_ground", mode="before")
+    @field_validator("icon", mode="before")
     @classmethod
-    def normalize_diorama_ground(cls, value: object) -> DioramaGround:
-        return _coerce_enum(
-            value,
-            DioramaGround,
-            DioramaGround.NONE,
-            _DIORAMA_GROUND_ALIASES,
-        )
+    def normalize_icon(cls, value: object) -> IconName:
+        return _coerce_icon(value)
+
+    @field_validator("tone", mode="before")
+    @classmethod
+    def normalize_tone(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
+
+
+class QuizOptionDraft(AIContract):
+    key: Literal["A", "B", "C"] = "A"
+    text: str = Field(min_length=1, max_length=64)
+    highlight: bool = False
+
+
+class SceneVisual(AIContract):
+    index: int = Field(ge=1, le=MAX_SCENES)
+    icon: IconName = IconName.LIGHTBULB
+    accent_color: HexColor = "#F4B844"
+
+    # Dynamic story-driven 2D editorial composition
+    layout_mode: LayoutMode = LayoutMode.SPLIT_EDITORIAL
+    card_kind: InfographicCardKind = InfographicCardKind.STAT_CALLOUT
+    canvas_tone: CanvasTone = CanvasTone.PAPER
+    chapter_kicker: str = Field(default="", max_length=32)
+    chapter_title: str = Field(default="", max_length=60)
+    highlight_words: list[str] = Field(default_factory=list, max_length=4)
+    presenter_pose: PresenterPose = PresenterPose.NEUTRAL
+    speech_bubble: str = Field(default="", max_length=42)
+    motif: Motif = Motif.DOTS
+    prop_mood: ContextPropMood = ContextPropMood.NORMAL
+    visual_metaphor: str = Field(default="", max_length=200)
+    source_note: str = Field(default="", max_length=120)
+
+    # Narration-to-frame lock
+    context_anchor: str = Field(default="", max_length=240)
+    literal_visual: str = Field(default="", max_length=300)
+
+    # Progressive reveal items for the scene's infographic card
+    progressive_items: list[str] = Field(default_factory=list, max_length=8)
+
+    # Optional card-specific data Nadia can customize per scene
+    receipt_title: str = Field(default="", max_length=48)
+    receipt_rows: list[ReceiptRowDraft] = Field(default_factory=list, max_length=5)
+    receipt_total_label: str = Field(default="", max_length=32)
+    receipt_total_value: str = Field(default="", max_length=32)
+    stamp_text: str = Field(default="", max_length=24)
+    stamp_tone: ColumnTone = ColumnTone.NEGATIVE
+
+    grid_title: str = Field(default="", max_length=48)
+    grid_total: int = Field(default=28, ge=4, le=35)
+    grid_filled: int = Field(default=20, ge=0, le=35)
+    grid_columns: int = Field(default=7, ge=3, le=7)
+    grid_unit_label: str = Field(default="", max_length=32)
+
+    formula_steps: list[FormulaStepDraft] = Field(default_factory=list, max_length=3)
+    formula_result_label: str = Field(default="", max_length=40)
+    formula_result_value: str = Field(default="", max_length=60)
+    formula_result_tone: ColumnTone = ColumnTone.POSITIVE
+
+    icon_columns: list[IconColumnDraft] = Field(default_factory=list, max_length=3)
+    quiz_options: list[QuizOptionDraft] = Field(default_factory=list, max_length=3)
+
+    illustration_props: list[IllustrationPropDraft] = Field(
+        default_factory=list, max_length=2
+    )
+
+    @field_validator("icon", mode="before")
+    @classmethod
+    def normalize_icon(cls, value: object) -> IconName:
+        return _coerce_icon(value)
+
+    @field_validator("layout_mode", mode="before")
+    @classmethod
+    def normalize_layout_mode(cls, value: object) -> LayoutMode:
+        return coerce_layout_mode(value)
+
+    @field_validator("card_kind", mode="before")
+    @classmethod
+    def normalize_card_kind(cls, value: object) -> InfographicCardKind:
+        return coerce_card_kind(value)
+
+    @field_validator("canvas_tone", mode="before")
+    @classmethod
+    def normalize_canvas_tone(cls, value: object) -> CanvasTone:
+        return coerce_canvas_tone(value)
+
+    @field_validator("presenter_pose", mode="before")
+    @classmethod
+    def normalize_presenter_pose(cls, value: object) -> PresenterPose:
+        return coerce_presenter_pose(value)
+
+    @field_validator("motif", mode="before")
+    @classmethod
+    def normalize_motif(cls, value: object) -> Motif:
+        return coerce_motif(value)
+
+    @field_validator("prop_mood", mode="before")
+    @classmethod
+    def normalize_prop_mood(cls, value: object) -> ContextPropMood:
+        return coerce_prop_mood(value)
+
+    @field_validator("stamp_tone", "formula_result_tone", mode="before")
+    @classmethod
+    def normalize_tones(cls, value: object) -> ColumnTone:
+        return coerce_column_tone(value)
+
+    @field_validator("highlight_words", mode="before")
+    @classmethod
+    def normalize_highlights(cls, value: object) -> list[str]:
+        if not isinstance(value, (list, tuple)):
+            return []
+        words: list[str] = []
+        for item in value:
+            text = str(item or "").strip()
+            if text and text.casefold() not in {word.casefold() for word in words}:
+                words.append(text[:24])
+            if len(words) >= 4:
+                break
+        return words
 
 
 class VisualDesignPlan(AIContract):
     palette: Palette = Field(default_factory=Palette)
     visual_bible: VisualBible = Field(default_factory=VisualBible)
-    topic_objects: list[TopicObject] = Field(min_length=1, max_length=4)
+    topic_objects: list[TopicObject] = Field(min_length=1, max_length=5)
     scenes: list[SceneVisual] = Field(min_length=MIN_SCENES, max_length=MAX_SCENES)
     typography_note: str = Field(default="", max_length=300)
 
     @model_validator(mode="before")
     @classmethod
     def repair_topic_references(cls, data: Any) -> Any:
-        """Keep every scene anchored to the topic even if the model slips.
-
-        The model is instructed to reference a topic object in every scene.
-        When it forgets one, or mistypes an object id, the first designed object
-        is the safest deterministic fallback: it is still the video's subject,
-        never a generic template prop.
-        """
-
+        """Keep every scene anchored to a valid 2D topic prop."""
         if not isinstance(data, Mapping):
             return data
         payload = dict(data)
@@ -1594,7 +1623,7 @@ class VisualDesignPlan(AIContract):
                 repaired_scenes.append(raw_scene)
                 continue
             scene = dict(raw_scene)
-            raw_props = scene.get("diorama_props")
+            raw_props = scene.get("illustration_props")
             props = list(raw_props) if isinstance(raw_props, list) else []
 
             anchored = False
@@ -1610,37 +1639,24 @@ class VisualDesignPlan(AIContract):
                     or prop.get("model_id")
                     or ""
                 )
-                kind = str(prop.get("kind") or "").strip().lower()
-                if object_id or kind in {
-                    "",
-                    "custom",
-                    "topic",
-                    "topic_object",
-                    "object",
-                    "model",
-                }:
-                    if object_id not in valid_ids:
-                        object_id = fallback_id
-                    prop["kind"] = "custom"
-                    prop["object_id"] = object_id
-                    anchored = True
+                if object_id not in valid_ids:
+                    object_id = fallback_id
+                prop["object_id"] = object_id
+                anchored = True
                 repaired_props.append(prop)
 
             if not anchored:
                 repaired_props.insert(
                     0,
                     {
-                        "kind": "custom",
                         "object_id": fallback_id,
-                        "x": 0.0,
-                        "y": 0.0,
-                        "z": 0.4,
+                        "mood": scene.get("prop_mood", "normal"),
                         "scale": 1.0,
-                        "rotation_y": 0.0,
+                        "rotation": 0.0,
                         "emphasis": True,
                     },
                 )
-            scene["diorama_props"] = repaired_props[:6]
+            scene["illustration_props"] = repaired_props[:2]
             repaired_scenes.append(scene)
 
         payload["scenes"] = repaired_scenes
@@ -1661,29 +1677,32 @@ class VisualDesignPlan(AIContract):
         references = {
             prop.object_id
             for scene in self.scenes
-            for prop in scene.diorama_props
-            if prop.kind == DioramaPropKind.CUSTOM
+            for prop in scene.illustration_props
         }
         unknown = references - set(object_ids)
         if unknown:
             raise ValueError(
-                "diorama props reference unknown topic objects: "
+                "illustration props reference unknown topic objects: "
                 + ", ".join(sorted(unknown))
             )
 
         missing_topic_objects = [
             scene.index
             for scene in self.scenes
-            if not any(
-                prop.kind == DioramaPropKind.CUSTOM
-                for prop in scene.diorama_props
-            )
+            if not scene.illustration_props
         ]
         if missing_topic_objects:
             raise ValueError(
-                "every scene must include at least one custom topic object; "
+                "every scene must include at least one topic illustration; "
                 "missing scenes: "
                 + ", ".join(str(index) for index in missing_topic_objects)
+            )
+
+        distinct_layouts = {scene.layout_mode for scene in self.scenes}
+        if len(distinct_layouts) < 3:
+            raise ValueError(
+                "use at least 3 distinct layout_mode values across the video "
+                "so composition shifts dynamically with the story"
             )
 
         unused = set(object_ids) - references
@@ -1814,6 +1833,7 @@ class SocialMetadata(AIContract):
 # Final render contracts — consumed 1:1 by Remotion
 # =============================================================================
 
+
 class WordTimestamp(FinalContract):
     """A spoken word, timed relative to its scene's first frame."""
 
@@ -1848,12 +1868,14 @@ class StatBlock(FinalContract):
     value: str = Field(default="", max_length=40)
     label: str = Field(default="", max_length=120)
     caption: str = Field(default="", max_length=200)
+    tone: ColumnTone = ColumnTone.NEUTRAL
     bars: list[StatBar] = Field(default_factory=list, max_length=5)
 
 
 class ComparisonSide(FinalContract):
     label: str = Field(default="", max_length=40)
     title: str = Field(default="", max_length=80)
+    tone: ColumnTone = ColumnTone.NEUTRAL
     points: list[str] = Field(default_factory=list, max_length=4)
 
 
@@ -1879,51 +1901,126 @@ class QuoteBlock(FinalContract):
     stamp: str = Field(default="FAKTA", max_length=24)
 
 
+class QuizOption(FinalContract):
+    key: Literal["A", "B", "C"] = "A"
+    text: str = Field(default="", max_length=64)
+    highlight: bool = False
+
+
 class CtaBlock(FinalContract):
     question: str = Field(default="", max_length=200)
     prompt: str = Field(default="", max_length=160)
+    options: list[QuizOption] = Field(default_factory=list, max_length=3)
     keywords: list[str] = Field(default_factory=list, max_length=6)
 
 
-class PrimitiveShape(FinalContract):
-    shape: PrimitiveKind
-    position: tuple[float, float, float]
-    scale: tuple[float, float, float]
-    rotation: tuple[float, float, float]
-    color: HexColor
-    emissive: float = Field(default=0.0, ge=0.0, le=1.0)
+class ReceiptRow(FinalContract):
+    label: str = Field(default="", max_length=64)
+    value: str = Field(default="", max_length=32)
+    highlight: bool = False
 
 
-class DioramaProp(FinalContract):
-    kind: DioramaPropKind
+class ReceiptBlock(FinalContract):
+    title: str = Field(default="", max_length=48)
+    rows: list[ReceiptRow] = Field(default_factory=list, max_length=5)
+    total_label: str = Field(default="", max_length=32)
+    total_value: str = Field(default="", max_length=32)
+    stamp_text: str = Field(default="", max_length=24)
+    stamp_tone: ColumnTone = ColumnTone.NEGATIVE
+
+
+class NumberGridBlock(FinalContract):
+    title: str = Field(default="", max_length=48)
+    total: int = Field(default=28, ge=4, le=35)
+    filled: int = Field(default=20, ge=0, le=35)
+    columns: int = Field(default=7, ge=3, le=7)
+    unit_label: str = Field(default="", max_length=32)
+
+
+class FormulaStep(FinalContract):
+    step_number: int = Field(default=1, ge=1, le=4)
+    label: str = Field(default="", max_length=48)
+    badge_text: str = Field(default="", max_length=24)
+    icon: IconName = IconName.CHECK_CIRCLE
+    tone: ColumnTone = ColumnTone.POSITIVE
+
+
+class FormulaBlock(FinalContract):
+    steps: list[FormulaStep] = Field(default_factory=list, max_length=3)
+    result_label: str = Field(default="", max_length=40)
+    result_value: str = Field(default="", max_length=60)
+    result_tone: ColumnTone = ColumnTone.POSITIVE
+
+
+class IconColumnItem(FinalContract):
+    title: str = Field(default="", max_length=48)
+    subtitle: str = Field(default="", max_length=96)
+    icon: IconName = IconName.LIGHTBULB
+    tone: ColumnTone = ColumnTone.NEUTRAL
+
+
+class IconColumnsBlock(FinalContract):
+    columns: list[IconColumnItem] = Field(default_factory=list, max_length=3)
+
+
+class InfographicBlock(FinalContract):
+    card_kind: InfographicCardKind = InfographicCardKind.STAT_CALLOUT
+    progressive_items: list[str] = Field(default_factory=list, max_length=8)
+    receipt: ReceiptBlock = Field(default_factory=ReceiptBlock)
+    number_grid: NumberGridBlock = Field(default_factory=NumberGridBlock)
+    formula: FormulaBlock = Field(default_factory=FormulaBlock)
+    icon_columns: IconColumnsBlock = Field(default_factory=IconColumnsBlock)
+
+
+class VectorLayer(FinalContract):
+    kind: Literal["rect", "circle", "ellipse", "polygon", "path", "line"] = "rect"
+    fill: str = "#3B78B8"
+    stroke: str = "#1E242B"
+    stroke_width: float = Field(default=4.0, ge=0.0, le=12.0)
+    x: float = 48.0
+    y: float = 48.0
+    width: float = 144.0
+    height: float = 144.0
+    rx: float = 16.0
+    cx: float = 120.0
+    cy: float = 120.0
+    r: float = 52.0
+    ry: float = 40.0
+    x1: float = 40.0
+    y1: float = 120.0
+    x2: float = 200.0
+    y2: float = 120.0
+    points: str = Field(default="", max_length=240)
+    d: str = Field(default="", max_length=600)
+    rotation: float = Field(default=0.0, ge=-180.0, le=180.0)
+
+
+class ContextProp(FinalContract):
+    """A concrete 2D editorial vector prop resolved for one scene."""
+
     object_id: str = Field(default="", max_length=40)
-    x: float = Field(ge=-7.0, le=7.0)
-    y: float = Field(ge=0.0, le=4.0)
-    z: float = Field(ge=-6.0, le=6.0)
-    scale: float = Field(ge=0.3, le=3.0)
-    rotation_y: float = Field(ge=-180.0, le=180.0)
+    label: str = Field(default="", max_length=80)
+    prop_kind: ContextPropKind = ContextPropKind.CUSTOM
+    mood: ContextPropMood = ContextPropMood.NORMAL
+    scale: float = Field(default=1.0, ge=0.5, le=1.6)
+    rotation: float = Field(default=0.0, ge=-20.0, le=20.0)
     emphasis: bool = False
-    primitives: list[PrimitiveShape] = Field(default_factory=list, max_length=24)
-
-    @model_validator(mode="after")
-    def validate_custom_prop(self) -> DioramaProp:
-        if self.kind == DioramaPropKind.CUSTOM and not self.primitives:
-            raise ValueError("custom props must include at least one primitive")
-        return self
+    layers: list[VectorLayer] = Field(default_factory=list, max_length=18)
 
 
-class DioramaConfig(FinalContract):
-    """The low-poly 3D stage rendered behind one scene."""
+class SceneCanvas(FinalContract):
+    """Dynamic 2D editorial stage metadata for one scene."""
 
-    environment: DioramaEnvironment = DioramaEnvironment.ABSTRACT
-    camera: DioramaCamera = DioramaCamera.PUSH_IN
-    lighting: DioramaLighting = DioramaLighting.DAY
-    ground: DioramaGround = DioramaGround.NONE
-    fog: float = Field(default=0.35, ge=0.0, le=1.0)
-    sky_color: HexColor = "#0E2230"
-    ground_color: HexColor = "#D5CEC3"
-    accent_color: HexColor = "#F5B942"
-    props: list[DioramaProp] = Field(default_factory=list, max_length=6)
+    tone: CanvasTone = CanvasTone.PAPER
+    layout_mode: LayoutMode = LayoutMode.SPLIT_EDITORIAL
+    chapter_kicker: str = Field(default="", max_length=32)
+    chapter_title: str = Field(default="", max_length=60)
+    highlight_words: list[str] = Field(default_factory=list, max_length=4)
+    presenter_pose: PresenterPose = PresenterPose.NEUTRAL
+    speech_bubble: str = Field(default="", max_length=42)
+    motif: Motif = Motif.DOTS
+    source_note: str = Field(default="", max_length=120)
+    props: list[ContextProp] = Field(default_factory=list, max_length=2)
 
 
 class Scene(FinalContract):
@@ -1936,8 +2033,7 @@ class Scene(FinalContract):
     headline: str = Field(default="", max_length=80)
     subheadline: str = Field(default="", max_length=120)
     icon: IconName = IconName.LIGHTBULB
-    accent_color: HexColor = "#F59E0B"
-    background_variant: BackgroundVariant = BackgroundVariant.AURORA
+    accent_color: HexColor = "#F4B844"
     transition_in: TransitionType = TransitionType.FADE
     transition_out: TransitionType = TransitionType.FADE
     bullets: list[str] = Field(default_factory=list, max_length=4)
@@ -1946,40 +2042,42 @@ class Scene(FinalContract):
     process: ProcessBlock = Field(default_factory=ProcessBlock)
     quote: QuoteBlock = Field(default_factory=QuoteBlock)
     cta: CtaBlock = Field(default_factory=CtaBlock)
-    diorama: DioramaConfig = Field(default_factory=DioramaConfig)
+    infographic: InfographicBlock = Field(default_factory=InfographicBlock)
+    canvas: SceneCanvas = Field(default_factory=SceneCanvas)
     sfx: list[SceneSfxCue] = Field(default_factory=list, max_length=6)
     words: list[WordTimestamp] = Field(default_factory=list)
 
 
 class Theme(FinalContract):
-    background: HexColor = "#0E2230"
-    surface: HexColor = "#173442"
-    primary: HexColor = "#2E7D8C"
-    secondary: HexColor = "#9FD3D8"
-    accent: HexColor = "#F5B942"
-    text: HexColor = "#F6F1E7"
-    muted: HexColor = "#A8BFC4"
-    success: HexColor = "#7FB685"
-    gradient_start: HexColor = "#0A1A24"
-    gradient_end: HexColor = "#1B3B47"
+    background: HexColor = "#EAECE8"
+    surface: HexColor = "#FAF7F0"
+    primary: HexColor = "#1D2B36"
+    secondary: HexColor = "#3B78B8"
+    accent: HexColor = "#F4B844"
+    text: HexColor = "#1E242B"
+    muted: HexColor = "#5A6570"
+    success: HexColor = "#1A9E75"
+    danger: HexColor = "#E05246"
+    gradient_start: HexColor = "#EAECE8"
+    gradient_end: HexColor = "#FAF7F0"
     font_family: str = Field(default="Poppins", max_length=80)
 
 
 class LayoutConfig(FinalContract):
-    safe_area_top: int = Field(default=170, ge=0, le=500)
-    safe_area_bottom: int = Field(default=300, ge=0, le=500)
-    side_padding: int = Field(default=64, ge=0, le=200)
+    safe_area_top: int = Field(default=190, ge=0, le=500)
+    safe_area_bottom: int = Field(default=220, ge=0, le=500)
+    side_padding: int = Field(default=44, ge=0, le=200)
 
 
 class SubtitleStyle(FinalContract):
-    style: Literal["clean", "panel"] = "clean"
-    active_color: HexColor = "#F5B942"
-    inactive_color: HexColor = "#FFFFFF"
-    stroke_color: HexColor = "#0A0A0A"
-    panel_color: HexColorAlpha = "#020617B3"
-    font_size: int = Field(default=64, ge=32, le=80)
-    max_words_per_line: int = Field(default=4, ge=2, le=6)
-    bottom_offset: int = Field(default=430, ge=100, le=600)
+    style: Literal["clean", "panel"] = "panel"
+    active_color: HexColor = "#F4B844"
+    inactive_color: HexColor = "#1E242B"
+    stroke_color: HexColor = "#1E242B"
+    panel_color: HexColorAlpha = "#FFFFFFFF"
+    font_size: int = Field(default=44, ge=28, le=80)
+    max_words_per_line: int = Field(default=6, ge=2, le=8)
+    bottom_offset: int = Field(default=64, ge=40, le=600)
 
 
 class AudioConfig(FinalContract):
@@ -2169,4 +2267,3 @@ def template_content_issues(scene: Scene) -> list[str]:
         issues.append("discussion_cta: cta.question is empty")
 
     return issues
-

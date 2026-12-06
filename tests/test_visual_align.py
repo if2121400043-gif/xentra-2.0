@@ -18,18 +18,23 @@ def _topic_object() -> dict:
         "id": "komodo",
         "label": "Komodo",
         "description": "Kadal raksasa dengan sisik cokelat dan ekor panjang.",
-        "primitives": [
+        "prop_kind": "custom",
+        "layers": [
             {
-                "shape": "capsule",
-                "position": [0, 0.55, 0],
-                "scale": [1.7, 0.5, 0.85],
-                "color": "#6B5A45",
+                "kind": "ellipse",
+                "cx": 120,
+                "cy": 130,
+                "rx": 65,
+                "ry": 32,
+                "fill": "#6B5A45",
             },
             {
-                "shape": "box",
-                "position": [1.1, 0.62, 0],
-                "scale": [0.62, 0.4, 0.5],
-                "color": "#7A664D",
+                "kind": "rect",
+                "x": 165,
+                "y": 100,
+                "width": 40,
+                "height": 34,
+                "fill": "#7A664D",
             },
         ],
     }
@@ -62,12 +67,23 @@ def _script() -> ScriptDraft:
     )
 
 
+_LAYOUTS = [
+    "hero_stage",
+    "split_editorial",
+    "infographic_focus",
+    "presenter_spotlight",
+    "story_panel",
+    "quiz_stage",
+]
+
+
 def _visual_plan() -> VisualDesignPlan:
     icons = ["Eye", "Brain", "Egg", "Flame", "Sparkles"] + ["Sparkles"] * 10
     scenes = [
         SceneVisual(
             index=index,
             icon=icon,
+            layout_mode=_LAYOUTS[index % len(_LAYOUTS)],
             context_anchor=(
                 f"berjalan di savana dan memeriksa batu {index}"
             ),
@@ -75,10 +91,10 @@ def _visual_plan() -> VisualDesignPlan:
                 f"Komodo berjalan di savana, mendekati batu {index} yang "
                 "ditumbuhi rumput kering."
             ),
-            diorama_props=[
+            illustration_props=[
                 {
-                    "kind": "custom",
                     "object_id": "komodo",
+                    "mood": "normal",
                     "emphasis": True,
                 }
             ],
@@ -120,8 +136,8 @@ def test_visual_context_rejects_generic_literal_visual() -> None:
     plan.scenes[0] = plan.scenes[0].model_copy(
         update={
             "literal_visual": (
-                "Diorama topik yang indah dengan cahaya lembut dan kamera "
-                "bergerak pelan."
+                "Ilustrasi vektor topik yang indah dengan warna lembut dan "
+                "gerakan pelan."
             )
         }
     )

@@ -67,6 +67,21 @@ def test_boundaries_become_scene_relative_frames() -> None:
     assert words[-1].end_frame <= round(1600 * FPS / 1000)
 
 
+def test_boundaries_merge_standalone_punctuation() -> None:
+    words = _boundaries_to_words(
+        [
+            _Boundary(word="rel", offset_ms=0),
+            _Boundary(word=".", offset_ms=350),
+            _Boundary(word="dingin", offset_ms=500),
+            _Boundary(word=",", offset_ms=820),
+            _Boundary(word="ini", offset_ms=920),
+        ],
+        audio_duration_ms=1500,
+        pause_after_ms=280,
+    )
+    assert [w.word for w in words] == ["rel.", "dingin,", "ini"]
+
+
 def test_estimate_plan_duration_is_deterministic() -> None:
     plan = VoicePlan(
         scenes=[

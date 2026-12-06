@@ -1,7 +1,8 @@
+import {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 
-import {textGlow, withAlpha} from '../config/theme';
-import type {Scene, SubtitleStyle, Theme} from '../types/production';
+import {EDITORIAL} from '../config/editorial';
+import type {Scene, SubtitleStyle, Theme, WordTimestamp} from '../types/production';
 
 interface KaraokeSubtitleProps {
   scene: Scene;
@@ -9,16 +10,39 @@ interface KaraokeSubtitleProps {
   theme: Theme;
 }
 
-const CLEAN_SHADOW =
-  '0 4px 18px rgba(0,0,0,0.72), 0 2px 4px rgba(0,0,0,0.88)';
+const TRAILING_PUNCT_RE = /^[.,!?;:…\)\]}”’"']+$/;
+
+/**
+ * Defensively merge standalone trailing punctuation tokens onto the preceding
+ * word so captions render "rel." and "dingin, ini" with zero extra gap.
+ */
+function mergePunctuationTokens(rawWords: readonly WordTimestamp[]): WordTimestamp[] {
+  const merged: WordTimestamp[] = [];
+  for (const token of rawWords) {
+    const trimmed = token.word.trim();
+    if (!trimmed) continue;
+    if (merged.length > 0 && TRAILING_PUNCT_RE.test(trimmed)) {
+      const prev = merged[merged.length - 1]!;
+      merged[merged.length - 1] = {
+        word: `${prev.word}${trimmed}`,
+        start_ms: prev.start_ms,
+        end_ms: Math.max(prev.end_ms, token.end_ms),
+        start_frame: prev.start_frame,
+        end_frame: Math.max(prev.end_frame, token.end_frame),
+      };
+    } else {
+      merged.push({...token, word: trimmed});
+    }
+  }
+  return merged;
+}
 
 export const KaraokeSubtitle = ({
   scene,
   subtitle,
-  theme,
 }: KaraokeSubtitleProps) => {
   const frame = useCurrentFrame();
-  const words = scene.words;
+  const words = useMemo(() => mergePunctuationTokens(scene.words), [scene.words]);
 
   let activeIndex = 0;
   for (let index = 0; index < words.length; index += 1) {
@@ -28,215 +52,103 @@ export const KaraokeSubtitle = ({
     }
   }
 
-  const chunkStart =
-    Math.floor(activeIndex / subtitle.max_words_per_line) *
-    subtitle.max_words_per_line;
-  const visible = words.slice(
-    chunkStart,
-    chunkStart + subtitle.max_words_per_line,
-  );
-  const activeColor =
-    subtitle.style === 'clean'
-      ? subtitle.active_color
-      : scene.accent_color || subtitle.active_color;
-
-  if (subtitle.style === 'clean') {
-    return (
-      <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
-        <div
-          style={{
-            position: 'absolute',
-            left: 54,
-            right: 54,
-            bottom: subtitle.bottom_offset,
-            display: 'flex',
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 980,
-              color: subtitle.inactive_color,
-              fontSize: subtitle.font_size,
-              fontWeight: 700,
-              lineHeight: 1.16,
-              letterSpacing: -1.1,
-              textAlign: 'center',
-              textShadow: CLEAN_SHADOW,
-            }}
-          >
-            {words.length === 0
-              ? scene.narration
-              : visible.map((word, index) => {
-                  const absoluteIndex = chunkStart + index;
-                  const active = absoluteIndex === activeIndex;
-                  const past = absoluteIndex < activeIndex;
-                  return (
-                    <span
-                      key={`${word.start_frame}-${index}-${word.word}`}
-                      style={{
-                        display: 'inline-block',
-                        margin: '0 8px',
-                        color: active
-                          ? activeColor
-                          : past
-                            ? withAlpha(subtitle.inactive_color, 0.58)
-                            : subtitle.inactive_color,
-                        transform: active ? 'translateY(-2px) scale(1.04)' : 'none',
-                        textShadow: active
-                          ? `0 0 26px ${withAlpha(activeColor, 0.42)}, ${CLEAN_SHADOW}`
-                          : CLEAN_SHADOW,
-                      }}
-                    >
-                      {word.word}
-                    </span>
-                  );
-                })}
-          </div>
-        </div>
-      </AbsoluteFill>
-    );
-  }
-
-  if (words.length === 0) {
-    return (
-      <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
-        <div
-          style={{
-            position: 'absolute',
-            left: 56,
-            right: 56,
-            bottom: subtitle.bottom_offset,
-            display: 'flex',
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 940,
-              padding: '24px 34px',
-              borderRadius: 28,
-              background: subtitle.panel_color,
-              border: `1px solid ${withAlpha(theme.text, 0.12)}`,
-              color: subtitle.inactive_color,
-              fontSize: subtitle.font_size,
-              fontWeight: 800,
-              lineHeight: 1.2,
-              textAlign: 'center',
-              WebkitTextStroke: `1.4px ${subtitle.stroke_color}`,
-              paintOrder: 'stroke fill',
-              backdropFilter: 'blur(18px)',
-            }}
-          >
-            {scene.narration}
-          </div>
-        </div>
-      </AbsoluteFill>
-    );
-  }
+  const maxPerChunk = Math.max(3, Math.min(7, subtitle.max_words_per_line || 6));
+  const chunkStart = Math.floor(activeIndex / maxPerChunk) * maxPerChunk;
+  const visible = words.slice(chunkStart, chunkStart + maxPerChunk);
+  const highlightBg = subtitle.active_color || EDITORIAL.gold;
+  const sourceNote = scene.canvas.source_note?.trim();
 
   return (
-    <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
+    <AbsoluteFill style={{pointerEvents: 'none', zIndex: 45}}>
       <div
         style={{
           position: 'absolute',
-          left: 52,
-          right: 52,
-          bottom: subtitle.bottom_offset,
+          left: 38,
+          right: 38,
+          bottom: Math.max(32, subtitle.bottom_offset || 56),
           display: 'flex',
-          justifyContent: 'center',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 10,
         }}
       >
         <div
           style={{
-            maxWidth: 960,
-            padding: '22px 30px 24px',
-            borderRadius: 30,
-            background: subtitle.panel_color,
-            border: `1px solid ${withAlpha(theme.text, 0.13)}`,
-            boxShadow: `0 18px 60px ${withAlpha('#000000', 0.34)}, inset 0 1px 0 ${withAlpha(
-              '#FFFFFF',
-              0.08,
-            )}`,
-            backdropFilter: 'blur(20px)',
-            textAlign: 'center',
+            width: '100%',
+            maxWidth: 1004,
+            padding: '16px 26px',
+            borderRadius: 999,
+            backgroundColor: EDITORIAL.white,
+            border: `${EDITORIAL.outlineWidth}px solid ${EDITORIAL.ink}`,
+            boxShadow: EDITORIAL.hardShadow,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            columnGap: 10,
+            rowGap: 6,
           }}
         >
-          <div
-            style={{
-              marginBottom: 10,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 8,
-            }}
-          >
-            <div
+          {words.length === 0 ? (
+            <span
               style={{
-                width: 22,
-                height: 3,
-                borderRadius: 999,
-                background: withAlpha(activeColor, 0.8),
-              }}
-            />
-            <div
-              style={{
-                color: withAlpha(theme.muted, 0.9),
-                fontSize: 12,
+                color: EDITORIAL.ink,
+                fontSize: subtitle.font_size || 42,
                 fontWeight: 800,
-                letterSpacing: 3.2,
+                lineHeight: 1.2,
+                textAlign: 'center',
               }}
             >
-              NARASI
-            </div>
-            <div
-              style={{
-                width: 22,
-                height: 3,
-                borderRadius: 999,
-                background: withAlpha(activeColor, 0.8),
-              }}
-            />
-          </div>
-
-          <div
-            style={{
-              color: subtitle.inactive_color,
-              fontSize: subtitle.font_size,
-              fontWeight: 800,
-              lineHeight: 1.2,
-              letterSpacing: -0.6,
-              WebkitTextStroke: `1.3px ${subtitle.stroke_color}`,
-              paintOrder: 'stroke fill',
-            }}
-          >
-            {visible.map((word, index) => {
+              {scene.narration}
+            </span>
+          ) : (
+            visible.map((word, index) => {
               const absoluteIndex = chunkStart + index;
               const active = absoluteIndex === activeIndex;
-              const past = absoluteIndex < activeIndex;
               return (
                 <span
                   key={`${word.start_frame}-${index}-${word.word}`}
                   style={{
                     display: 'inline-block',
-                    margin: '0 7px',
-                    color: active
-                      ? activeColor
-                      : past
-                        ? withAlpha(subtitle.inactive_color, 0.62)
-                        : subtitle.inactive_color,
-                    transform: active ? 'translateY(-3px) scale(1.035)' : 'none',
-                    textShadow: active
-                      ? textGlow(activeColor, 0.62)
-                      : `0 2px 8px ${withAlpha('#000000', 0.45)}`,
+                    padding: active ? '4px 12px' : '4px 2px',
+                    borderRadius: 12,
+                    backgroundColor: active ? highlightBg : 'transparent',
+                    border: active ? `2.5px solid ${EDITORIAL.ink}` : '2.5px solid transparent',
+                    color: EDITORIAL.ink,
+                    fontSize: subtitle.font_size || 42,
+                    fontWeight: 800,
+                    lineHeight: 1.15,
+                    letterSpacing: -0.6,
+                    transform: active ? 'translateY(-2px)' : 'none',
                   }}
                 >
                   {word.word}
                 </span>
               );
-            })}
-          </div>
+            })
+          )}
         </div>
+
+        {sourceNote ? (
+          <div
+            style={{
+              padding: '4px 14px',
+              borderRadius: 999,
+              backgroundColor: EDITORIAL.cardCream,
+              border: `2px solid ${EDITORIAL.ink}`,
+              color: EDITORIAL.mutedInk,
+              fontSize: 17,
+              fontWeight: 700,
+              letterSpacing: 0.2,
+              maxWidth: 900,
+              overflow: 'hidden',
+              whiteSpace: 'nowrap',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            Sumber: {sourceNote}
+          </div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );

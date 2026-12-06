@@ -16,15 +16,17 @@ from .schemas import (
     MAX_WORDS,
     MIN_WORDS,
     STORYBOARD_TEMPLATE_CAP,
+    CanvasTone,
+    ColumnTone,
     ContentBrief,
-    DioramaCamera,
-    DioramaEnvironment,
-    DioramaGround,
-    DioramaLighting,
-    DioramaPropKind,
+    ContextPropKind,
+    ContextPropMood,
     FactCheckReport,
     IconName,
-    PrimitiveKind,
+    InfographicCardKind,
+    LayoutMode,
+    Motif,
+    PresenterPose,
     ProductionBundle,
     ResearchDossier,
     ScriptDraft,
@@ -38,7 +40,7 @@ from .visual_align import visual_scene_repair_targets
 GLOBAL_RULES = """
 - Bahasa Indonesia natural, conversational, tidak menggurui.
 - Gaya referensi: narasi orang kedua yang penasaran, sesekali pertanyaan retoris, satu angka konkret per ide, dan analogi sehari-hari.
-- 100% tanpa maskot, tanpa karakter kartun, tanpa cio_intro.
+- Gaya visual: Flat 2D Editorial Vector Infographic dengan presenter editorial 2D ekspresif dan komposisi dinamis mengikuti alur cerita. Tanpa cio_intro dan tanpa maskot kartun konyol.
 - Tidak ada adegan perkenalan. Scene 1 adalah hook tajam yang langsung bicara di detik 0.
 - Scene terakhir wajib berisi pertanyaan diskusi untuk memancing komentar.
 - Target 110-120 detik, 15-18 adegan, 280-310 kata, 1080x1920, 60 FPS.
@@ -266,13 +268,13 @@ def storyboard_input(
     }
 
 
-_PRIMITIVE_GUIDE = {
-    "box": "balok/kubus; scale = lebar, tinggi, kedalaman",
-    "sphere": "bola; scale = diameter",
-    "cone": "kerucut/piramida; scale = lebar, tinggi, kedalaman",
-    "cylinder": "tabung/silinder; scale = diameter, tinggi, diameter",
-    "torus": "cincin/donat; scale = diameter luar, tinggi, diameter luar",
-    "capsule": "kapsul/organik membulat; scale = lebar, tinggi, kedalaman",
+_VECTOR_LAYER_GUIDE = {
+    "rect": "persegi/kotak bertepi membulat; isi x, y, width, height, rx di area 0..240",
+    "circle": "lingkaran; isi cx, cy, r di area 0..240",
+    "ellipse": "elips; isi cx, cy, rx, ry di area 0..240",
+    "polygon": "poligon/segitiga/segi banyak; isi points='x1,y1 x2,y2 x3,y3'",
+    "path": "path SVG 2D datar; isi d='M... L... Z' di viewBox 0 0 240 240",
+    "line": "garis tegas; isi x1, y1, x2, y2",
 }
 
 
@@ -289,7 +291,11 @@ def visual_input(
             "thesis": research.thesis,
             "surprising_insight": research.surprising_insight,
             "facts": [
-                {"claim": fact.claim, "explanation": fact.explanation}
+                {
+                    "claim": fact.claim,
+                    "explanation": fact.explanation,
+                    "source_name": fact.source_name,
+                }
                 for fact in research.facts[:8]
             ],
             "stats": [
@@ -300,6 +306,7 @@ def visual_input(
                 {"myth": item.myth, "reality": item.reality}
                 for item in research.misconceptions
             ],
+            "sources": research.sources[:5],
         },
         "script": {
             "title": script.title,
@@ -322,14 +329,16 @@ def visual_input(
                 "headline": scene.headline,
                 "subheadline": scene.subheadline,
                 "visual_intent": scene.visual_intent,
+                "chapter_kicker": scene.chapter_kicker,
+                "chapter_title": scene.chapter_title,
             }
             for scene in storyboard.scenes
         ],
         "scene_context_lock": {
             "source_of_truth": (
                 "Narasi setiap scene adalah sumber kebenaran visual. Visual "
-                "boleh menambah metafora, tetapi tidak boleh mengganti subjek, "
-                "aksi, tempat, atau objek yang sedang dibicarakan."
+                "boleh menambah metafora infografis, tetapi tidak boleh mengganti "
+                "subjek, aksi, tempat, atau objek yang sedang dibicarakan."
             ),
             "required_fields": {
                 "context_anchor": (
@@ -339,37 +348,19 @@ def visual_input(
                 ),
                 "literal_visual": (
                     "Jelaskan apa yang benar-benar terlihat di frame: subjek "
-                    "konkret + aksi + objek pendukung + tempat. Minimal 5 kata. "
-                    "Pakai kata yang sama dari context_anchor untuk subjek/aksi/"
-                    "tempat (bukan sinonim): minimal dua kata konkret jika "
-                    "anchor punya banyak kata kunci, atau satu kata jika anchor "
-                    "pendek. Lalu sebut objek topik yang dipakai di scene itu."
+                    "konkret + aksi + kartu infografis + pose presenter + prop konteks. "
+                    "Minimal 5 kata. Pakai kata yang sama dari context_anchor "
+                    "untuk subjek/aksi/tempat (bukan sinonim): minimal dua kata "
+                    "konkret jika anchor punya banyak kata kunci, atau satu kata "
+                    "jika anchor pendek. Lalu sebut objek topik yang dipakai di scene itu."
                 ),
             },
             "per_scene_rule": (
-                "Baca narration scene satu per satu sebelum memilih props. Jika "
-                "narasi menyebut 'mencium bangkai', frame harus memperlihatkan "
-                "komodo dan bangkai/aroma, bukan komodo generik di savana. Jika "
-                "narasi menyebut laboratorium, kamar, laut, atau jalan, "
-                "environment dan ground harus mengikuti tempat itu. Jangan "
-                "memakai satu komposisi topik yang sama untuk semua scene."
-            ),
-            "example": {
-                "narration": (
-                    "Komodo bisa mencium bangkai dari jarak sepuluh kilometer."
-                ),
-                "context_anchor": (
-                    "mencium bangkai dari jarak sepuluh kilometer"
-                ),
-                "literal_visual": (
-                    "Komodo di savana mengangkat kepala, gelombang bau menuju "
-                    "bangkai yang tergeletak di kejauhan."
-                ),
-            },
-            "failure_rule": (
-                "Jika literal_visual bisa dipakai untuk scene lain tanpa "
-                "mengubah satu kata pun, visual itu terlalu generik. Tulis "
-                "ulang dengan detail yang hanya benar untuk scene ini."
+                "Baca narration scene satu per satu sebelum memilih layout_mode, "
+                "card_kind, presenter_pose, dan prop_mood. Jika narasi menyebut "
+                "risiko/masalah/panas/bahaya, ubah presenter_pose ke panicked atau "
+                "showing_proof dan prop_mood ke alert. Jangan memakai layout_mode "
+                "yang sama berturut-turut untuk semua scene."
             ),
             "uniqueness_rule": (
                 "Jangan memakai context_anchor atau literal_visual yang identik "
@@ -379,243 +370,85 @@ def visual_input(
         },
         "topic_visual_lock": {
             "main_rule": (
-                "Semua yang tampil harus lahir dari topik ini: subjek, latar, "
-                "bentuk, ikon, properti, warna, dan suasana. Jika topiknya A, "
-                "penonton harus bisa menebak A tanpa membaca judul. Jangan pakai "
-                "template visual generik yang bisa dipakai untuk topik lain."
+                "Gaya visual adalah Flat 2D Editorial Vector Infographic dengan "
+                "komposisi layar dinamis yang berubah fleksibel mengikuti alur "
+                "cerita. Latar kertas terang bertekstur (#EAECE8), garis tinta "
+                "tegas (#1E242B 3-4px), bayangan keras editorial (4px 4px 0px "
+                "#1E242B) tanpa glow/blur."
             ),
-            "visual_bible_rule": (
-                "Isi visual_bible lebih dulu, lalu turunkan semua scene dari "
-                "sana. subject = objek/fenomena konkret yang dibahas. setting = "
-                "lokasi fisik yang paling tepat. atmosphere = suhu, cahaya, dan "
-                "emosi tempat itu. motifs = 3-6 detail khas yang harus berulang. "
-                "icon_story = urutan ikon yang menceritakan alur video."
+            "dynamic_composition_rule": (
+                "Variasikan layout_mode di sepanjang video agar ritme visual terasa "
+                "hidup: gunakan hero_stage untuk hook atau pengungkapan visual besar, "
+                "split_editorial untuk penjelasan data + reaksi presenter, "
+                "infographic_focus saat diagram/perbandingan/rumus butuh ruang penuh, "
+                "presenter_spotlight saat momen emosional atau pembuktian fakta, "
+                "story_panel untuk komposisi asimetris bergaya majalah/komik, "
+                "dan quiz_stage untuk ajakan diskusi penutup."
+            ),
+            "infographic_cards_rule": (
+                "Pilih card_kind yang paling cocok dengan informasi scene dan isi "
+                "datanya agar muncul bertahap (progressive reveal): receipt_stamp "
+                "(struk rincian + stempel miring kontekstual), number_grid "
+                "(matriks kotak angka tercentang), two_column_compare (2 kolom "
+                "bebas sesuai topik, JANGAN hardcode MITOS vs FAKTA), formula_flow "
+                "([Langkah 1] + [Langkah 2] -> Hasil), icon_columns (2-3 pilar "
+                "ikon), stat_callout (angka kunci + progres), quiz_cta (pertanyaan "
+                "+ opsi A/B/C)."
+            ),
+            "chapter_persistence_rule": (
+                "Kelompokkan scene berurutan dalam sub-bab yang sama dengan "
+                "chapter_kicker dan chapter_title yang PERSIS sama agar banner atas "
+                "tetap menempel konsisten dan hanya berganti saat berpindah bab."
+            ),
+            "presenter_rule": (
+                "Presenter 2D adalah narator editorial yang berjangkar di panggung. "
+                "Pilih presenter_pose sesuai emosi narasi: explaining (menunjuk "
+                "diagram), confident (tersenyum + kartu centang), panicked (kaget + "
+                "keringat saat data masalah), showing_proof (mengangkat kartu bukti), "
+                "celebrating (penutup/CTA), neutral, atau none (saat layout "
+                "infographic_focus membutuhkan panggung penuh)."
             ),
             "topic_object_rule": (
-                "Rancang 2-3 topic_objects low-poly yang benar-benar menyerupai "
-                "subjek topik, bukan bentuk abstrak. Setiap objek adalah gabungan "
-                "4-12 primitif dan harus dikenali dari siluetnya. Objek boleh "
-                "dipakai ulang di banyak scene. Setiap scene wajib memakai minimal "
-                "satu prop kind='custom' dengan object_id yang valid dan "
-                "emphasis=true. Props generik hanya pelengkap, bukan pengganti "
-                "objek topik."
-            ),
-            "primitive_space": (
-                "Primitif memakai ruang lokal objek. +Y ke atas, +Z menghadap "
-                "kamera. Bangun objek dari bawah: alas berada di y=0, lalu naik. "
-                "Posisi -4..4, y 0..5, z -4..4. Rotasi dalam derajat. Warna tiap "
-                "primitif harus warna nyata subjek (mis. sisik cokelat, batu "
-                "kelabu, lava oranye), bukan warna acak. Pusatkan objek di x=0 "
-                "dan z=0; ukuran total yang aman adalah 1-3 unit lebar dan 1-3 "
-                "unit tinggi agar pas di frame bersama teks. Jangan membuat objek "
-                "raksasa yang memenuhi layar."
-            ),
-            "silhouette_recipes": {
-                "hewan": (
-                    "Badan capsule/box memanjang di X + kepala box/cone di ujung "
-                    "+X + 4 kaki cylinder + ekor cone di ujung -X + detail khas "
-                    "(cula, tanduk, sirip, sayap). Contoh komodo: badan capsule, "
-                    "kepala box, 4 kaki cylinder, ekor cone panjang, lidah "
-                    "bercabang."
-                ),
-                "gunung/landscape": (
-                    "Kerucut besar sebagai badan + kerucut terpotong/box sebagai "
-                    "kawah + asap sphere kecil + batu dodecahedron di kaki."
-                ),
-                "organ tubuh": (
-                    "Dua belahan sphere + beberapa lobus sphere kecil di permukaan "
-                    "+ pembuluh capsule/cylinder. Jangan hanya satu bola."
-                ),
-                "mesin/teknologi": (
-                    "Badan box + panel box tipis + layar box/plane + kaki cylinder "
-                    "+ antena cylinder + lampu sphere kecil emissive."
-                ),
-                "tumbuhan": (
-                    "Batang cylinder + 3-5 daun cone/sphere pipih + buah sphere "
-                    "kecil. Arahkan daun keluar dari batang."
-                ),
-                "makanan": (
-                    "Bentuk dasar sphere/cylinder + lapisan box tipis + topping "
-                    "sphere kecil. Warna harus warna makanan asli."
-                ),
-                "bangunan/tempat": (
-                    "Badan box + atap cone/box + pintu box tipis + jendela box "
-                    "emissive + elemen khas (kubah, menara, papan nama)."
-                ),
-            },
-            "silhouette_rule": (
-                "Objektif: dari siluet saja, orang harus bisa menebak subjeknya. "
-                "Gunakan minimal 4 primitif dan maksimal 12. Jangan memakai torus "
-                "atau bola sebagai hiasan tanpa makna. Detail kecil harus punya "
-                "peran: mata, cula, daun, roda, jendela, atau lapisan. Untuk "
-                "hewan, kendaraan, dan benda memanjang, bentangkan sumbu "
-                "terpanjang di X (kiri-kanan) agar profilnya terbaca dari kamera; "
-                "jangan menghadap kamera."
-            ),
-            "composition_rule": (
-                "Subjek topik harus menjadi fokus utama setiap scene. Letakkan "
-                "di area 45-70% tinggi frame, sisakan 0-40% untuk headline dan "
-                "72-82% untuk subtitle. Jangan menaruh objek topik di belakang "
-                "teks utama. Objek yang lebar atau tinggi (lebih dari 2 unit) "
-                "sebaiknya memakai z -1..-2.5 agar tidak membesar di depan kamera; "
-                "hindari z > 0.6 karena objek akan menutupi subtitle atau tombol "
-                "CTA. Pada template discussion_cta, sisakan area 58-80% untuk "
-                "pertanyaan dan tombol."
-            ),
-            "environment_rule": (
-                "Pilih environment yang paling dekat dengan setting topik. Jika "
-                "tidak ada yang persis, pilih yang paling mendekati lalu ubah "
-                "ground, lighting, dan palet agar terasa seperti tempat itu. "
-                "Jangan memakai environment yang bertentangan dengan topik."
+                "Rancang 2-4 topic_objects konkret sebagai prop vektor 2D datar. "
+                "Pilih prop_kind dari prop_kind_allowlist yang paling sesuai, atau "
+                "gunakan 'custom' dengan 4-14 VectorLayerDraft 2D di viewBox 0..240 "
+                "bergaya outline tegas #1E242B. Set mood per scene: normal, alert "
+                "(merah #E05246), atau success (hijau #1A9E75)."
             ),
             "palette_rule": (
-                "Ambil palet dari dunia topik: warna tanah, air, langit, batu, "
-                "kulit, daun, logam, atau cahaya khas subjek. Palet harus berbeda "
-                "secara nyata antar topik. Jangan default ke navy-teal-pasir jika "
-                "topik tidak berada di laut. Teks harus tetap kontras tinggi: "
-                "background gelap dengan text terang, atau sebaliknya."
-            ),
-            "mood_rule": (
-                "Suasana harus mengikuti topik: panas/kering, lembap/gelap, "
-                "dingin/bersih, ramai/industrial, sunyi/angkasa, dan seterusnya. "
-                "Gunakan lighting, fog, warna langit, dan kecepatan kamera untuk "
-                "membangun suasana itu."
-            ),
-            "icon_rule": (
-                "Ikon dipilih dari icon_allowlist dan harus mewakili konsep nyata "
-                "di topik. Jangan memakai ikon generik jika ada ikon topik yang "
-                "lebih tepat. Gunakan minimal 5 ikon berbeda."
-            ),
-            "background_rule": (
-                "background_variant adalah lapisan pendukung. Pilih yang selaras "
-                "dengan suasana: waves untuk air, particles untuk debu/salju, "
-                "grid untuk teknologi, nebula untuk angkasa, spotlight untuk "
-                "panggung, orb untuk energi, aurora untuk cahaya magis. Jangan "
-                "memilih varian yang bertentangan dengan topik."
+                "Gunakan palet Flat 2D Editorial: background #EAECE8, surface "
+                "#FAF7F0, primary #1D2B36, secondary #3B78B8, accent #F4B844, "
+                "text #1E242B, success #1A9E75, danger #E05246. Selalu terang dan "
+                "kontras tinggi."
             ),
             "forbidden": (
-                "Tanpa maskot, tanpa karakter kartun, tanpa manusia, tanpa teks "
-                "di dalam dunia 3D, tanpa bentuk acak yang tidak terkait topik."
+                "Dilarang keras memakai tema gelap/neon, efek glow/blur, diorama 3D, "
+                "tumpukan kubus/bola/kerucut 3D primitif, label hardcode MITOS vs "
+                "FAKTA jika tidak sesuai topik, atau teks filler generik."
             ),
         },
         "style_brief": {
             "format": "vertical 1080x1920",
-            "mood": (
-                "3D low-poly cinematic diorama yang spesifik untuk topik, "
-                "premium, high contrast, tidak ramai"
-            ),
-            "render_style": "diorama",
-            "no_mascot": True,
-            "no_people": True,
-            "no_text_inside_3d": True,
-            "icon_allowlist_only": True,
-            "coordinates": {
-                "x": "-7..7 (kiri ke kanan)",
-                "y": "0..4 (0 = menyentuh tanah)",
-                "z": "-6..6 (jauh ke dekat)",
-                "scale": "0.3..3",
-                "rotation_y": "-180..180 derajat",
-            },
-            "prop_rule": (
-                "Isi 2-4 props per scene. Wajib ada minimal satu custom topic "
-                "object. Pilih props pendukung yang menjelaskan ide, bukan "
-                "dekorasi acak. Tandai maksimal satu prop dengan emphasis=true."
-            ),
-            "composition": (
-                "Letakkan subjek utama di area 45-70% tinggi frame, di tengah "
-                "atau sedikit ke samping. Sisakan bagian atas untuk headline dan "
-                "area 72-82% untuk subtitle. Objek yang berdiri di tanah memakai "
-                "y=0; y>0 hanya untuk objek yang memang melayang."
-            ),
+            "render_style": "flat_2d_editorial_infographic",
+            "layout_mode_allowlist": [item.value for item in LayoutMode],
+            "card_kind_allowlist": [item.value for item in InfographicCardKind],
+            "presenter_pose_allowlist": [item.value for item in PresenterPose],
+            "prop_mood_allowlist": [item.value for item in ContextPropMood],
+            "prop_kind_allowlist": [item.value for item in ContextPropKind],
+            "column_tone_allowlist": [item.value for item in ColumnTone],
+            "canvas_tone_allowlist": [item.value for item in CanvasTone],
+            "motif_allowlist": [item.value for item in Motif],
             "icon_allowlist": [icon.value for icon in IconName],
-            "environment_allowlist": [
-                item.value for item in DioramaEnvironment
-            ],
-            "camera_allowlist": [item.value for item in DioramaCamera],
-            "lighting_allowlist": [item.value for item in DioramaLighting],
-            "ground_allowlist": [item.value for item in DioramaGround],
-            "prop_allowlist": [
-                item.value
-                for item in DioramaPropKind
-                if item is not DioramaPropKind.CUSTOM
-            ],
-            "primitive_allowlist": [
-                item.value for item in PrimitiveKind
-            ],
-            "primitive_guide": _PRIMITIVE_GUIDE,
-            "topic_object_limits": {
-                "objects": "2-3",
-                "primitives_per_object": "4-12",
-                "every_scene_needs_custom_object": True,
-                "custom_prop_example": {
-                    "kind": "custom",
-                    "object_id": "komodo",
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": -1.2,
-                    "scale": 1.1,
-                    "rotation_y": -22.0,
-                    "emphasis": True,
-                },
-                "topic_object_example": {
-                    "id": "komodo",
-                    "label": "Komodo",
-                    "description": (
-                        "Kadal raksasa: badan berat, kepala memanjang, empat kaki "
-                        "pendek, ekor panjang, sisik cokelat."
-                    ),
-                    "primitives": [
-                        {
-                            "shape": "capsule",
-                            "position": [0, 0.55, 0],
-                            "scale": [1.7, 0.5, 0.85],
-                            "color": "#6B5A45",
-                        },
-                        {
-                            "shape": "box",
-                            "position": [1.1, 0.62, 0],
-                            "scale": [0.62, 0.4, 0.5],
-                            "color": "#7A664D",
-                        },
-                        {
-                            "shape": "box",
-                            "position": [1.5, 0.54, 0],
-                            "scale": [0.38, 0.26, 0.36],
-                            "color": "#8A7558",
-                        },
-                        {
-                            "shape": "cone",
-                            "position": [-1.05, 0.42, 0],
-                            "scale": [0.42, 1.1, 0.42],
-                            "rotation": [0, 0, 90],
-                            "color": "#5F4F3C",
-                        },
-                        {
-                            "shape": "cylinder",
-                            "position": [-0.55, 0.18, 0.3],
-                            "scale": [0.2, 0.36, 0.2],
-                            "color": "#5A4A38",
-                        },
-                        {
-                            "shape": "cylinder",
-                            "position": [0.55, 0.18, 0.3],
-                            "scale": [0.2, 0.36, 0.2],
-                            "color": "#5A4A38",
-                        },
-                        {
-                            "shape": "cylinder",
-                            "position": [-0.55, 0.18, -0.3],
-                            "scale": [0.22, 0.38, 0.22],
-                            "color": "#5A4A38",
-                        },
-                        {
-                            "shape": "cylinder",
-                            "position": [0.55, 0.18, -0.3],
-                            "scale": [0.22, 0.38, 0.22],
-                            "color": "#5A4A38",
-                        },
-                    ],
-                },
+            "vector_layer_guide": _VECTOR_LAYER_GUIDE,
+            "semantic_tokens": {
+                "canvas_bg": "#EAECE8",
+                "ink": "#1E242B",
+                "header_navy": "#1D2B36",
+                "card_cream": "#FAF7F0",
+                "emerald_positive": "#1A9E75",
+                "coral_negative": "#E05246",
+                "warm_gold": "#F4B844",
+                "editorial_blue": "#3B78B8",
             },
         },
     }
@@ -642,9 +475,9 @@ def visual_repair_input(
             ),
             "literal_visual": (
                 "Tulis apa yang benar-benar terlihat: subjek konkret + aksi + "
-                "objek pendukung + tempat. Wajib memakai kata yang sama dari "
-                "context_anchor untuk subjek/aksi/tempat (bukan sinonim) dan "
-                "menyebut objek topik yang dipakai."
+                "kartu infografis + pose presenter + prop konteks. Wajib memakai "
+                "kata yang sama dari context_anchor untuk subjek/aksi/tempat "
+                "(bukan sinonim) dan menyebut objek topik yang dipakai."
             ),
             "required_words": (
                 "Untuk setiap scene di failing_scenes, literal_visual wajib "
@@ -652,9 +485,9 @@ def visual_repair_input(
                 "persis. Jangan memakai sinonim atau bentuk turunan."
             ),
             "visual_change": (
-                "Jika scene gagal, ubah props, environment, ground, camera, atau "
-                "posisi objek agar frame benar-benar menunjukkan konteks narasi. "
-                "Jangan hanya mengganti teks anchor."
+                "Jika scene gagal, sesuaikan layout_mode, card_kind, presenter_pose, "
+                "prop_mood, atau illustration_props agar frame benar-benar "
+                "menunjukkan konteks narasi."
             ),
             "uniqueness": (
                 "Jangan memakai context_anchor atau literal_visual yang identik "
@@ -722,14 +555,21 @@ def qa_input(
                 "index": scene.index,
                 "context_anchor": visual_scene.context_anchor,
                 "literal_visual": visual_scene.literal_visual,
-                "environment": visual_scene.diorama_environment.value,
-                "ground": visual_scene.diorama_ground.value,
-                "props": [
+                "layout_mode": visual_scene.layout_mode.value,
+                "card_kind": visual_scene.card_kind.value,
+                "canvas_tone": visual_scene.canvas_tone.value,
+                "motif": visual_scene.motif.value,
+                "presenter_pose": visual_scene.presenter_pose.value,
+                "prop_mood": visual_scene.prop_mood.value,
+                "chapter_kicker": visual_scene.chapter_kicker,
+                "chapter_title": visual_scene.chapter_title,
+                "illustrations": [
                     {
-                        "kind": prop.kind.value,
                         "object_id": prop.object_id,
+                        "mood": prop.mood.value,
+                        "scale": prop.scale,
                     }
-                    for prop in visual_scene.diorama_props
+                    for prop in visual_scene.illustration_props
                 ],
             }
         )

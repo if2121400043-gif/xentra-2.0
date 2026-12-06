@@ -1,13 +1,13 @@
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 
 import {AudioMixer} from './components/AudioMixer';
+import {ChapterHeader} from './components/canvas/ChapterHeader';
 import {KaraokeSubtitle} from './components/KaraokeSubtitle';
 import {SceneTransition} from './components/SceneTransition';
-import {TopProgressHeader} from './components/TopProgressHeader';
-import {DioramaStage} from './components/diorama/DioramaStage';
+import {EDITORIAL} from './config/editorial';
 import {FONT_FAMILY} from './config/font';
-import {withAlpha} from './config/theme';
 import {SceneRenderer} from './scenes/SceneRenderer';
+import {findSceneAtFrame} from './utils/text';
 import type {ProductionBundle} from './types/production';
 
 interface XentraVideoProps {
@@ -15,32 +15,24 @@ interface XentraVideoProps {
 }
 
 export const XentraVideo = ({bundle}: XentraVideoProps) => {
+  const globalFrame = useCurrentFrame();
+  const activeScene = findSceneAtFrame(bundle, globalFrame);
+
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: bundle.theme.background,
-        color: bundle.theme.text,
+        backgroundColor: EDITORIAL.canvasBg,
+        color: EDITORIAL.ink,
         fontFamily: FONT_FAMILY,
         overflow: 'hidden',
       }}
     >
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(circle at 50% 16%, ${withAlpha(
-            bundle.theme.primary,
-            0.14,
-          )} 0%, transparent 42%), linear-gradient(165deg, ${bundle.theme.background} 0%, ${bundle.theme.gradient_start} 52%, ${bundle.theme.gradient_end} 100%)`,
-        }}
-      />
-
       <AudioMixer bundle={bundle} />
-
-      <DioramaStage bundle={bundle} />
 
       {bundle.scenes.map((scene) => (
         <Sequence
           key={scene.id}
-          name={`${scene.id} · ${scene.scene_template}`}
+          name={`${scene.id} · ${scene.canvas.layout_mode} · ${scene.infographic.card_kind}`}
           from={scene.start_frame}
           durationInFrames={scene.duration_in_frames}
         >
@@ -50,20 +42,12 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
             durationInFrames={scene.duration_in_frames}
             instantEnter={scene.index === 1}
           >
-            <AbsoluteFill
-              style={{
-                paddingTop: bundle.layout.safe_area_top + 86,
-                paddingBottom: bundle.layout.safe_area_bottom + 240,
-                paddingLeft: bundle.layout.side_padding,
-                paddingRight: bundle.layout.side_padding,
-              }}
-            >
-              <SceneRenderer
-                scene={scene}
-                theme={bundle.theme}
-                layout={bundle.layout}
-              />
-            </AbsoluteFill>
+            <SceneRenderer
+              scene={scene}
+              theme={bundle.theme}
+              layout={bundle.layout}
+              sceneCount={bundle.meta.scene_count}
+            />
           </SceneTransition>
 
           <KaraokeSubtitle
@@ -74,16 +58,11 @@ export const XentraVideo = ({bundle}: XentraVideoProps) => {
         </Sequence>
       ))}
 
-      <TopProgressHeader bundle={bundle} />
-
-      <AbsoluteFill
-        style={{
-          pointerEvents: 'none',
-          background: `radial-gradient(circle at 50% 50%, transparent 58%, ${withAlpha(
-            '#020617',
-            0.3,
-          )} 100%)`,
-        }}
+      {/* Persistent Top Chapter Header (only swaps text when chapter changes) */}
+      <ChapterHeader
+        scenes={bundle.scenes}
+        activeScene={activeScene}
+        globalFrame={globalFrame}
       />
     </AbsoluteFill>
   );

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from xentra.normalizer import normalize_bundle
-from xentra.schemas import FPS
+from xentra.schemas import FPS, LayoutConfig, SubtitleStyle, Theme
 from xentra.utils import distribute_evenly, frames_to_ms, write_json, write_silence_wav
 
 NARRATION = (
@@ -60,243 +60,79 @@ ICONS = [
     "Sun",
     "MessageCircle",
 ]
-BACKGROUNDS = ["aurora", "grid", "orb", "particles", "waves", "nebula", "spotlight"]
+TONES = ["paper", "cream", "mint", "sky", "sand", "blush", "sage"]
+MOTIFS = ["burst", "rings", "grid", "dots", "waves", "burst", "rings"]
 TRANSITIONS = ["fade", "slide_left", "slide_up", "zoom", "wipe"]
-ACCENTS = ["#F5B942", "#9FD3D8", "#D5CEC3", "#7FB685"]
-
-TOPIC_OBJECTS = {
-    "bed": [
-        {
-            "shape": "box",
-            "position": [0, 0.34, 0],
-            "scale": [2.4, 0.3, 1.5],
-            "rotation": [0, 0, 0],
-            "color": "#6B4A2F",
-            "emissive": 0,
-        },
-        {
-            "shape": "box",
-            "position": [0, 0.62, 0],
-            "scale": [2.3, 0.26, 1.4],
-            "rotation": [0, 0, 0],
-            "color": "#EFE7D6",
-            "emissive": 0,
-        },
-        {
-            "shape": "box",
-            "position": [0, 0.78, 0.22],
-            "scale": [1.55, 0.18, 0.9],
-            "rotation": [0, 0, 0],
-            "color": "#2E7D8C",
-            "emissive": 0,
-        },
-        {
-            "shape": "box",
-            "position": [0, 0.88, -0.44],
-            "scale": [0.9, 0.2, 0.44],
-            "rotation": [0, 0, 0],
-            "color": "#F6F1E7",
-            "emissive": 0,
-        },
-        {
-            "shape": "box",
-            "position": [0, 0.95, -0.76],
-            "scale": [2.45, 1.0, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#4A3022",
-            "emissive": 0,
-        },
-        {
-            "shape": "cylinder",
-            "position": [-1.05, 0.16, -0.62],
-            "scale": [0.12, 0.32, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#4A3022",
-            "emissive": 0,
-        },
-        {
-            "shape": "cylinder",
-            "position": [1.05, 0.16, -0.62],
-            "scale": [0.12, 0.32, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#4A3022",
-            "emissive": 0,
-        },
-        {
-            "shape": "cylinder",
-            "position": [-1.05, 0.16, 0.62],
-            "scale": [0.12, 0.32, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#4A3022",
-            "emissive": 0,
-        },
-        {
-            "shape": "cylinder",
-            "position": [1.05, 0.16, 0.62],
-            "scale": [0.12, 0.32, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#4A3022",
-            "emissive": 0,
-        },
-    ],
-    "brain": [
-        {
-            "shape": "sphere",
-            "position": [-0.3, 1.05, 0],
-            "scale": [0.82, 0.78, 0.9],
-            "rotation": [0, 0, 0],
-            "color": "#D98BA6",
-            "emissive": 0,
-        },
-        {
-            "shape": "sphere",
-            "position": [0.3, 1.05, 0],
-            "scale": [0.82, 0.78, 0.9],
-            "rotation": [0, 0, 0],
-            "color": "#D98BA6",
-            "emissive": 0,
-        },
-        {
-            "shape": "capsule",
-            "position": [0, 0.62, -0.05],
-            "scale": [0.34, 0.62, 0.34],
-            "rotation": [0, 0, 0],
-            "color": "#B06F86",
-            "emissive": 0,
-        },
-        {
-            "shape": "torus",
-            "position": [0, 1.12, 0],
-            "scale": [1.28, 1.0, 1.28],
-            "rotation": [90, 0, 0],
-            "color": "#F5B942",
-            "emissive": 0.28,
-        },
-    ],
-    "moon": [
-        {
-            "shape": "sphere",
-            "position": [0, 1.15, 0],
-            "scale": [1.3, 1.3, 1.3],
-            "rotation": [0, 0, 0],
-            "color": "#F6E7B2",
-            "emissive": 0.16,
-        },
-        {
-            "shape": "sphere",
-            "position": [-0.28, 1.3, 0.5],
-            "scale": [0.24, 0.24, 0.16],
-            "rotation": [0, 0, 0],
-            "color": "#D9C58C",
-            "emissive": 0,
-        },
-        {
-            "shape": "sphere",
-            "position": [0.3, 0.98, 0.52],
-            "scale": [0.18, 0.18, 0.12],
-            "rotation": [0, 0, 0],
-            "color": "#D9C58C",
-            "emissive": 0,
-        },
-    ],
-}
+ACCENTS = ["#F4B844", "#1A9E75", "#E05246", "#3B78B8"]
 
 
-def _custom(object_id: str, **overrides: Any) -> dict[str, Any]:
-    data: dict[str, Any] = {
-        "kind": "custom",
+def _prop(
+    object_id: str,
+    label: str,
+    prop_kind: str,
+    mood: str = "normal",
+    scale: float = 1.0,
+) -> dict[str, Any]:
+    return {
         "object_id": object_id,
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.4,
-        "scale": 1.0,
-        "rotation_y": 0.0,
+        "label": label,
+        "prop_kind": prop_kind,
+        "mood": mood,
+        "scale": scale,
+        "rotation": 0.0,
         "emphasis": True,
-        "primitives": [dict(item) for item in TOPIC_OBJECTS[object_id]],
+        "layers": [],
     }
-    data.update(overrides)
-    return data
 
 
-DIORAMA_BY_TEMPLATE = {
-    "hook_kinetic": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "night",
-        "ground": "concrete",
-        "props": [
-            _custom("bed", x=0.0, z=0.3, scale=1.05),
-            {"kind": "clock", "x": -2.1, "y": 0.0, "z": -0.8, "scale": 0.8},
-            {"kind": "phone", "x": 2.1, "y": 0.0, "z": -0.6, "scale": 0.72},
-        ],
-    },
-    "hero_spotlight": {
-        "environment": "room",
-        "camera": "orbit",
-        "lighting": "night",
-        "ground": "concrete",
-        "props": [
-            _custom("brain", x=0.0, z=0.5, scale=1.15),
-            _custom("moon", x=2.0, y=1.2, z=-1.5, scale=0.85, emphasis=False),
-            {"kind": "arrow", "x": -1.9, "y": 0.02, "z": 0.2, "scale": 0.9, "rotation_y": 35},
-        ],
-    },
-    "data_counter": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            _custom("brain", x=0.0, z=0.35, scale=1.2),
-            {"kind": "number_card", "x": 0.0, "y": 0.0, "z": -2.3, "scale": 0.9},
-            {"kind": "clock", "x": -2.2, "y": 0.0, "z": -0.9, "scale": 0.75},
-        ],
-    },
-    "split_compare": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "concrete",
-        "props": [
-            _custom("bed", x=-1.7, z=0.6, scale=0.72),
-            _custom("brain", x=1.7, z=0.5, scale=0.78),
-            {"kind": "arrow", "x": 0.0, "y": 0.02, "z": 1.6, "scale": 0.8, "rotation_y": 90, "emphasis": False},
-        ],
-    },
-    "process_flow": {
-        "environment": "room",
-        "camera": "pan_right",
-        "lighting": "night",
-        "ground": "concrete",
-        "props": [
-            _custom("moon", x=-1.6, y=1.35, z=-1.0, scale=0.9),
-            {"kind": "clock", "x": 0.4, "y": 0.0, "z": 0.1, "scale": 1.0},
-            {"kind": "arrow", "x": 1.9, "y": 0.02, "z": 0.4, "scale": 1.0, "rotation_y": 90},
-        ],
-    },
-    "callout_quote": {
-        "environment": "abstract",
-        "camera": "rise",
-        "lighting": "night",
-        "ground": "none",
-        "props": [
-            _custom("brain", x=0.0, y=1.1, z=0.2, scale=1.35),
-            _custom("moon", x=2.2, y=2.4, z=-2.4, scale=0.65, emphasis=False),
-            {"kind": "number_card", "x": -2.2, "y": 1.5, "z": -1.8, "scale": 0.8},
-        ],
-    },
-    "discussion_cta": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "night",
-        "ground": "concrete",
-        "props": [
-            _custom("bed", x=0.0, z=0.4, scale=1.0),
-            _custom("moon", x=-2.2, y=1.5, z=-1.3, scale=0.7, emphasis=False),
-            {"kind": "number_card", "x": 2.2, "y": 0.4, "z": -0.8, "scale": 0.9},
-        ],
-    },
-}
+CANVAS_BY_INDEX = [
+    # 1: hook_kinetic
+    ("hero_stage", "stat_callout", "explaining", "Cek faktanya!", _prop("bed_night", "Waktu Tidur", "bed_night", "normal", 1.05)),
+    # 2: hero_spotlight
+    ("story_panel", "icon_columns", "confident", "Tiga pilar", _prop("brain_sleep", "Otak Segar", "brain_sleep", "success")),
+    # 3: data_counter
+    ("split_editorial", "stat_callout", "showing_proof", "Ini datanya", _prop("chart_trend", "Skor Fokus", "chart_trend", "normal")),
+    # 4: split_compare
+    ("infographic_focus", "two_column_compare", "none", "", _prop("scale_balance", "Kualitas Tidur", "scale_balance", "normal")),
+    # 5: process_flow
+    ("infographic_focus", "formula_flow", "explaining", "", _prop("clock_timer", "Ritme Harian", "clock_timer", "success")),
+    # 6: callout_quote
+    ("presenter_spotlight", "receipt_stamp", "panicked", "Wajib catat!", _prop("brain_sleep", "Bebas Lelah", "brain_sleep", "alert")),
+    # 7: hero_spotlight
+    ("story_panel", "icon_columns", "confident", "", _prop("heart_pulse", "Detak Stabil", "heart_pulse", "success")),
+    # 8: data_counter (number_grid showcase)
+    ("split_editorial", "number_grid", "showing_proof", "28 hari!", _prop("clock_timer", "Siklus Rutin", "clock_timer", "success")),
+    # 9: split_compare
+    ("infographic_focus", "two_column_compare", "none", "", _prop("smartphone_chat", "Paparan Layar", "smartphone_chat", "alert")),
+    # 10: process_flow
+    ("split_editorial", "formula_flow", "explaining", "", _prop("bed_night", "Kamar Gelap", "bed_night", "normal")),
+    # 11: callout_quote
+    ("presenter_spotlight", "receipt_stamp", "panicked", "Jangan sepele!", _prop("warning_alert", "Utang Tidur", "warning_alert", "alert")),
+    # 12: hero_spotlight
+    ("story_panel", "icon_columns", "confident", "", _prop("sun_solar", "Cahaya Pagi", "sun_solar", "success")),
+    # 13: data_counter
+    ("split_editorial", "stat_callout", "showing_proof", "", _prop("battery_energy", "Energi Otak", "battery_energy", "success")),
+    # 14: split_compare
+    ("infographic_focus", "two_column_compare", "none", "", _prop("coffee_cup", "Waktu Kafein", "coffee_cup", "normal")),
+    # 15: process_flow
+    ("infographic_focus", "formula_flow", "explaining", "", _prop("clock_timer", "Jam Konsisten", "clock_timer", "success")),
+    # 16: discussion_cta
+    ("quiz_stage", "quiz_cta", "celebrating", "Pilih jawabanmu!", _prop("megaphone_voice", "Diskusi", "megaphone_voice", "success")),
+]
+
+CHAPTERS = [
+    (1, 3, "BAGIAN 01 · PEMBUKA", "Kenapa Tidur Menentukan Fokus?"),
+    (4, 7, "BAGIAN 02 · MEKANISME", "Apa yang Terjadi di Otak Saat Tidur"),
+    (8, 11, "BAGIAN 03 · DAMPAK NYATA", "Efek Kurang Tidur ke Tubuh"),
+    (12, 16, "BAGIAN 04 · SOLUSI", "Cara Memperbaiki Ritme Tidur"),
+]
+
+
+def _chapter_for(index: int) -> tuple[str, str]:
+    for start, end, kicker, title in CHAPTERS:
+        if start <= index <= end:
+            return kicker, title
+    return "BAGIAN 01", "Tidur & Otak"
 
 
 def _words(duration: int) -> list[dict[str, Any]]:
@@ -335,6 +171,9 @@ def build_raw_bundle() -> dict[str, Any]:
         else:
             headline = f"Fakta Tidur {index:02d}"
 
+        layout_mode, card_kind, pose, bubble, prop = CANVAS_BY_INDEX[index - 1]
+        chapter_kicker, chapter_title = _chapter_for(index)
+
         scene: dict[str, Any] = {
             "id": f"scene_{index:02d}",
             "index": index,
@@ -346,33 +185,125 @@ def build_raw_bundle() -> dict[str, Any]:
             "subheadline": "Kebiasaan kecil, dampak besar.",
             "icon": ICONS[index - 1],
             "accent_color": ACCENTS[index % len(ACCENTS)],
-            "background_variant": BACKGROUNDS[index % len(BACKGROUNDS)],
             "transition_in": TRANSITIONS[index % len(TRANSITIONS)],
             "transition_out": TRANSITIONS[(index + 1) % len(TRANSITIONS)],
-            "bullets": ["Memori lebih tajam", "Mood lebih stabil"],
-            "stat": {"value": "", "label": "", "caption": "", "bars": []},
+            "bullets": ["Memori lebih tajam", "Mood lebih stabil", "Fokus lebih lama"],
+            "stat": {"value": "", "label": "", "caption": "", "tone": "neutral", "bars": []},
             "comparison": {
-                "left": {"label": "", "title": "", "points": []},
-                "right": {"label": "", "title": "", "points": []},
+                "left": {"label": "", "title": "", "tone": "negative", "points": []},
+                "right": {"label": "", "title": "", "tone": "positive", "points": []},
                 "verdict": "",
             },
             "process": {"steps": []},
-            "quote": {"text": "", "attribution": "", "stamp": "FAKTA"},
-            "cta": {"question": "", "prompt": "", "keywords": []},
+            "quote": {"text": "", "attribution": "", "stamp": "CATATAN"},
+            "cta": {"question": "", "prompt": "", "options": [], "keywords": []},
+            "infographic": {
+                "card_kind": card_kind,
+                "progressive_items": ["Poin satu", "Poin dua"],
+                "receipt": {
+                    "title": headline,
+                    "rows": [
+                        {"label": "Sampah metabolik menumpuk", "value": "+40%", "highlight": False},
+                        {"label": "Fokus menurun drastis", "value": "-35%", "highlight": True},
+                    ],
+                    "total_label": "Dampak",
+                    "total_value": "Waspada",
+                    "stamp_text": "RISIKO",
+                    "stamp_tone": "negative",
+                }
+                if card_kind == "receipt_stamp"
+                else {},
+                "number_grid": {
+                    "title": "Konsistensi Tidur 28 Hari",
+                    "total": 28,
+                    "filled": 22,
+                    "columns": 7,
+                    "unit_label": "Hari",
+                }
+                if card_kind == "number_grid"
+                else {},
+                "formula": {
+                    "steps": [
+                        {
+                            "step_number": 1,
+                            "label": "Jam konsisten",
+                            "badge_text": "Ritme stabil",
+                            "icon": "Clock",
+                            "tone": "positive",
+                        },
+                        {
+                            "step_number": 2,
+                            "label": "Ruang gelap",
+                            "badge_text": "Melatonin naik",
+                            "icon": "Moon",
+                            "tone": "neutral",
+                        },
+                    ],
+                    "result_label": "HASIL",
+                    "result_value": "Tidur nyenyak & otak pulih",
+                    "result_tone": "positive",
+                }
+                if card_kind == "formula_flow"
+                else {},
+                "icon_columns": {
+                    "columns": [
+                        {
+                            "title": "Memori Kuat",
+                            "subtitle": "Ingatan tersimpan rapi",
+                            "icon": "Brain",
+                            "tone": "neutral",
+                        },
+                        {
+                            "title": "Mood Stabil",
+                            "subtitle": "Emosi lebih terkontrol",
+                            "icon": "HeartPulse",
+                            "tone": "positive",
+                        },
+                        {
+                            "title": "Energi Penuh",
+                            "subtitle": "Siap beraktivitas",
+                            "icon": "Zap",
+                            "tone": "warning",
+                        },
+                    ]
+                }
+                if card_kind == "icon_columns"
+                else {},
+            },
+            "canvas": {
+                "tone": TONES[index % len(TONES)],
+                "layout_mode": layout_mode,
+                "chapter_kicker": chapter_kicker,
+                "chapter_title": chapter_title,
+                "highlight_words": (
+                    ["Tidur", "Fokus"]
+                    if index <= 3
+                    else ["Otak", "Tidur"]
+                    if index <= 7
+                    else ["Kurang", "Tubuh"]
+                    if index <= 11
+                    else ["Ritme", "Tidur"]
+                ),
+                "presenter_pose": pose,
+                "speech_bubble": bubble,
+                "motif": MOTIFS[index % len(MOTIFS)],
+                "source_note": (
+                    "Sleep Foundation & NIH Neurological Study"
+                    if index == len(TEMPLATES)
+                    else ""
+                ),
+                "props": [prop],
+            },
             "sfx": [{"name": "whoosh", "frame": 0, "volume": 0.45}],
             "words": _words(duration),
-        }
-
-        scene["diorama"] = {
-            **DIORAMA_BY_TEMPLATE[template],
-            "accent_color": scene["accent_color"],
         }
 
         if template == "data_counter":
             scene["stat"] = {
                 "value": "73%",
                 "label": "Responden merasa lebih fokus",
-                "caption": "Ilustrasi data untuk dummy bundle",
+                "caption": "Perbandingan kualitas fokus harian",
+                "tone": "positive",
                 "bars": [
                     {"label": "Fokus", "value": 73, "display_value": "73%"},
                     {"label": "Memori", "value": 64, "display_value": "64%"},
@@ -384,16 +315,18 @@ def build_raw_bundle() -> dict[str, Any]:
         if template == "split_compare":
             scene["comparison"] = {
                 "left": {
-                    "label": "MITOS",
-                    "title": "Tidur 4 jam cukup",
-                    "points": ["Terlihat produktif", "Tidak butuh istirahat"],
+                    "label": "KURANG TIDUR",
+                    "title": "Tidur 4-5 Jam",
+                    "tone": "negative",
+                    "points": ["Konsentrasi turun", "Utang tidur menumpuk"],
                 },
                 "right": {
-                    "label": "FAKTA",
-                    "title": "7-9 jam dibutuhkan",
+                    "label": "TIDUR CUKUP",
+                    "title": "Tidur 7-9 Jam",
+                    "tone": "positive",
                     "points": ["Memori lebih tajam", "Mood lebih stabil"],
                 },
-                "verdict": "Kurang tidur menumpuk dari hari ke hari.",
+                "verdict": "Konsistensi tidur lebih penting daripada begadang.",
             }
 
         if template == "process_flow":
@@ -421,14 +354,19 @@ def build_raw_bundle() -> dict[str, Any]:
             scene["quote"] = {
                 "text": "Otak membersihkan sampah metabolik saat kita tidur.",
                 "attribution": "Ilustrasi neuroscience",
-                "stamp": "FAKTA",
+                "stamp": "RISIKO",
             }
             scene["sfx"].append({"name": "pop", "frame": 60, "volume": 0.3})
 
         if template == "discussion_cta":
             scene["cta"] = {
                 "question": "Menurutmu, jam berapa waktu tidur terbaik?",
-                "prompt": "Tulis jawabanmu di komentar.",
+                "prompt": "Tulis pilihan A, B, atau C di komentar.",
+                "options": [
+                    {"key": "A", "text": "Jam 21.00 - 22.00", "highlight": True},
+                    {"key": "B", "text": "Jam 23.00 - 00.00", "highlight": False},
+                    {"key": "C", "text": "Di atas tengah malam", "highlight": False},
+                ],
                 "keywords": ["tidur", "kesehatan", "kebiasaan"],
             }
             scene["sfx"].append({"name": "impact", "frame": 30, "volume": 0.35})
@@ -454,33 +392,9 @@ def build_raw_bundle() -> dict[str, Any]:
             "codec": "h264",
             "crf": 18,
         },
-        "theme": {
-            "background": "#0E2230",
-            "surface": "#173442",
-            "primary": "#2E7D8C",
-            "secondary": "#9FD3D8",
-            "accent": "#F5B942",
-            "text": "#F6F1E7",
-            "muted": "#A8BFC4",
-            "success": "#7FB685",
-            "gradient_start": "#0A1A24",
-            "gradient_end": "#1B3B47",
-        },
-        "layout": {
-            "safe_area_top": 170,
-            "safe_area_bottom": 300,
-            "side_padding": 64,
-        },
-        "subtitle": {
-            "style": "clean",
-            "active_color": "#F5B942",
-            "inactive_color": "#FFFFFF",
-            "stroke_color": "#0A0A0A",
-            "panel_color": "#02061700",
-            "font_size": 64,
-            "max_words_per_line": 4,
-            "bottom_offset": 430,
-        },
+        "theme": Theme().model_dump(mode="json"),
+        "layout": LayoutConfig().model_dump(mode="json"),
+        "subtitle": SubtitleStyle().model_dump(mode="json"),
         "scenes": scenes,
         "audio": {
             "voiceover_src": "audio/voiceover.wav",

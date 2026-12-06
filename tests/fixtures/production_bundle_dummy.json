@@ -13,7 +13,7 @@
     "total_duration_seconds": 110.0,
     "scene_count": 16,
     "word_count": 288,
-    "generated_at": "2026-12-05T10:47:16.797443Z"
+    "generated_at": "2026-12-06T03:17:49.058669Z"
   },
   "render": {
     "composition_id": "XentraShort",
@@ -24,32 +24,33 @@
     "crf": 18
   },
   "theme": {
-    "background": "#0E2230",
-    "surface": "#173442",
-    "primary": "#2E7D8C",
-    "secondary": "#9FD3D8",
-    "accent": "#F5B942",
-    "text": "#F6F1E7",
-    "muted": "#A8BFC4",
-    "success": "#7FB685",
-    "gradient_start": "#0A1A24",
-    "gradient_end": "#1B3B47",
+    "background": "#EAECE8",
+    "surface": "#FAF7F0",
+    "primary": "#1D2B36",
+    "secondary": "#3B78B8",
+    "accent": "#F4B844",
+    "text": "#1E242B",
+    "muted": "#5A6570",
+    "success": "#1A9E75",
+    "danger": "#E05246",
+    "gradient_start": "#EAECE8",
+    "gradient_end": "#FAF7F0",
     "font_family": "Poppins"
   },
   "layout": {
-    "safe_area_top": 170,
-    "safe_area_bottom": 300,
-    "side_padding": 64
+    "safe_area_top": 190,
+    "safe_area_bottom": 220,
+    "side_padding": 44
   },
   "subtitle": {
-    "style": "clean",
-    "active_color": "#F5B942",
-    "inactive_color": "#FFFFFF",
-    "stroke_color": "#0A0A0A",
-    "panel_color": "#02061700",
-    "font_size": 64,
-    "max_words_per_line": 4,
-    "bottom_offset": 430
+    "style": "panel",
+    "active_color": "#F4B844",
+    "inactive_color": "#1E242B",
+    "stroke_color": "#1E242B",
+    "panel_color": "#FFFFFFFF",
+    "font_size": 44,
+    "max_words_per_line": 6,
+    "bottom_offset": 64
   },
   "scenes": [
     {
@@ -62,29 +63,32 @@
       "headline": "Tidurmu Menentukan Harimu",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Moon",
-      "accent_color": "#9FD3D8",
-      "background_variant": "grid",
+      "accent_color": "#1A9E75",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -100,231 +104,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#9FD3D8",
+      "infographic": {
+        "card_kind": "stat_callout",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "cream",
+        "layout_mode": "hero_stage",
+        "chapter_kicker": "BAGIAN 01 · PEMBUKA",
+        "chapter_title": "Kenapa Tidur Menentukan Fokus?",
+        "highlight_words": [
+          "Tidur",
+          "Fokus"
+        ],
+        "presenter_pose": "explaining",
+        "speech_bubble": "Cek faktanya!",
+        "motif": "rings",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "bed",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.3,
+            "object_id": "bed_night",
+            "label": "Waktu Tidur",
+            "prop_kind": "bed_night",
+            "mood": "normal",
             "scale": 1.05,
-            "rotation_y": 0.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.34,
-                  0.0
-                ],
-                "scale": [
-                  2.4,
-                  0.3,
-                  1.5
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#6B4A2F",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.62,
-                  0.0
-                ],
-                "scale": [
-                  2.3,
-                  0.26,
-                  1.4
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#EFE7D6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.78,
-                  0.22
-                ],
-                "scale": [
-                  1.55,
-                  0.18,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#2E7D8C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.88,
-                  -0.44
-                ],
-                "scale": [
-                  0.9,
-                  0.2,
-                  0.44
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6F1E7",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.95,
-                  -0.76
-                ],
-                "scale": [
-                  2.45,
-                  1.0,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": -2.1,
-            "y": 0.0,
-            "z": -0.8,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "phone",
-            "object_id": "",
-            "x": 2.1,
-            "y": 0.0,
-            "z": -0.6,
-            "scale": 0.72,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -474,29 +310,32 @@
       "headline": "Fakta Tidur 02",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Brain",
-      "accent_color": "#D5CEC3",
-      "background_variant": "orb",
+      "accent_color": "#E05246",
       "transition_in": "slide_up",
       "transition_out": "zoom",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -512,192 +351,82 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "orbit",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#D5CEC3",
+      "infographic": {
+        "card_kind": "icon_columns",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": [
+            {
+              "title": "Memori Kuat",
+              "subtitle": "Ingatan tersimpan rapi",
+              "icon": "Brain",
+              "tone": "neutral"
+            },
+            {
+              "title": "Mood Stabil",
+              "subtitle": "Emosi lebih terkontrol",
+              "icon": "HeartPulse",
+              "tone": "positive"
+            },
+            {
+              "title": "Energi Penuh",
+              "subtitle": "Siap beraktivitas",
+              "icon": "Zap",
+              "tone": "warning"
+            }
+          ]
+        }
+      },
+      "canvas": {
+        "tone": "mint",
+        "layout_mode": "story_panel",
+        "chapter_kicker": "BAGIAN 01 · PEMBUKA",
+        "chapter_title": "Kenapa Tidur Menentukan Fokus?",
+        "highlight_words": [
+          "Tidur",
+          "Fokus"
+        ],
+        "presenter_pose": "confident",
+        "speech_bubble": "Tiga pilar",
+        "motif": "grid",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 1.15,
-            "rotation_y": 0.0,
+            "object_id": "brain_sleep",
+            "label": "Otak Segar",
+            "prop_kind": "brain_sleep",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": 2.0,
-            "y": 1.2,
-            "z": -1.5,
-            "scale": 0.85,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": -1.9,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 0.9,
-            "rotation_y": 35.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -847,18 +576,19 @@
       "headline": "Fakta Tidur 03",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Gauge",
-      "accent_color": "#7FB685",
-      "background_variant": "particles",
+      "accent_color": "#3B78B8",
       "transition_in": "zoom",
       "transition_out": "wipe",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "73%",
         "label": "Responden merasa lebih fokus",
-        "caption": "Ilustrasi data untuk dummy bundle",
+        "caption": "Perbandingan kualitas fokus harian",
+        "tone": "positive",
         "bars": [
           {
             "label": "Fokus",
@@ -881,11 +611,13 @@
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -901,131 +633,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#7FB685",
+      "infographic": {
+        "card_kind": "stat_callout",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sky",
+        "layout_mode": "split_editorial",
+        "chapter_kicker": "BAGIAN 01 · PEMBUKA",
+        "chapter_title": "Kenapa Tidur Menentukan Fokus?",
+        "highlight_words": [
+          "Tidur",
+          "Fokus"
+        ],
+        "presenter_pose": "showing_proof",
+        "speech_bubble": "Ini datanya",
+        "motif": "dots",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.35,
-            "scale": 1.2,
-            "rotation_y": 0.0,
+            "object_id": "chart_trend",
+            "label": "Skor Fokus",
+            "prop_kind": "chart_trend",
+            "mood": "normal",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.0,
-            "z": -2.3,
-            "scale": 0.9,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": -2.2,
-            "y": 0.0,
-            "z": -0.9,
-            "scale": 0.75,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -1180,38 +844,41 @@
       "headline": "Fakta Tidur 04",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Scale",
-      "accent_color": "#F5B942",
-      "background_variant": "waves",
+      "accent_color": "#F4B844",
       "transition_in": "wipe",
       "transition_out": "fade",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
-          "label": "MITOS",
-          "title": "Tidur 4 jam cukup",
+          "label": "KURANG TIDUR",
+          "title": "Tidur 4-5 Jam",
+          "tone": "negative",
           "points": [
-            "Terlihat produktif",
-            "Tidak butuh istirahat"
+            "Konsentrasi turun",
+            "Utang tidur menumpuk"
           ]
         },
         "right": {
-          "label": "FAKTA",
-          "title": "7-9 jam dibutuhkan",
+          "label": "TIDUR CUKUP",
+          "title": "Tidur 7-9 Jam",
+          "tone": "positive",
           "points": [
             "Memori lebih tajam",
             "Mood lebih stabil"
           ]
         },
-        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+        "verdict": "Konsistensi tidur lebih penting daripada begadang."
       },
       "process": {
         "steps": []
@@ -1224,312 +891,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#F5B942",
+      "infographic": {
+        "card_kind": "two_column_compare",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sand",
+        "layout_mode": "infographic_focus",
+        "chapter_kicker": "BAGIAN 02 · MEKANISME",
+        "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
+        "highlight_words": [
+          "Otak",
+          "Tidur"
+        ],
+        "presenter_pose": "none",
+        "speech_bubble": "",
+        "motif": "waves",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "bed",
-            "x": -1.7,
-            "y": 0.0,
-            "z": 0.6,
-            "scale": 0.72,
-            "rotation_y": 0.0,
+            "object_id": "scale_balance",
+            "label": "Kualitas Tidur",
+            "prop_kind": "scale_balance",
+            "mood": "normal",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.34,
-                  0.0
-                ],
-                "scale": [
-                  2.4,
-                  0.3,
-                  1.5
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#6B4A2F",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.62,
-                  0.0
-                ],
-                "scale": [
-                  2.3,
-                  0.26,
-                  1.4
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#EFE7D6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.78,
-                  0.22
-                ],
-                "scale": [
-                  1.55,
-                  0.18,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#2E7D8C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.88,
-                  -0.44
-                ],
-                "scale": [
-                  0.9,
-                  0.2,
-                  0.44
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6F1E7",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.95,
-                  -0.76
-                ],
-                "scale": [
-                  2.45,
-                  1.0,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 1.7,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 0.78,
-            "rotation_y": 0.0,
-            "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.02,
-            "z": 1.6,
-            "scale": 0.8,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -1679,29 +1097,32 @@
       "headline": "Fakta Tidur 05",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Clock",
-      "accent_color": "#9FD3D8",
-      "background_variant": "nebula",
+      "accent_color": "#1A9E75",
       "transition_in": "fade",
       "transition_out": "slide_left",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -1733,111 +1154,78 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "pan_right",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#9FD3D8",
+      "infographic": {
+        "card_kind": "formula_flow",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [
+            {
+              "step_number": 1,
+              "label": "Jam konsisten",
+              "badge_text": "Ritme stabil",
+              "icon": "Clock",
+              "tone": "positive"
+            },
+            {
+              "step_number": 2,
+              "label": "Ruang gelap",
+              "badge_text": "Melatonin naik",
+              "icon": "Moon",
+              "tone": "neutral"
+            }
+          ],
+          "result_label": "HASIL",
+          "result_value": "Tidur nyenyak & otak pulih",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "blush",
+        "layout_mode": "infographic_focus",
+        "chapter_kicker": "BAGIAN 02 · MEKANISME",
+        "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
+        "highlight_words": [
+          "Otak",
+          "Tidur"
+        ],
+        "presenter_pose": "explaining",
+        "speech_bubble": "",
+        "motif": "burst",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": -1.6,
-            "y": 1.35,
-            "z": -1.0,
-            "scale": 0.9,
-            "rotation_y": 0.0,
+            "object_id": "clock_timer",
+            "label": "Ritme Harian",
+            "prop_kind": "clock_timer",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": 0.4,
-            "y": 0.0,
-            "z": 0.1,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 1.9,
-            "y": 0.02,
-            "z": 0.4,
-            "scale": 1.0,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -1987,29 +1375,32 @@
       "headline": "Fakta Tidur 06",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Lightbulb",
-      "accent_color": "#D5CEC3",
-      "background_variant": "spotlight",
+      "accent_color": "#E05246",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -2020,197 +1411,79 @@
       "quote": {
         "text": "Otak membersihkan sampah metabolik saat kita tidur.",
         "attribution": "Ilustrasi neuroscience",
-        "stamp": "FAKTA"
+        "stamp": "RISIKO"
       },
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "abstract",
-        "camera": "rise",
-        "lighting": "night",
-        "ground": "none",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#0E2230",
-        "accent_color": "#D5CEC3",
+      "infographic": {
+        "card_kind": "receipt_stamp",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "Fakta Tidur 06",
+          "rows": [
+            {
+              "label": "Sampah metabolik menumpuk",
+              "value": "+40%",
+              "highlight": false
+            },
+            {
+              "label": "Fokus menurun drastis",
+              "value": "-35%",
+              "highlight": true
+            }
+          ],
+          "total_label": "Dampak",
+          "total_value": "Waspada",
+          "stamp_text": "RISIKO",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sage",
+        "layout_mode": "presenter_spotlight",
+        "chapter_kicker": "BAGIAN 02 · MEKANISME",
+        "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
+        "highlight_words": [
+          "Otak",
+          "Tidur"
+        ],
+        "presenter_pose": "panicked",
+        "speech_bubble": "Wajib catat!",
+        "motif": "rings",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 1.1,
-            "z": 0.2,
-            "scale": 1.35,
-            "rotation_y": 0.0,
+            "object_id": "brain_sleep",
+            "label": "Bebas Lelah",
+            "prop_kind": "brain_sleep",
+            "mood": "alert",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": 2.2,
-            "y": 2.4,
-            "z": -2.4,
-            "scale": 0.65,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": -2.2,
-            "y": 1.5,
-            "z": -1.8,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -2365,29 +1638,32 @@
       "headline": "Fakta Tidur 07",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "HeartPulse",
-      "accent_color": "#7FB685",
-      "background_variant": "aurora",
+      "accent_color": "#3B78B8",
       "transition_in": "slide_up",
       "transition_out": "zoom",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -2403,192 +1679,82 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "orbit",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#7FB685",
+      "infographic": {
+        "card_kind": "icon_columns",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": [
+            {
+              "title": "Memori Kuat",
+              "subtitle": "Ingatan tersimpan rapi",
+              "icon": "Brain",
+              "tone": "neutral"
+            },
+            {
+              "title": "Mood Stabil",
+              "subtitle": "Emosi lebih terkontrol",
+              "icon": "HeartPulse",
+              "tone": "positive"
+            },
+            {
+              "title": "Energi Penuh",
+              "subtitle": "Siap beraktivitas",
+              "icon": "Zap",
+              "tone": "warning"
+            }
+          ]
+        }
+      },
+      "canvas": {
+        "tone": "paper",
+        "layout_mode": "story_panel",
+        "chapter_kicker": "BAGIAN 02 · MEKANISME",
+        "chapter_title": "Apa yang Terjadi di Otak Saat Tidur",
+        "highlight_words": [
+          "Otak",
+          "Tidur"
+        ],
+        "presenter_pose": "confident",
+        "speech_bubble": "",
+        "motif": "burst",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 1.15,
-            "rotation_y": 0.0,
+            "object_id": "heart_pulse",
+            "label": "Detak Stabil",
+            "prop_kind": "heart_pulse",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": 2.0,
-            "y": 1.2,
-            "z": -1.5,
-            "scale": 0.85,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": -1.9,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 0.9,
-            "rotation_y": 35.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -2738,18 +1904,19 @@
       "headline": "Fakta Tidur 08",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Activity",
-      "accent_color": "#F5B942",
-      "background_variant": "grid",
+      "accent_color": "#F4B844",
       "transition_in": "zoom",
       "transition_out": "wipe",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "73%",
         "label": "Responden merasa lebih fokus",
-        "caption": "Ilustrasi data untuk dummy bundle",
+        "caption": "Perbandingan kualitas fokus harian",
+        "tone": "positive",
         "bars": [
           {
             "label": "Fokus",
@@ -2772,11 +1939,13 @@
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -2792,131 +1961,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#F5B942",
+      "infographic": {
+        "card_kind": "number_grid",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "Konsistensi Tidur 28 Hari",
+          "total": 28,
+          "filled": 22,
+          "columns": 7,
+          "unit_label": "Hari"
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "cream",
+        "layout_mode": "split_editorial",
+        "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
+        "chapter_title": "Efek Kurang Tidur ke Tubuh",
+        "highlight_words": [
+          "Kurang",
+          "Tubuh"
+        ],
+        "presenter_pose": "showing_proof",
+        "speech_bubble": "28 hari!",
+        "motif": "rings",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.35,
-            "scale": 1.2,
-            "rotation_y": 0.0,
+            "object_id": "clock_timer",
+            "label": "Siklus Rutin",
+            "prop_kind": "clock_timer",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.0,
-            "z": -2.3,
-            "scale": 0.9,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": -2.2,
-            "y": 0.0,
-            "z": -0.9,
-            "scale": 0.75,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -3071,38 +2172,41 @@
       "headline": "Fakta Tidur 09",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "ShieldCheck",
-      "accent_color": "#9FD3D8",
-      "background_variant": "orb",
+      "accent_color": "#1A9E75",
       "transition_in": "wipe",
       "transition_out": "fade",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
-          "label": "MITOS",
-          "title": "Tidur 4 jam cukup",
+          "label": "KURANG TIDUR",
+          "title": "Tidur 4-5 Jam",
+          "tone": "negative",
           "points": [
-            "Terlihat produktif",
-            "Tidak butuh istirahat"
+            "Konsentrasi turun",
+            "Utang tidur menumpuk"
           ]
         },
         "right": {
-          "label": "FAKTA",
-          "title": "7-9 jam dibutuhkan",
+          "label": "TIDUR CUKUP",
+          "title": "Tidur 7-9 Jam",
+          "tone": "positive",
           "points": [
             "Memori lebih tajam",
             "Mood lebih stabil"
           ]
         },
-        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+        "verdict": "Konsistensi tidur lebih penting daripada begadang."
       },
       "process": {
         "steps": []
@@ -3115,312 +2219,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#9FD3D8",
+      "infographic": {
+        "card_kind": "two_column_compare",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "mint",
+        "layout_mode": "infographic_focus",
+        "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
+        "chapter_title": "Efek Kurang Tidur ke Tubuh",
+        "highlight_words": [
+          "Kurang",
+          "Tubuh"
+        ],
+        "presenter_pose": "none",
+        "speech_bubble": "",
+        "motif": "grid",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "bed",
-            "x": -1.7,
-            "y": 0.0,
-            "z": 0.6,
-            "scale": 0.72,
-            "rotation_y": 0.0,
+            "object_id": "smartphone_chat",
+            "label": "Paparan Layar",
+            "prop_kind": "smartphone_chat",
+            "mood": "alert",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.34,
-                  0.0
-                ],
-                "scale": [
-                  2.4,
-                  0.3,
-                  1.5
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#6B4A2F",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.62,
-                  0.0
-                ],
-                "scale": [
-                  2.3,
-                  0.26,
-                  1.4
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#EFE7D6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.78,
-                  0.22
-                ],
-                "scale": [
-                  1.55,
-                  0.18,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#2E7D8C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.88,
-                  -0.44
-                ],
-                "scale": [
-                  0.9,
-                  0.2,
-                  0.44
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6F1E7",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.95,
-                  -0.76
-                ],
-                "scale": [
-                  2.45,
-                  1.0,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 1.7,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 0.78,
-            "rotation_y": 0.0,
-            "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.02,
-            "z": 1.6,
-            "scale": 0.8,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -3570,29 +2425,32 @@
       "headline": "Fakta Tidur 10",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Timer",
-      "accent_color": "#D5CEC3",
-      "background_variant": "particles",
+      "accent_color": "#E05246",
       "transition_in": "fade",
       "transition_out": "slide_left",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -3624,111 +2482,78 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "pan_right",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#D5CEC3",
+      "infographic": {
+        "card_kind": "formula_flow",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [
+            {
+              "step_number": 1,
+              "label": "Jam konsisten",
+              "badge_text": "Ritme stabil",
+              "icon": "Clock",
+              "tone": "positive"
+            },
+            {
+              "step_number": 2,
+              "label": "Ruang gelap",
+              "badge_text": "Melatonin naik",
+              "icon": "Moon",
+              "tone": "neutral"
+            }
+          ],
+          "result_label": "HASIL",
+          "result_value": "Tidur nyenyak & otak pulih",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sky",
+        "layout_mode": "split_editorial",
+        "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
+        "chapter_title": "Efek Kurang Tidur ke Tubuh",
+        "highlight_words": [
+          "Kurang",
+          "Tubuh"
+        ],
+        "presenter_pose": "explaining",
+        "speech_bubble": "",
+        "motif": "dots",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": -1.6,
-            "y": 1.35,
-            "z": -1.0,
-            "scale": 0.9,
-            "rotation_y": 0.0,
+            "object_id": "bed_night",
+            "label": "Kamar Gelap",
+            "prop_kind": "bed_night",
+            "mood": "normal",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": 0.4,
-            "y": 0.0,
-            "z": 0.1,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 1.9,
-            "y": 0.02,
-            "z": 0.4,
-            "scale": 1.0,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -3878,29 +2703,32 @@
       "headline": "Fakta Tidur 11",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Sparkles",
-      "accent_color": "#7FB685",
-      "background_variant": "waves",
+      "accent_color": "#3B78B8",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -3911,197 +2739,79 @@
       "quote": {
         "text": "Otak membersihkan sampah metabolik saat kita tidur.",
         "attribution": "Ilustrasi neuroscience",
-        "stamp": "FAKTA"
+        "stamp": "RISIKO"
       },
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "abstract",
-        "camera": "rise",
-        "lighting": "night",
-        "ground": "none",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#0E2230",
-        "accent_color": "#7FB685",
+      "infographic": {
+        "card_kind": "receipt_stamp",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "Fakta Tidur 11",
+          "rows": [
+            {
+              "label": "Sampah metabolik menumpuk",
+              "value": "+40%",
+              "highlight": false
+            },
+            {
+              "label": "Fokus menurun drastis",
+              "value": "-35%",
+              "highlight": true
+            }
+          ],
+          "total_label": "Dampak",
+          "total_value": "Waspada",
+          "stamp_text": "RISIKO",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sand",
+        "layout_mode": "presenter_spotlight",
+        "chapter_kicker": "BAGIAN 03 · DAMPAK NYATA",
+        "chapter_title": "Efek Kurang Tidur ke Tubuh",
+        "highlight_words": [
+          "Kurang",
+          "Tubuh"
+        ],
+        "presenter_pose": "panicked",
+        "speech_bubble": "Jangan sepele!",
+        "motif": "waves",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 1.1,
-            "z": 0.2,
-            "scale": 1.35,
-            "rotation_y": 0.0,
+            "object_id": "warning_alert",
+            "label": "Utang Tidur",
+            "prop_kind": "warning_alert",
+            "mood": "alert",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": 2.2,
-            "y": 2.4,
-            "z": -2.4,
-            "scale": 0.65,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": -2.2,
-            "y": 1.5,
-            "z": -1.8,
-            "scale": 0.8,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -4256,29 +2966,32 @@
       "headline": "Fakta Tidur 12",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "BookOpen",
-      "accent_color": "#F5B942",
-      "background_variant": "nebula",
+      "accent_color": "#F4B844",
       "transition_in": "slide_up",
       "transition_out": "zoom",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -4294,192 +3007,82 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "orbit",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#F5B942",
+      "infographic": {
+        "card_kind": "icon_columns",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": [
+            {
+              "title": "Memori Kuat",
+              "subtitle": "Ingatan tersimpan rapi",
+              "icon": "Brain",
+              "tone": "neutral"
+            },
+            {
+              "title": "Mood Stabil",
+              "subtitle": "Emosi lebih terkontrol",
+              "icon": "HeartPulse",
+              "tone": "positive"
+            },
+            {
+              "title": "Energi Penuh",
+              "subtitle": "Siap beraktivitas",
+              "icon": "Zap",
+              "tone": "warning"
+            }
+          ]
+        }
+      },
+      "canvas": {
+        "tone": "blush",
+        "layout_mode": "story_panel",
+        "chapter_kicker": "BAGIAN 04 · SOLUSI",
+        "chapter_title": "Cara Memperbaiki Ritme Tidur",
+        "highlight_words": [
+          "Ritme",
+          "Tidur"
+        ],
+        "presenter_pose": "confident",
+        "speech_bubble": "",
+        "motif": "burst",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 1.15,
-            "rotation_y": 0.0,
+            "object_id": "sun_solar",
+            "label": "Cahaya Pagi",
+            "prop_kind": "sun_solar",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": 2.0,
-            "y": 1.2,
-            "z": -1.5,
-            "scale": 0.85,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": -1.9,
-            "y": 0.02,
-            "z": 0.2,
-            "scale": 0.9,
-            "rotation_y": 35.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -4629,18 +3232,19 @@
       "headline": "Fakta Tidur 13",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "TrendingUp",
-      "accent_color": "#9FD3D8",
-      "background_variant": "spotlight",
+      "accent_color": "#1A9E75",
       "transition_in": "zoom",
       "transition_out": "wipe",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "73%",
         "label": "Responden merasa lebih fokus",
-        "caption": "Ilustrasi data untuk dummy bundle",
+        "caption": "Perbandingan kualitas fokus harian",
+        "tone": "positive",
         "bars": [
           {
             "label": "Fokus",
@@ -4663,11 +3267,13 @@
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -4683,131 +3289,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "push_in",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#9FD3D8",
+      "infographic": {
+        "card_kind": "stat_callout",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "sage",
+        "layout_mode": "split_editorial",
+        "chapter_kicker": "BAGIAN 04 · SOLUSI",
+        "chapter_title": "Cara Memperbaiki Ritme Tidur",
+        "highlight_words": [
+          "Ritme",
+          "Tidur"
+        ],
+        "presenter_pose": "showing_proof",
+        "speech_bubble": "",
+        "motif": "rings",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.35,
-            "scale": 1.2,
-            "rotation_y": 0.0,
+            "object_id": "battery_energy",
+            "label": "Energi Otak",
+            "prop_kind": "battery_energy",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.0,
-            "z": -2.3,
-            "scale": 0.9,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": -2.2,
-            "y": 0.0,
-            "z": -0.9,
-            "scale": 0.75,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -4962,38 +3500,41 @@
       "headline": "Fakta Tidur 14",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Coffee",
-      "accent_color": "#D5CEC3",
-      "background_variant": "aurora",
+      "accent_color": "#E05246",
       "transition_in": "wipe",
       "transition_out": "fade",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
-          "label": "MITOS",
-          "title": "Tidur 4 jam cukup",
+          "label": "KURANG TIDUR",
+          "title": "Tidur 4-5 Jam",
+          "tone": "negative",
           "points": [
-            "Terlihat produktif",
-            "Tidak butuh istirahat"
+            "Konsentrasi turun",
+            "Utang tidur menumpuk"
           ]
         },
         "right": {
-          "label": "FAKTA",
-          "title": "7-9 jam dibutuhkan",
+          "label": "TIDUR CUKUP",
+          "title": "Tidur 7-9 Jam",
+          "tone": "positive",
           "points": [
             "Memori lebih tajam",
             "Mood lebih stabil"
           ]
         },
-        "verdict": "Kurang tidur menumpuk dari hari ke hari."
+        "verdict": "Konsistensi tidur lebih penting daripada begadang."
       },
       "process": {
         "steps": []
@@ -5006,312 +3547,63 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "studio",
-        "ground": "concrete",
-        "fog": 0.2,
-        "sky_color": "#1B2B36",
-        "ground_color": "#3A4650",
-        "accent_color": "#D5CEC3",
+      "infographic": {
+        "card_kind": "two_column_compare",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "paper",
+        "layout_mode": "infographic_focus",
+        "chapter_kicker": "BAGIAN 04 · SOLUSI",
+        "chapter_title": "Cara Memperbaiki Ritme Tidur",
+        "highlight_words": [
+          "Ritme",
+          "Tidur"
+        ],
+        "presenter_pose": "none",
+        "speech_bubble": "",
+        "motif": "burst",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "bed",
-            "x": -1.7,
-            "y": 0.0,
-            "z": 0.6,
-            "scale": 0.72,
-            "rotation_y": 0.0,
+            "object_id": "coffee_cup",
+            "label": "Waktu Kafein",
+            "prop_kind": "coffee_cup",
+            "mood": "normal",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.34,
-                  0.0
-                ],
-                "scale": [
-                  2.4,
-                  0.3,
-                  1.5
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#6B4A2F",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.62,
-                  0.0
-                ],
-                "scale": [
-                  2.3,
-                  0.26,
-                  1.4
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#EFE7D6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.78,
-                  0.22
-                ],
-                "scale": [
-                  1.55,
-                  0.18,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#2E7D8C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.88,
-                  -0.44
-                ],
-                "scale": [
-                  0.9,
-                  0.2,
-                  0.44
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6F1E7",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.95,
-                  -0.76
-                ],
-                "scale": [
-                  2.45,
-                  1.0,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "brain",
-            "x": 1.7,
-            "y": 0.0,
-            "z": 0.5,
-            "scale": 0.78,
-            "rotation_y": 0.0,
-            "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  1.05,
-                  0.0
-                ],
-                "scale": [
-                  0.82,
-                  0.78,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D98BA6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "capsule",
-                "position": [
-                  0.0,
-                  0.62,
-                  -0.05
-                ],
-                "scale": [
-                  0.34,
-                  0.62,
-                  0.34
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#B06F86",
-                "emissive": 0.0
-              },
-              {
-                "shape": "torus",
-                "position": [
-                  0.0,
-                  1.12,
-                  0.0
-                ],
-                "scale": [
-                  1.28,
-                  1.0,
-                  1.28
-                ],
-                "rotation": [
-                  90.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F5B942",
-                "emissive": 0.28
-              }
-            ]
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 0.0,
-            "y": 0.02,
-            "z": 1.6,
-            "scale": 0.8,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -5461,29 +3753,32 @@
       "headline": "Fakta Tidur 15",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "Sun",
-      "accent_color": "#7FB685",
-      "background_variant": "grid",
+      "accent_color": "#3B78B8",
       "transition_in": "fade",
       "transition_out": "slide_left",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -5515,111 +3810,78 @@
       "cta": {
         "question": "",
         "prompt": "",
+        "options": [],
         "keywords": []
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "pan_right",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#7FB685",
+      "infographic": {
+        "card_kind": "formula_flow",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [
+            {
+              "step_number": 1,
+              "label": "Jam konsisten",
+              "badge_text": "Ritme stabil",
+              "icon": "Clock",
+              "tone": "positive"
+            },
+            {
+              "step_number": 2,
+              "label": "Ruang gelap",
+              "badge_text": "Melatonin naik",
+              "icon": "Moon",
+              "tone": "neutral"
+            }
+          ],
+          "result_label": "HASIL",
+          "result_value": "Tidur nyenyak & otak pulih",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "cream",
+        "layout_mode": "infographic_focus",
+        "chapter_kicker": "BAGIAN 04 · SOLUSI",
+        "chapter_title": "Cara Memperbaiki Ritme Tidur",
+        "highlight_words": [
+          "Ritme",
+          "Tidur"
+        ],
+        "presenter_pose": "explaining",
+        "speech_bubble": "",
+        "motif": "rings",
+        "source_note": "",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": -1.6,
-            "y": 1.35,
-            "z": -1.0,
-            "scale": 0.9,
-            "rotation_y": 0.0,
+            "object_id": "clock_timer",
+            "label": "Jam Konsisten",
+            "prop_kind": "clock_timer",
+            "mood": "success",
+            "scale": 1.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "clock",
-            "object_id": "",
-            "x": 0.4,
-            "y": 0.0,
-            "z": 0.1,
-            "scale": 1.0,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
-          },
-          {
-            "kind": "arrow",
-            "object_id": "",
-            "x": 1.9,
-            "y": 0.02,
-            "z": 0.4,
-            "scale": 1.0,
-            "rotation_y": 90.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },
@@ -5769,29 +4031,32 @@
       "headline": "Jam Berapa Kamu Tidur?",
       "subheadline": "Kebiasaan kecil, dampak besar.",
       "icon": "MessageCircle",
-      "accent_color": "#F5B942",
-      "background_variant": "orb",
+      "accent_color": "#F4B844",
       "transition_in": "slide_left",
       "transition_out": "slide_up",
       "bullets": [
         "Memori lebih tajam",
-        "Mood lebih stabil"
+        "Mood lebih stabil",
+        "Fokus lebih lama"
       ],
       "stat": {
         "value": "",
         "label": "",
         "caption": "",
+        "tone": "neutral",
         "bars": []
       },
       "comparison": {
         "left": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "right": {
           "label": "",
           "title": "",
+          "tone": "neutral",
           "points": []
         },
         "verdict": ""
@@ -5806,297 +4071,84 @@
       },
       "cta": {
         "question": "Menurutmu, jam berapa waktu tidur terbaik?",
-        "prompt": "Tulis jawabanmu di komentar.",
+        "prompt": "Tulis pilihan A, B, atau C di komentar.",
+        "options": [
+          {
+            "key": "A",
+            "text": "Jam 21.00 - 22.00",
+            "highlight": true
+          },
+          {
+            "key": "B",
+            "text": "Jam 23.00 - 00.00",
+            "highlight": false
+          },
+          {
+            "key": "C",
+            "text": "Di atas tengah malam",
+            "highlight": false
+          }
+        ],
         "keywords": [
           "tidur",
           "kesehatan",
           "kebiasaan"
         ]
       },
-      "diorama": {
-        "environment": "room",
-        "camera": "static",
-        "lighting": "night",
-        "ground": "concrete",
-        "fog": 0.46,
-        "sky_color": "#0A1420",
-        "ground_color": "#3A4650",
-        "accent_color": "#F5B942",
+      "infographic": {
+        "card_kind": "quiz_cta",
+        "progressive_items": [
+          "Poin satu",
+          "Poin dua"
+        ],
+        "receipt": {
+          "title": "",
+          "rows": [],
+          "total_label": "",
+          "total_value": "",
+          "stamp_text": "",
+          "stamp_tone": "negative"
+        },
+        "number_grid": {
+          "title": "",
+          "total": 28,
+          "filled": 20,
+          "columns": 7,
+          "unit_label": ""
+        },
+        "formula": {
+          "steps": [],
+          "result_label": "",
+          "result_value": "",
+          "result_tone": "positive"
+        },
+        "icon_columns": {
+          "columns": []
+        }
+      },
+      "canvas": {
+        "tone": "mint",
+        "layout_mode": "quiz_stage",
+        "chapter_kicker": "BAGIAN 04 · SOLUSI",
+        "chapter_title": "Cara Memperbaiki Ritme Tidur",
+        "highlight_words": [
+          "Ritme",
+          "Tidur"
+        ],
+        "presenter_pose": "celebrating",
+        "speech_bubble": "Pilih jawabanmu!",
+        "motif": "grid",
+        "source_note": "Sleep Foundation & NIH Neurological Study",
         "props": [
           {
-            "kind": "custom",
-            "object_id": "bed",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.4,
+            "object_id": "megaphone_voice",
+            "label": "Diskusi",
+            "prop_kind": "megaphone_voice",
+            "mood": "success",
             "scale": 1.0,
-            "rotation_y": 0.0,
+            "rotation": 0.0,
             "emphasis": true,
-            "primitives": [
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.34,
-                  0.0
-                ],
-                "scale": [
-                  2.4,
-                  0.3,
-                  1.5
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#6B4A2F",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.62,
-                  0.0
-                ],
-                "scale": [
-                  2.3,
-                  0.26,
-                  1.4
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#EFE7D6",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.78,
-                  0.22
-                ],
-                "scale": [
-                  1.55,
-                  0.18,
-                  0.9
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#2E7D8C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.88,
-                  -0.44
-                ],
-                "scale": [
-                  0.9,
-                  0.2,
-                  0.44
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6F1E7",
-                "emissive": 0.0
-              },
-              {
-                "shape": "box",
-                "position": [
-                  0.0,
-                  0.95,
-                  -0.76
-                ],
-                "scale": [
-                  2.45,
-                  1.0,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  -0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  -1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              },
-              {
-                "shape": "cylinder",
-                "position": [
-                  1.05,
-                  0.16,
-                  0.62
-                ],
-                "scale": [
-                  0.12,
-                  0.32,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#4A3022",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "custom",
-            "object_id": "moon",
-            "x": -2.2,
-            "y": 1.5,
-            "z": -1.3,
-            "scale": 0.7,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": [
-              {
-                "shape": "sphere",
-                "position": [
-                  0.0,
-                  1.15,
-                  0.0
-                ],
-                "scale": [
-                  1.3,
-                  1.3,
-                  1.3
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#F6E7B2",
-                "emissive": 0.16
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  -0.28,
-                  1.3,
-                  0.5
-                ],
-                "scale": [
-                  0.24,
-                  0.24,
-                  0.16
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              },
-              {
-                "shape": "sphere",
-                "position": [
-                  0.3,
-                  0.98,
-                  0.52
-                ],
-                "scale": [
-                  0.18,
-                  0.18,
-                  0.12
-                ],
-                "rotation": [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                "color": "#D9C58C",
-                "emissive": 0.0
-              }
-            ]
-          },
-          {
-            "kind": "number_card",
-            "object_id": "",
-            "x": 2.2,
-            "y": 0.4,
-            "z": -0.8,
-            "scale": 0.9,
-            "rotation_y": 0.0,
-            "emphasis": false,
-            "primitives": []
+            "layers": []
           }
         ]
       },

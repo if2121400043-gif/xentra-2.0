@@ -36,14 +36,20 @@ def test_normalizer_repairs_invalid_visual_values(dummy_bundle_raw: dict) -> Non
     raw = copy.deepcopy(dummy_bundle_raw)
     scene = raw["scenes"][1]
     scene["icon"] = "NotARealIcon"
-    scene["background_variant"] = "not-a-background"
+    scene["canvas"]["tone"] = "not-a-tone"
+    scene["canvas"]["motif"] = "not-a-motif"
+    scene["canvas"]["presenter_pose"] = "not-a-pose"
+    scene["canvas"]["layout_mode"] = "not-a-layout"
     scene["accent_color"] = "orange"
     scene["duration_in_frames"] = 10
 
     bundle = normalize_bundle(raw)
     repaired = bundle.scenes[1]
     assert repaired.icon.value == "Lightbulb"
-    assert repaired.background_variant.value == "aurora"
+    assert repaired.canvas.tone.value == "paper"
+    assert repaired.canvas.motif.value == "dots"
+    assert repaired.canvas.presenter_pose.value == "neutral"
+    assert repaired.canvas.layout_mode.value == "split_editorial"
     assert repaired.accent_color.startswith("#")
     assert repaired.duration_in_frames >= 90
 
@@ -87,47 +93,89 @@ def test_normalizer_clamps_word_timestamps(dummy_bundle_raw: dict) -> None:
     assert first.words[0].end_frame <= first.duration_in_frames
 
 
-def test_normalizer_preserves_custom_topic_object(
+def test_normalizer_preserves_topic_prop_layers(
     dummy_bundle_raw: dict,
 ) -> None:
     raw = copy.deepcopy(dummy_bundle_raw)
     scene = raw["scenes"][3]
-    scene["diorama"]["props"] = [
+    scene["canvas"]["props"] = [
         {
-            "kind": "custom",
             "object_id": "komodo",
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.4,
+            "label": "Komodo",
+            "prop_kind": "custom",
+            "mood": "alert",
             "scale": 1.2,
-            "rotation_y": -20,
+            "rotation": -15,
             "emphasis": True,
-            "primitives": [
+            "layers": [
                 {
-                    "shape": "capsule",
-                    "position": [0, 0.6, 0],
-                    "scale": [0.9, 0.6, 2.2],
-                    "rotation": [0, 0, 0],
-                    "color": "#6B5A45",
-                    "emissive": 0,
+                    "kind": "ellipse",
+                    "cx": 120,
+                    "cy": 120,
+                    "rx": 60,
+                    "ry": 30,
+                    "fill": "#6B5A45",
                 }
             ],
         },
         {
-            "kind": "custom",
             "object_id": "broken",
-            "primitives": [],
+            "layers": [],
         },
     ]
 
     bundle = normalize_bundle(raw)
-    props = bundle.scenes[3].diorama.props
-    assert len(props) == 1
-    assert props[0].kind.value == "custom"
+    props = bundle.scenes[3].canvas.props
+    assert len(props) == 2
     assert props[0].object_id == "komodo"
-    assert props[0].rotation_y == -20
-    assert len(props[0].primitives) == 1
-    assert props[0].primitives[0].shape.value == "capsule"
+    assert props[0].mood.value == "alert"
+    assert props[0].rotation == -15
+    assert len(props[0].layers) == 1
+    assert props[0].layers[0].kind == "ellipse"
+
+
+def test_normalizer_injects_fallback_prop(
+    dummy_bundle_raw: dict,
+) -> None:
+    raw = copy.deepcopy(dummy_bundle_raw)
+    raw["scenes"][2].pop("canvas", None)
+
+    bundle = normalize_bundle(raw)
+    props = bundle.scenes[2].canvas.props
+    assert len(props) == 1
+    assert props[0].object_id == "topic_prop"
+    assert props[0].prop_kind.value == "chart_trend"
+
+
+def test_normalizer_merges_punctuation_tokens_in_words(
+    dummy_bundle_raw: dict,
+) -> None:
+    raw = copy.deepcopy(dummy_bundle_raw)
+    raw["scenes"][0]["words"] = [
+        {"word": "rel", "start_ms": 0, "end_ms": 300, "start_frame": 0, "end_frame": 18},
+        {"word": ".", "start_ms": 310, "end_ms": 360, "start_frame": 19, "end_frame": 22},
+        {"word": "dingin", "start_ms": 400, "end_ms": 700, "start_frame": 24, "end_frame": 42},
+        {"word": ",", "start_ms": 710, "end_ms": 750, "start_frame": 43, "end_frame": 45},
+    ]
+
+    bundle = normalize_bundle(raw)
+    words = [w.word for w in bundle.scenes[0].words]
+    assert words == ["rel.", "dingin,"]
+
+
+def test_normalizer_comparison_has_no_hardcoded_mitos_fakta(
+    dummy_bundle_raw: dict,
+) -> None:
+    raw = copy.deepcopy(dummy_bundle_raw)
+    raw["scenes"][3]["comparison"] = {
+        "left": {"label": "", "title": "", "points": []},
+        "right": {"label": "", "title": "", "points": []},
+        "verdict": "",
+    }
+    bundle = normalize_bundle(raw)
+    comp = bundle.scenes[3].comparison
+    assert comp.left.label != "MITOS"
+    assert comp.right.label != "FAKTA"
 
 
 def test_normalizer_rejects_wrong_scene_count(dummy_bundle_raw: dict) -> None:

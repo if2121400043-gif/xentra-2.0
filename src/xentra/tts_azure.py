@@ -121,12 +121,20 @@ def build_ssml(
     )
 
 
+_TRAILING_PUNCT_RE = re.compile(r"^[.,!?;:…\)\]}”’\"']+$")
+
+
 def _boundaries_to_words(
     boundaries: list[_Boundary],
     audio_duration_ms: int,
     pause_after_ms: int,
 ) -> list[WordTimestamp]:
-    """Convert Azure word-boundary events into 60 FPS scene-relative words."""
+    """Convert Azure word-boundary events into 60 FPS scene-relative words.
+
+    Standalone trailing punctuation tokens (e.g. ``","`` or ``"."`` emitted by
+    Azure Speech) are merged directly onto the preceding word so karaoke pills
+    never render ``"rel ."`` or ``"dingin , ini"``.
+    """
     if not boundaries:
         return []
 
@@ -148,6 +156,20 @@ def _boundaries_to_words(
 
         start_frame = ms_to_frames(start_ms, FPS)
         end_frame = max(start_frame + 1, ms_to_frames(end_ms, FPS))
+
+        if words and _TRAILING_PUNCT_RE.match(boundary.word):
+            prev = words[-1]
+            merged_end_ms = max(prev.end_ms, end_ms)
+            merged_end_frame = max(prev.end_frame, end_frame)
+            words[-1] = WordTimestamp(
+                word=f"{prev.word}{boundary.word}"[:80],
+                start_ms=prev.start_ms,
+                end_ms=merged_end_ms,
+                start_frame=prev.start_frame,
+                end_frame=merged_end_frame,
+            )
+            continue
+
         words.append(
             WordTimestamp(
                 word=boundary.word,
