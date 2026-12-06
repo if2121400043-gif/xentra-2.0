@@ -451,6 +451,8 @@ _ICON_SYNONYMS: dict[str, IconName] = {
     "lungs": IconName.HEART_PULSE,
     "microscope": IconName.MICROSCOPE,
     "mountain": IconName.MOUNTAIN,
+    "neuron": IconName.BRAIN,
+    "neurons": IconName.BRAIN,
     "paw": IconName.PAW_PRINT,
     "pawprint": IconName.PAW_PRINT,
     "rain": IconName.CLOUD_RAIN,
@@ -458,6 +460,7 @@ _ICON_SYNONYMS: dict[str, IconName] = {
     "ruler": IconName.SCALE,
     "snow": IconName.SNOWFLAKE,
     "stethoscope": IconName.STETHOSCOPE,
+    "synapse": IconName.ACTIVITY,
     "tree": IconName.TREE_PALM,
     "treepine": IconName.TREE_PALM,
     "utensils": IconName.UTENSILS,
@@ -774,6 +777,24 @@ def _clamp_float(value: object, low: float, high: float, default: float) -> floa
     if number != number:  # NaN
         return default
     return max(low, min(high, number))
+
+
+def _clamp_int(value: object, low: int, high: int, default: int) -> int:
+    try:
+        number = int(round(float(value)))
+    except (TypeError, ValueError):
+        return default
+    return max(low, min(high, number))
+
+
+def _clip_str(value: object, max_len: int) -> str:
+    return str(value or "").strip()[:max_len]
+
+
+def _clip_list(value: object, max_items: int) -> list[Any]:
+    if not isinstance(value, (list, tuple)):
+        return []
+    return list(value)[:max_items]
 
 
 def coerce_canvas_tone(value: object) -> CanvasTone:
@@ -1490,6 +1511,16 @@ class ReceiptRowDraft(AIContract):
     value: str = Field(default="", max_length=32)
     highlight: bool = False
 
+    @field_validator("label", mode="before")
+    @classmethod
+    def clip_label(cls, value: object) -> str:
+        return _clip_str(value, 64) or "Poin"
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def clip_value(cls, value: object) -> str:
+        return _clip_str(value, 32)
+
 
 class FormulaStepDraft(AIContract):
     step_number: int = Field(default=1, ge=1, le=4)
@@ -1497,6 +1528,21 @@ class FormulaStepDraft(AIContract):
     badge_text: str = Field(default="", max_length=24)
     icon: IconName = IconName.CHECK_CIRCLE
     tone: ColumnTone = ColumnTone.POSITIVE
+
+    @field_validator("step_number", mode="before")
+    @classmethod
+    def clamp_step_number(cls, value: object) -> int:
+        return _clamp_int(value, 1, 4, 1)
+
+    @field_validator("label", mode="before")
+    @classmethod
+    def clip_label(cls, value: object) -> str:
+        return _clip_str(value, 48) or "Langkah"
+
+    @field_validator("badge_text", mode="before")
+    @classmethod
+    def clip_badge(cls, value: object) -> str:
+        return _clip_str(value, 24)
 
     @field_validator("icon", mode="before")
     @classmethod
@@ -1515,6 +1561,16 @@ class IconColumnDraft(AIContract):
     icon: IconName = IconName.LIGHTBULB
     tone: ColumnTone = ColumnTone.NEUTRAL
 
+    @field_validator("title", mode="before")
+    @classmethod
+    def clip_title(cls, value: object) -> str:
+        return _clip_str(value, 48) or "Poin"
+
+    @field_validator("subtitle", mode="before")
+    @classmethod
+    def clip_subtitle(cls, value: object) -> str:
+        return _clip_str(value, 96)
+
     @field_validator("icon", mode="before")
     @classmethod
     def normalize_icon(cls, value: object) -> IconName:
@@ -1530,6 +1586,11 @@ class QuizOptionDraft(AIContract):
     key: Literal["A", "B", "C"] = "A"
     text: str = Field(min_length=1, max_length=64)
     highlight: bool = False
+
+    @field_validator("text", mode="before")
+    @classmethod
+    def clip_text(cls, value: object) -> str:
+        return _clip_str(value, 64) or "Opsi"
 
 
 class SceneVisual(AIContract):
@@ -1629,6 +1690,111 @@ class SceneVisual(AIContract):
     @classmethod
     def normalize_tones(cls, value: object) -> ColumnTone:
         return coerce_column_tone(value)
+
+    @field_validator("grid_total", mode="before")
+    @classmethod
+    def clamp_grid_total(cls, value: object) -> int:
+        return _clamp_int(value, 4, 35, 28)
+
+    @field_validator("grid_filled", mode="before")
+    @classmethod
+    def clamp_grid_filled(cls, value: object) -> int:
+        return _clamp_int(value, 0, 35, 20)
+
+    @field_validator("grid_columns", mode="before")
+    @classmethod
+    def clamp_grid_columns(cls, value: object) -> int:
+        return _clamp_int(value, 3, 7, 7)
+
+    @field_validator("progressive_items", mode="before")
+    @classmethod
+    def normalize_progressive_items(cls, value: object) -> list[str]:
+        return [
+            item[:80]
+            for item in (str(x or "").strip() for x in _clip_list(value, 8))
+            if item
+        ]
+
+    @field_validator("receipt_rows", mode="before")
+    @classmethod
+    def cap_receipt_rows(cls, value: object) -> list[Any]:
+        return _clip_list(value, 5)
+
+    @field_validator("formula_steps", mode="before")
+    @classmethod
+    def cap_formula_steps(cls, value: object) -> list[Any]:
+        return _clip_list(value, 3)
+
+    @field_validator("icon_columns", mode="before")
+    @classmethod
+    def cap_icon_columns(cls, value: object) -> list[Any]:
+        return _clip_list(value, 3)
+
+    @field_validator("quiz_options", mode="before")
+    @classmethod
+    def cap_quiz_options(cls, value: object) -> list[Any]:
+        return _clip_list(value, 3)
+
+    @field_validator("illustration_props", mode="before")
+    @classmethod
+    def cap_props(cls, value: object) -> list[Any]:
+        return _clip_list(value, 2)
+
+    @field_validator("chapter_kicker", "receipt_total_label", "receipt_total_value", "grid_unit_label", mode="before")
+    @classmethod
+    def clip_32(cls, value: object) -> str:
+        return _clip_str(value, 32)
+
+    @field_validator("stamp_text", mode="before")
+    @classmethod
+    def clip_24(cls, value: object) -> str:
+        return _clip_str(value, 24)
+
+    @field_validator("speech_bubble", mode="before")
+    @classmethod
+    def clip_bubble(cls, value: object) -> str:
+        return _clip_str(value, 42)
+
+    @field_validator("chapter_title", "formula_result_value", mode="before")
+    @classmethod
+    def clip_60(cls, value: object) -> str:
+        return _clip_str(value, 60)
+
+    @field_validator("receipt_title", "grid_title", mode="before")
+    @classmethod
+    def clip_48(cls, value: object) -> str:
+        return _clip_str(value, 48)
+
+    @field_validator("formula_result_label", mode="before")
+    @classmethod
+    def clip_40(cls, value: object) -> str:
+        return _clip_str(value, 40)
+
+    @field_validator("source_note", mode="before")
+    @classmethod
+    def clip_120(cls, value: object) -> str:
+        return _clip_str(value, 120)
+
+    @field_validator("visual_metaphor", mode="before")
+    @classmethod
+    def clip_200(cls, value: object) -> str:
+        return _clip_str(value, 200)
+
+    @field_validator("context_anchor", mode="before")
+    @classmethod
+    def clip_240(cls, value: object) -> str:
+        return _clip_str(value, 240)
+
+    @field_validator("literal_visual", mode="before")
+    @classmethod
+    def clip_300(cls, value: object) -> str:
+        return _clip_str(value, 300)
+
+    @model_validator(mode="after")
+    def sync_grid_filled(self) -> SceneVisual:
+        if self.grid_filled > self.grid_total:
+            self.grid_filled = self.grid_total
+        return self
 
     @field_validator("highlight_words", mode="before")
     @classmethod
@@ -2004,6 +2170,27 @@ class NumberGridBlock(FinalContract):
     filled: int = Field(default=20, ge=0, le=35)
     columns: int = Field(default=7, ge=3, le=7)
     unit_label: str = Field(default="", max_length=32)
+
+    @field_validator("total", mode="before")
+    @classmethod
+    def clamp_total(cls, value: object) -> int:
+        return _clamp_int(value, 4, 35, 28)
+
+    @field_validator("filled", mode="before")
+    @classmethod
+    def clamp_filled(cls, value: object) -> int:
+        return _clamp_int(value, 0, 35, 20)
+
+    @field_validator("columns", mode="before")
+    @classmethod
+    def clamp_columns(cls, value: object) -> int:
+        return _clamp_int(value, 3, 7, 7)
+
+    @model_validator(mode="after")
+    def clamp_filled_to_total(self) -> NumberGridBlock:
+        if self.filled > self.total:
+            self.filled = self.total
+        return self
 
 
 class FormulaStep(FinalContract):

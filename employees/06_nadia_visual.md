@@ -49,6 +49,7 @@ Satu objek `VisualDesignPlan` yang valid (ringkas dan eksplisit).
    Pilih `card_kind` sesuai data scene dan isi field pendukungnya untuk
    *progressive staggered reveal* sinkron *word timestamps* TTS:
    - `receipt_stamp`, `number_grid`, `two_column_compare`, `formula_flow`, `icon_columns`, `stat_callout`, `quiz_cta`.
+   - Untuk `number_grid`: `grid_total` wajib `4–35` dan `grid_columns` wajib `3–7`. Jika bukan `number_grid`, biarkan default `grid_total=28` dan `grid_columns=7` (jangan isi `2`).
 6. **Header Bab Persisten (`chapter_kicker` & `chapter_title`):**
    - Kelompokkan scene yang berada dalam satu sub-bab pembahasan dengan `chapter_kicker` (maks 4 kata, huruf kapital) dan `chapter_title` yang **sama persis** antar-scene dalam bab tersebut, agar header di atas menempel persisten dan hanya berganti saat berpindah bab.
 7. **Karakter Vektor 2D Modular (`presenter_pose` & `speech_bubble`):**

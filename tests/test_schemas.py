@@ -452,3 +452,20 @@ def test_storyboard_overuse_error_reports_counts() -> None:
 
     with pytest.raises(ValidationError, match="data_counter=5"):
         Storyboard(scenes=scenes)
+
+
+def test_scene_visual_clamps_grid_bounds_and_maps_neuron_icon() -> None:
+    visual = SceneVisual(
+        index=5,
+        icon="Neuron",
+        grid_total=2,
+        grid_columns=2,
+        grid_filled=99,
+        speech_bubble="x" * 80,
+    )
+
+    assert visual.icon is IconName.BRAIN
+    assert visual.grid_total == 4
+    assert visual.grid_columns == 3
+    assert visual.grid_filled == 4
+    assert len(visual.speech_bubble) <= 42
