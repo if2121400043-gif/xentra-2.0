@@ -33,6 +33,7 @@ from .schemas import (
     storyboard_template_budget,
     word_count,
 )
+from .visual_align import visual_scene_repair_targets
 
 GLOBAL_RULES = """
 - Bahasa Indonesia natural, conversational, tidak menggurui.
@@ -340,8 +341,9 @@ def visual_input(
                     "Jelaskan apa yang benar-benar terlihat di frame: subjek "
                     "konkret + aksi + objek pendukung + tempat. Minimal 5 kata. "
                     "Pakai kata yang sama dari context_anchor untuk subjek/aksi/"
-                    "tempat (bukan sinonim), lalu sebut objek topik yang dipakai "
-                    "di scene itu."
+                    "tempat (bukan sinonim): minimal dua kata konkret jika "
+                    "anchor punya banyak kata kunci, atau satu kata jika anchor "
+                    "pendek. Lalu sebut objek topik yang dipakai di scene itu."
                 ),
             },
             "per_scene_rule": (
@@ -624,6 +626,7 @@ def visual_repair_input(
     script: ScriptDraft,
     issues: list[str],
 ) -> dict[str, Any]:
+    targets = visual_scene_repair_targets(visual, script, issues)
     return {
         "task": (
             "Perbaiki VisualDesignPlan berikut. Pertahankan palet, topic_objects, "
@@ -631,6 +634,7 @@ def visual_repair_input(
             "kontrak narasi-visual. Kembalikan seluruh VisualDesignPlan yang valid."
         ),
         "failures": issues,
+        "failing_scenes": targets,
         "rules": {
             "context_anchor": (
                 "Salin persis 3-16 kata dari narasi scene yang sama. Jangan "
@@ -641,6 +645,11 @@ def visual_repair_input(
                 "objek pendukung + tempat. Wajib memakai kata yang sama dari "
                 "context_anchor untuk subjek/aksi/tempat (bukan sinonim) dan "
                 "menyebut objek topik yang dipakai."
+            ),
+            "required_words": (
+                "Untuk setiap scene di failing_scenes, literal_visual wajib "
+                "memuat minimal required_count kata dari required_words secara "
+                "persis. Jangan memakai sinonim atau bentuk turunan."
             ),
             "visual_change": (
                 "Jika scene gagal, ubah props, environment, ground, camera, atau "

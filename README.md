@@ -254,9 +254,9 @@ ignored by Git. If `ffmpeg` is unavailable, the pipeline publishes
 - **Narration-to-visual lock.** Every visual scene must quote a verbatim
   `context_anchor` from its own narration and describe a `literal_visual` that
   reuses that concrete subject/action and mentions the custom topic object on
-  screen. The pipeline validates the lock, spends one repair pass if it drifts,
-  then blocks the run if the frame still describes a generic diorama instead of
-  the scene being narrated.
+  screen. The pipeline validates the lock, spends up to two word-level repair
+  passes if it drifts, then blocks the run if the frame still describes a
+  generic diorama instead of the scene being narrated.
 - **Locked visual system.** AI selects from an icon allowlist and a fixed set of
   background variants. It cannot write React, CSS, or arbitrary asset names.
   A stray icon name is mapped to a safe synonym or fallback with a warning

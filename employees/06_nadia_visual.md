@@ -56,7 +56,9 @@ Satu objek `VisualDesignPlan` yang valid.
 13. Isi `literal_visual` dengan apa yang benar-benar terlihat di frame:
     subjek konkret + aksi + objek pendukung + tempat. Minimal 5 kata, harus
     memakai **kata yang sama** dari `context_anchor` untuk subjek/aksi/tempat
-    (bukan sinonim), dan harus menyebut objek topik yang dipakai di scene itu.
+    (bukan sinonim): minimal dua kata konkret jika anchor punya banyak kata
+    kunci, atau satu kata jika anchor pendek. Lalu sebut objek topik yang
+    dipakai di scene itu.
 14. Jika narasi menyebut "mencium bangkai", frame harus menunjukkan komodo
     dan bangkai/aroma. Jika narasi menyebut laboratorium, kamar, laut, atau
     jalan, `diorama_environment` dan `diorama_ground` harus mengikuti tempat

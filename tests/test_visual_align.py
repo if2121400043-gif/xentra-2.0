@@ -6,7 +6,11 @@ from xentra.schemas import (
     ScriptScene,
     VisualDesignPlan,
 )
-from xentra.visual_align import repair_context_anchors, visual_context_issues
+from xentra.visual_align import (
+    repair_context_anchors,
+    visual_context_issues,
+    visual_scene_repair_targets,
+)
 
 
 def _topic_object() -> dict:
@@ -165,6 +169,20 @@ def test_visual_context_rejects_anchor_longer_than_sixteen_words() -> None:
     issues = visual_context_issues(plan, script)
 
     assert any("at most 16 words" in issue for issue in issues)
+
+
+def test_repair_targets_name_the_missing_anchor_words() -> None:
+    plan = _visual_plan()
+    plan.scenes[0] = plan.scenes[0].model_copy(
+        update={"literal_visual": "Komodo santai di padang rumput yang luas."}
+    )
+    issues = visual_context_issues(plan, _script())
+
+    targets = visual_scene_repair_targets(plan, _script(), issues)
+
+    target = next(item for item in targets if item["index"] == 1)
+    assert target["required_words"]
+    assert set(target["required_words"]) & {"berjalan", "savana", "memeriksa", "batu"}
 
 
 def test_visual_context_rejects_missing_anchor_and_literal() -> None:

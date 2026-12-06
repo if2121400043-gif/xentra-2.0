@@ -577,30 +577,37 @@ class Pipeline:
             logger.info("Repaired paraphrased or missing visual context anchors")
             visual = anchored
 
-        issues = visual_context_issues(visual, script)
-        if not issues:
-            return visual
+        max_repairs = 2
+        for attempt in range(1, max_repairs + 1):
+            issues = visual_context_issues(visual, script)
+            if not issues:
+                return visual
 
-        logger.warning(
-            "Visual plan drifted from narration; repairing %s scene(s): %s",
-            len(issues),
-            "; ".join(issues[:4]),
-        )
-        repaired = self._role(
-            run_dir,
-            "visual",
-            prompts.visual_repair_input(visual, script, issues),
-            VisualDesignPlan,
-            artifact_name="visual_context_repair",
-        )
-        repaired = repair_context_anchors(repaired, script)
-        remaining = visual_context_issues(repaired, script)
+            logger.warning(
+                "Visual plan drifted from narration; repair attempt %s/%s for "
+                "%s scene(s): %s",
+                attempt,
+                max_repairs,
+                len(issues),
+                "; ".join(issues[:4]),
+            )
+            repaired = self._role(
+                run_dir,
+                "visual",
+                prompts.visual_repair_input(visual, script, issues),
+                VisualDesignPlan,
+                artifact_name=f"visual_context_repair_{attempt}",
+            )
+            visual = repair_context_anchors(repaired, script)
+
+        remaining = visual_context_issues(visual, script)
         if remaining:
             raise PipelineError(
-                "visual context still does not match the narration: "
+                "visual context still does not match the narration after "
+                f"{max_repairs} repair attempts: "
                 + "; ".join(remaining[:6])
             )
-        return repaired
+        return visual
 
     def _role(
         self,

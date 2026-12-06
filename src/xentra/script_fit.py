@@ -18,7 +18,7 @@ from .schemas import MAX_WORDS, MIN_WORDS, ScriptDraft, word_count
 
 # Neutral, non-factual transitions. Each is 9-11 words so adding one to a
 # 271-word draft lands safely inside the 280-310 window.
-_PAD_SENTENCES: tuple[str, ...] = (
+PAD_SENTENCES: tuple[str, ...] = (
     "Itu sebabnya fakta ini penting untuk kita pahami bersama.",
     "Yang menarik, hal ini masih sering terlewat dari perhatian kita.",
     "Dengan memahami ini, kita bisa melihatnya dari sudut pandang yang berbeda.",
@@ -60,7 +60,7 @@ def pad_script_to_min_words(script: ScriptDraft) -> ScriptDraft:
     step = 0
     while words < MIN_WORDS and step < 40:
         index = candidates[step % len(candidates)]
-        sentence = _PAD_SENTENCES[step % len(_PAD_SENTENCES)]
+        sentence = PAD_SENTENCES[step % len(PAD_SENTENCES)]
         scenes[index] = scenes[index].model_copy(
             update={
                 "narration": _append_sentence(scenes[index].narration, sentence)
