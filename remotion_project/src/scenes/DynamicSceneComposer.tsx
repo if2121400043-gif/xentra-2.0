@@ -64,6 +64,17 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
   const actionScene = scene.canvas.action_scene || 'none';
   const primaryProp = scene.canvas.props[0];
   const secondaryProp = scene.canvas.props[1];
+
+  const cardKind = scene.infographic.card_kind;
+  const hasRealStat =
+    Boolean(scene.stat.value?.trim()) || scene.stat.bars.length > 0;
+  const cartoonFocus =
+    actionScene !== 'none' &&
+    layoutKind !== 'interactive_cta' &&
+    (layoutKind === 'character_reaction' ||
+      layoutKind === 'hero_illustration' ||
+      (cardKind === 'stat_callout' && !hasRealStat));
+
   const showStage =
     actionScene !== 'none' ||
     pose !== 'none' ||
@@ -75,14 +86,14 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
     (w) => localFrame >= w.start_frame && localFrame <= w.end_frame + 1,
   );
 
-  // Unified stage container: cards float cleanly in the upper wall area,
-  // while presenter + context prop stand consistently on the shared horizon floor.
+  // Unified stage container: cartoon-first scenes give ActionSceneStage hero size,
+  // while structured infographic cards sit cleanly in the upper wall zone.
   const upperStageStyle = {
     position: 'absolute' as const,
     top: 204,
     left: 40,
     right: 40,
-    bottom: showStage ? 488 : 176,
+    bottom: cartoonFocus ? 1050 : showStage ? 488 : 176,
     zIndex: 12,
     display: 'flex',
     flexDirection: 'column' as const,
@@ -92,10 +103,10 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
 
   const floorStageStyle = {
     position: 'absolute' as const,
-    left: 44,
-    right: 44,
+    left: cartoonFocus ? 28 : 44,
+    right: cartoonFocus ? 28 : 44,
     bottom: scene.canvas.source_note?.trim() ? 186 : 168,
-    height: 450,
+    height: cartoonFocus ? 760 : 450,
     zIndex: 14,
     display: 'flex',
     alignItems: 'flex-end',
@@ -112,137 +123,156 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
         showFloor={showStage}
       />
 
-      {/* UPPER WALL ZONE: Infographics, diagrams, hero visual */}
+      {/* UPPER WALL ZONE */}
       <div style={upperStageStyle}>
-        {layoutKind === 'hero_illustration' ? (
+        {cartoonFocus ? (
           <div
             style={{
-              flex: 1,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 16,
+              gap: 12,
+              paddingTop: 10,
             }}
           >
             {scene.headline !== scene.canvas.chapter_title ? (
               <BeatBadge text={scene.headline} />
-            ) : (
-              <SceneHeadline scene={scene} align="center" maxWidth={920} compact />
-            )}
-
-            {primaryProp ? (
-              <TopicSceneArt prop={primaryProp} size={310} showLabel />
             ) : null}
-
-            {scene.bullets.length > 0 ? (
+          </div>
+        ) : (
+          <>
+            {layoutKind === 'hero_illustration' ? (
               <div
                 style={{
+                  flex: 1,
                   display: 'flex',
-                  flexWrap: 'wrap',
+                  flexDirection: 'column',
+                  alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 10,
+                  gap: 16,
                 }}
               >
-                {scene.bullets.slice(0, 3).map((b, idx) => {
-                  const chipDelay = wordRevealDelay(
-                    scene,
-                    idx,
-                    Math.min(scene.bullets.length, 3),
-                    4,
-                  );
-                  const chipEnter = springIn(localFrame, fps, chipDelay, 16);
-                  return (
-                    <div
-                      key={`${b}-${idx}`}
-                      style={{
-                        opacity: chipEnter,
-                        transform: `translateY(${(1 - chipEnter) * 14}px)`,
-                      }}
-                    >
-                      <EditorialChip active={idx === 0} accent={EDITORIAL.gold}>
-                        {b}
-                      </EditorialChip>
-                    </div>
-                  );
-                })}
+                {scene.headline !== scene.canvas.chapter_title ? (
+                  <BeatBadge text={scene.headline} />
+                ) : (
+                  <SceneHeadline scene={scene} align="center" maxWidth={920} compact />
+                )}
+
+                {primaryProp ? (
+                  <TopicSceneArt prop={primaryProp} size={310} showLabel />
+                ) : null}
+
+                {scene.bullets.length > 0 ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    {scene.bullets.slice(0, 3).map((b, idx) => {
+                      const chipDelay = wordRevealDelay(
+                        scene,
+                        idx,
+                        Math.min(scene.bullets.length, 3),
+                        4,
+                      );
+                      const chipEnter = springIn(localFrame, fps, chipDelay, 16);
+                      return (
+                        <div
+                          key={`${b}-${idx}`}
+                          style={{
+                            opacity: chipEnter,
+                            transform: `translateY(${(1 - chipEnter) * 14}px)`,
+                          }}
+                        >
+                          <EditorialChip active={idx === 0} accent={EDITORIAL.gold}>
+                            {b}
+                          </EditorialChip>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
               </div>
             ) : null}
-          </div>
-        ) : null}
 
-        {layoutKind === 'character_reaction' ? (
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 12,
-            }}
-          >
-            <InfographicCardRenderer scene={scene} compact />
-          </div>
-        ) : null}
-
-        {layoutKind === 'progressive_diagram' ? (
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 12,
-            }}
-          >
-            {scene.headline !== scene.canvas.chapter_title ? (
-              <BeatBadge text={scene.headline} />
+            {layoutKind === 'character_reaction' ? (
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                <InfographicCardRenderer scene={scene} compact />
+              </div>
             ) : null}
-            <InfographicCardRenderer scene={scene} compact={pose !== 'none'} />
-          </div>
-        ) : null}
 
-        {layoutKind === 'split_comparison' ? (
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 12,
-            }}
-          >
-            <InfographicCardRenderer scene={scene} compact />
-          </div>
-        ) : null}
+            {layoutKind === 'progressive_diagram' ? (
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                {scene.headline !== scene.canvas.chapter_title ? (
+                  <BeatBadge text={scene.headline} />
+                ) : null}
+                <InfographicCardRenderer scene={scene} compact={pose !== 'none'} />
+              </div>
+            ) : null}
 
-        {layoutKind === 'stat_spotlight' ? (
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 12,
-            }}
-          >
-            <SceneHeadline scene={scene} compact />
-            <InfographicCardRenderer scene={scene} compact />
-          </div>
-        ) : null}
+            {layoutKind === 'split_comparison' ? (
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                <InfographicCardRenderer scene={scene} compact />
+              </div>
+            ) : null}
 
-        {layoutKind === 'interactive_cta' ? (
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-            }}
-          >
-            <InfographicCardRenderer scene={scene} compact />
-          </div>
-        ) : null}
+            {layoutKind === 'stat_spotlight' ? (
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                <SceneHeadline scene={scene} compact />
+                <InfographicCardRenderer scene={scene} compact />
+              </div>
+            ) : null}
+
+            {layoutKind === 'interactive_cta' ? (
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                }}
+              >
+                <InfographicCardRenderer scene={scene} compact />
+              </div>
+            ) : null}
+          </>
+        )}
       </div>
 
       {/* GROUND STAGE ZONE: Action scene actors OR presenter + physical scene prop */}
@@ -254,6 +284,7 @@ export const DynamicSceneComposer = ({scene}: SceneProps) => {
               mood={primaryProp?.mood}
               speechBubble={scene.canvas.speech_bubble}
               isSpeaking={isSpeaking}
+              expanded={cartoonFocus}
               globalFrame={globalFrame}
             />
           </div>

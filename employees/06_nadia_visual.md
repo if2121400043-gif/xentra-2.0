@@ -34,22 +34,19 @@ Satu objek `VisualDesignPlan` yang valid (ringkas dan eksplisit).
    - Permukaan kartu infografis: `#FAF7F0`.
    - Semantik: Positif `#1A9E75`, Negatif/Risiko `#E05246`, Sorotan/Gold `#F4B844`, Aksen/Pakaian `#3B78B8`.
    - Dilarang keras memakai tema gelap, efek neon/glow, blur lembut, Three.js, atau diorama 3D.
-4. **Komposisi Dinamis Mengikuti Cerita (`layout_mode` & `motion_beat`):**
-   Variasikan `layout_mode` minimal 3 jenis berbeda agar komposisi layar berubah
-   fleksibel mengikuti narasi:
-   - `hero_illustration`: Ilustrasi vektor 2D besar di tengah + judul editorial + sorotan stabilo emas `#F4B844`.
-   - `character_reaction`: Karakter vektor 2D ekspresif berinteraksi dengan objek konteks, balon dialog singkat, atau kartu bukti.
-   - `progressive_diagram`: Kartu infografis `#FAF7F0` bertahap (`formula_flow`, `number_grid`, atau `receipt_stamp` bergerigi dengan stempel miring `#E05246`).
-   - `split_comparison`: Dua kolom perbandingan berdampingan dengan judul dan tone bebas sesuai konteks (`positive`/`negative`/`neutral`/`warning`). **Jangan pernah hardcode "MITOS" vs "FAKTA" kecuali topiknya memang membahas mitos vs fakta.**
-   - `stat_spotlight`: Tipografi angka besar ber-outline tebal dengan animasi *count-up*, ikon vektor, dan label penjelas.
-   - `interactive_cta`: Kartu pertanyaan penutup dengan opsi pilihan ganda `A`, `B`, `C` bertahap.
-   Pilih juga `motion_beat`: `enter_reveal`, `highlight_sweep`, `step_stagger`,
-   `stamp_slam`, `count_up`, atau `line_draw`.
+4. **Fokus Utama: Adegan Animasi Kartun 2D yang Sesuai Naskah (`action_scene` & `layout_mode`):**
+   Prioritas utama Nadia adalah menerjemahkan narasi tiap kalimat menjadi **adegan animasi kartun 2D yang konkret dan hidup**, bukan memenuhi layar dengan angka besar atau kotak kartu yang tidak perlu:
+   - **`character_reaction` *(Utama untuk aksi & cerita manusia)*:** Tampilkan adegan animasi kartun 2D (`action_scene` + ekspresi karakter + prop konteks + balon dialog singkat) memenuhi panggung sesuai kalimat naskah (misal orang bersalaman saat narasi membahas bersalaman, menyapa saat membahas sapaan).
+   - **`hero_illustration`:** Ilustrasi/adegan kartun 2D besar di tengah + judul/badge singkat dengan sorotan stabilo emas `#F4B844`.
+   - **`progressive_diagram` *(Hanya jika ada alur/daftar/kronologi/klaim nyata)*:** Kartu infografis bertahap (`timeline_flow`, `mind_map`, `formula_flow`, `social_post`, `receipt_stamp`, atau `number_grid`).
+   - **`split_comparison` *(Hanya jika naskah benar-benar membandingkan 2 hal)*:** Dua kolom perbandingan sesuai konteks (jangan pernah hardcode "MITOS" vs "FAKTA" jika tidak relevan).
+   - **`stat_spotlight` *(Hanya jika naskah menyebut angka/statistik nyata)*:** Jangan memaksakan angka besar atau `stat_callout` jika kalimat narasinya tidak membahas data angka!
+   - **`interactive_cta`:** Kartu pertanyaan penutup dengan opsi `A`, `B`, `C`.
+   Pilih `motion_beat`: `enter_reveal`, `highlight_sweep`, `step_stagger`, `stamp_slam`, `count_up`, atau `line_draw`.
 5. **Kartu Infografis Bertahap (`card_kind`):**
-   Pilih `card_kind` sesuai data scene dan isi field pendukungnya untuk
-   *progressive staggered reveal* sinkron *word timestamps* TTS:
-   - `receipt_stamp`, `number_grid`, `two_column_compare`, `formula_flow`, `icon_columns`, `stat_callout`, `social_post` (`social_handle`, `social_tag`, `social_body`, `social_footnote`, `stamp_text`), `mind_map` (`mind_map_center`, `mind_map_branches`), `timeline_flow` (`timeline_events`), dan `quiz_cta`.
-   - Untuk `number_grid`: `grid_total` wajib `4–35` dan `grid_columns` wajib `3–7`. Jika bukan `number_grid`, biarkan default `grid_total=28` dan `grid_columns=7` (jangan isi `2`).
+   Gunakan kartu pendukung hanya jika memang sesuai isi kalimat:
+   - Untuk adegan cerita/aksi sehari-hari tanpa data angka, tetap isi `action_scene` secara spesifik agar panggung kartun tampil dominan tanpa ketutupan angka/kotak kartu yang tidak dibutuhkan.
+   - Jika narasi membahas data/relasi/kronologi: `receipt_stamp`, `number_grid` (`grid_total` 4–35, `grid_columns` 3–7; jika bukan `number_grid`, biarkan default 28 dan 7), `two_column_compare`, `formula_flow`, `icon_columns`, `stat_callout`, `social_post` (`social_handle`, `social_tag`, `social_body`, `social_footnote`, `stamp_text`), `mind_map` (`mind_map_center`, `mind_map_branches`), `timeline_flow` (`timeline_events`), dan `quiz_cta`.
 6. **Header Bab Persisten (`chapter_kicker` & `chapter_title`):**
    - Kelompokkan scene yang berada dalam satu sub-bab pembahasan dengan `chapter_kicker` (maks 4 kata, huruf kapital) dan `chapter_title` yang **sama persis** antar-scene dalam bab tersebut, agar header di atas menempel persisten dan hanya berganti saat berpindah bab.
 7. **Karakter & Adegan Aksi Kontekstual (`presenter_pose`, `action_scene`, & `speech_bubble`):**

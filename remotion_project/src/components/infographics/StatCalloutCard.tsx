@@ -20,6 +20,9 @@ export const StatCalloutCard = ({scene, compact = false}: CardProps) => {
   const Icon = getIcon(scene.icon);
 
   if (!rawValue && stat.bars.length === 0) {
+    if (scene.canvas.action_scene && scene.canvas.action_scene !== 'none') {
+      return null;
+    }
     return (
       <div
         style={{

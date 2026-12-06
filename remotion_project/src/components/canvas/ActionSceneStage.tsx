@@ -10,6 +10,7 @@ interface ActionSceneStageProps {
   mood?: ContextPropMood;
   speechBubble?: string;
   isSpeaking?: boolean;
+  expanded?: boolean;
   globalFrame?: number;
 }
 
@@ -293,6 +294,7 @@ export const ActionSceneStage = ({
   mood = 'normal',
   speechBubble,
   isSpeaking = false,
+  expanded = false,
   globalFrame,
 }: ActionSceneStageProps) => {
   const localFrame = useCurrentFrame();
@@ -311,7 +313,7 @@ export const ActionSceneStage = ({
       const leftX = 276 + stepIn * 70;
       const rightX = 604 - stepIn * 70;
       return (
-        <StageFrame enter={enter} speechBubble={speechBubble}>
+        <StageFrame enter={enter} speechBubble={speechBubble} expanded={expanded}>
           {/* Subtle office doorway backdrop */}
           <rect x="330" y="42" width="220" height="320" rx="14" fill="none" stroke={INK} strokeWidth="3" strokeDasharray="10 8" opacity="0.22" />
 
@@ -812,7 +814,7 @@ export const ActionSceneStage = ({
   }
 
   return (
-    <StageFrame enter={enter} speechBubble={speechBubble}>
+    <StageFrame enter={enter} speechBubble={speechBubble} expanded={expanded}>
       {content}
     </StageFrame>
   );
@@ -822,10 +824,12 @@ const StageFrame = ({
   children,
   enter,
   speechBubble,
+  expanded = false,
 }: {
   children: ReactNode;
   enter: number;
   speechBubble?: string;
+  expanded?: boolean;
 }) => (
   <div
     style={{
@@ -844,16 +848,16 @@ const StageFrame = ({
       <div
         style={{
           position: 'absolute',
-          top: 8,
+          top: expanded ? 12 : 4,
           left: '50%',
           transform: 'translateX(-50%)',
           backgroundColor: EDITORIAL.white,
           border: `3px solid ${EDITORIAL.ink}`,
           borderRadius: 18,
-          padding: '7px 18px',
+          padding: expanded ? '10px 22px' : '7px 18px',
           boxShadow: EDITORIAL.hardShadowSm,
           color: EDITORIAL.ink,
-          fontSize: 19,
+          fontSize: expanded ? 23 : 19,
           fontWeight: 800,
           lineHeight: 1.15,
           whiteSpace: 'nowrap',
@@ -864,7 +868,7 @@ const StageFrame = ({
       </div>
     ) : null}
     <svg
-      viewBox="0 0 880 410"
+      viewBox={expanded ? '50 -70 780 480' : '30 0 820 410'}
       width="100%"
       height="100%"
       style={{overflow: 'visible'}}

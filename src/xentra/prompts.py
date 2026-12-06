@@ -385,14 +385,15 @@ def visual_input(
                 "#1E242B) tanpa glow/blur."
             ),
             "dynamic_composition_rule": (
-                "Variasikan layout_mode (SceneLayoutKind) di sepanjang video agar "
-                "komposisi layar berubah fleksibel mengikuti cerita: hero_illustration "
-                "(ilustrasi vektor besar + judul + stabilo #F4B844), character_reaction "
-                "(karakter vektor 2D ekspresif + speech bubble / kartu bukti + objek), "
-                "progressive_diagram (alur panah / grid angka / struk stempel bertahap), "
-                "split_comparison (2 kolom perbandingan bebas tanpa hardcode MITOS/FAKTA), "
-                "stat_spotlight (angka besar count-up + ikon vektor), interactive_cta "
-                "(kartu kuis A/B/C penutup)."
+                "FOKUS UTAMA ADALAH ADEGAN ANIMASI KARTUN 2D YANG SESUAI NASKAH: "
+                "prioritaskan character_reaction dan hero_illustration dengan action_scene "
+                "yang persis memerankan isi kalimat narasi (mis. handshake saat membahas "
+                "bersalaman, greeting_wave saat menyapa). JANGAN memaksakan stat_spotlight "
+                "atau angka besar jika naskah tidak berisi data statistik nyata! Gunakan "
+                "progressive_diagram (timeline_flow, mind_map, formula_flow, social_post, "
+                "receipt_stamp, number_grid) atau split_comparison hanya saat narasi "
+                "memang memuat daftar/perbandingan/kronologi konkret, dan interactive_cta "
+                "untuk penutup."
             ),
             "motion_beat_rule": (
                 "Pilih motion_beat sesuai jenis animasi adegan: enter_reveal, "
@@ -401,17 +402,13 @@ def visual_input(
                 "count_up (penghitung angka naik), atau line_draw (animasi garis/panah)."
             ),
             "infographic_cards_rule": (
-                "Pilih card_kind yang paling cocok dengan informasi scene dan isi "
-                "datanya agar muncul bertahap (progressive reveal): receipt_stamp "
-                "(struk rincian + stempel miring kontekstual), number_grid "
-                "(matriks kotak angka tercentang; wajib grid_total 4-35 & "
-                "grid_columns 3-7), two_column_compare (2 kolom bebas sesuai topik, "
-                "JANGAN hardcode MITOS vs FAKTA), formula_flow ([Langkah 1] + "
-                "[Langkah 2] -> Hasil), icon_columns (2-3 pilar ikon), stat_callout "
-                "(angka kunci + progres), social_post (mockup postingan viral/klaim "
-                "+ stempel cek fakta), mind_map (simpul pusat + 2-4 cabang relasi "
-                "berpanah sinyal), timeline_flow (kronologi vertikal 2-4 fase "
-                "bertahap), quiz_cta (pertanyaan + opsi A/B/C)."
+                "Jangan menambahkan kartu teks/angka berlebihan di atas adegan kartun "
+                "jika narasinya murni bercerita; cukup andalkan action_scene + ekspresi. "
+                "Jika narasi benar-benar memuat data/alur/perbandingan, pilih card_kind "
+                "yang sesuai: social_post, mind_map, timeline_flow, two_column_compare, "
+                "formula_flow, receipt_stamp, number_grid (wajib grid_total 4-35 & "
+                "grid_columns 3-7), icon_columns, stat_callout (hanya jika ada angka "
+                "nyata), atau quiz_cta."
             ),
             "chapter_persistence_rule": (
                 "Kelompokkan scene berurutan dalam sub-bab yang sama dengan "

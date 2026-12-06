@@ -31,8 +31,8 @@ Satu objek `Storyboard` yang valid.
    `hero_spotlight` atau `callout_quote`.
 6. `headline` maksimal **9 kata**. `subheadline` maksimal **14 kata**.
 7. Total `estimated_seconds` harus **105-125 detik**.
-8. Isi konten sesuai template secara kontekstual (jangan hardcode label):
-   - `data_counter`: `stat_value`, `stat_label`, dan minimal 1 `stat_bars`.
+8. Isi konten sesuai template secara kontekstual (utamakan narasi/aksi nyata, jangan mengarang angka palsu):
+   - `data_counter`: isi angka dari data Rina jika ada; jika topiknya naratif tanpa angka spesifik, jangan memaksakan persentase dramatis.
    - `split_compare`: kedua sisi punya `title`, `tone` (`positive`/`negative`/`neutral`/`warning`), dan minimal 2 `points` sesuai topik (misalnya *Dengan Ballast* vs *Tanpa Ballast*, bukan hardcode "MITOS vs FAKTA").
    - `process_flow`: 2-4 `process_steps`.
    - `callout_quote`: `quote_text` dan `quote_stamp` kontekstual wajib.
@@ -40,8 +40,8 @@ Satu objek `Storyboard` yang valid.
 9. Isi `chapter_kicker` dan `chapter_title` agar scene dalam satu sub-bab
    berbagi header yang sama (persisten di atas layar). Isi `source_note` di
    scene penutup jika ada sumber riset.
-10. `visual_intent` wajib menyebut subjek konkret, aksi, dan suasana visual yang
-    sedang dibahas oleh narasi scene itu.
+10. `visual_intent` wajib mendeskripsikan adegan kartun konkret (siapa melakukan
+    apa di mana) sesuai persis dengan kalimat narasi scene itu.
 11. Tidak ada `cio_intro` dan tidak ada kalimat pengisi generik.
 
 ## Checklist
