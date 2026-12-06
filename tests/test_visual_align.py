@@ -8,6 +8,7 @@ from xentra.schemas import (
 )
 from xentra.visual_align import (
     repair_context_anchors,
+    repair_visual_grounding,
     visual_context_issues,
     visual_scene_repair_targets,
 )
@@ -255,3 +256,19 @@ def test_repair_context_anchors_fills_missing_and_duplicate_anchors() -> None:
     assert anchors[0] in _script().scenes[0].narration
     assert len(set(anchors)) == len(anchors)
     assert visual_context_issues(repaired, _script()) == []
+
+
+def test_repair_visual_grounding_resolves_omitted_prop_and_focus_word() -> None:
+    plan = _visual_plan()
+    plan.scenes[0] = plan.scenes[0].model_copy(
+        update={
+            "literal_visual": (
+                "Ilustrasi hewan berjalan santai di padang rumput yang luas."
+            )
+        }
+    )
+    assert visual_context_issues(plan, _script()) != []
+
+    grounded = repair_visual_grounding(plan, _script())
+
+    assert visual_context_issues(grounded, _script()) == []

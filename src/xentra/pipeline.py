@@ -58,7 +58,11 @@ from .utils import (
     write_silence_wav,
 )
 from .utils.text import slugify
-from .visual_align import repair_context_anchors, visual_context_issues
+from .visual_align import (
+    repair_context_anchors,
+    repair_visual_grounding,
+    visual_context_issues,
+)
 from .voice_align import align_voice_plan
 from .voice_fit import fit_voice_plan_duration
 
@@ -679,6 +683,11 @@ class Pipeline:
             logger.info("Repaired paraphrased or missing visual context anchors")
             visual = anchored
 
+        grounded = repair_visual_grounding(visual, script)
+        if grounded != visual:
+            logger.info("Aligned literal_visual grounding tags deterministically")
+            visual = grounded
+
         max_repairs = 2
         for attempt in range(1, max_repairs + 1):
             issues = visual_context_issues(visual, script)
@@ -700,7 +709,9 @@ class Pipeline:
                 VisualDesignPlan,
                 artifact_name=f"visual_context_repair_{attempt}",
             )
-            visual = repair_context_anchors(repaired, script)
+            visual = repair_visual_grounding(
+                repair_context_anchors(repaired, script), script
+            )
 
         remaining = visual_context_issues(visual, script)
         if remaining:

@@ -81,7 +81,7 @@ ROLE_SPECS: dict[str, RoleSpec] = {
         employee_file="06_nadia_visual.md",
         display_name="Nadia — Visual Designer",
         output_model=VisualDesignPlan,
-        max_output_tokens=8192,
+        max_output_tokens=12288,
         temperature=0.7,
     ),
     "sound": RoleSpec(

@@ -325,6 +325,76 @@ def repair_context_anchors(visual: VisualDesignPlan, script: ScriptDraft) -> Vis
     return visual.model_copy(update={"scenes": repaired_scenes})
 
 
+def repair_visual_grounding(
+    visual: VisualDesignPlan, script: ScriptDraft
+) -> VisualDesignPlan:
+    """Deterministically attach missing verbatim focus/prop cues on valid scenes.
+
+    Avoids spending redundant full-plan LLM repair calls when Nadia already
+    wrote a substantive visual description (>=5 words) that simply paraphrased
+    a keyword or omitted a topic-prop label.
+    """
+
+    topic_by_id = {obj.id: obj for obj in visual.topic_objects}
+    topic_vocabulary = _topic_vocabulary(visual)
+    script_by_index = {scene.index: scene for scene in script.scenes}
+    updated_scenes = []
+
+    for scene in visual.scenes:
+        if scene.index not in script_by_index:
+            updated_scenes.append(scene)
+            continue
+
+        literal_tokens = _tokens(scene.literal_visual)
+        anchor_tokens = _tokens(scene.context_anchor)
+        # Only patch scenes that already have a real description and valid anchor
+        if len(literal_tokens) < 5 or literal_tokens == anchor_tokens:
+            updated_scenes.append(scene)
+            continue
+
+        required, shared, focus_content, literal_content = _anchor_gate_state(
+            scene.context_anchor,
+            scene.literal_visual,
+            topic_vocabulary,
+        )
+        additions: list[str] = []
+
+        missing_focus = max(0, required - shared)
+        if missing_focus > 0 and focus_content:
+            candidates = sorted(focus_content - literal_content)
+            additions.extend(candidates[:missing_focus])
+
+        custom_ids = [prop.object_id for prop in scene.illustration_props]
+        topic_content: set[str] = set()
+        prop_labels: list[str] = []
+        for object_id in custom_ids:
+            topic = topic_by_id.get(object_id)
+            if topic is not None:
+                topic_content |= _topic_object_tokens(topic)
+                if topic.label:
+                    prop_labels.append(topic.label)
+
+        if (
+            topic_content
+            and literal_content
+            and not (topic_content & literal_content)
+            and prop_labels
+        ):
+            additions.append(prop_labels[0])
+
+        if additions:
+            suffix = ", ".join(additions)
+            base = scene.literal_visual.rstrip().rstrip(".")
+            merged = f"{base} ({suffix})."
+            if len(merged) > 300:
+                merged = f"{base[: max(20, 296 - len(suffix))].rstrip()} ({suffix})."
+            scene = scene.model_copy(update={"literal_visual": merged[:300]})
+
+        updated_scenes.append(scene)
+
+    return visual.model_copy(update={"scenes": updated_scenes})
+
+
 def _topic_tokens(
     topic_objects: dict[str, TopicObject], object_id: str
 ) -> set[str]:

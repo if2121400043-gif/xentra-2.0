@@ -514,7 +514,7 @@ def visual_repair_input(
             {"index": scene.index, "narration": scene.narration}
             for scene in script.scenes
         ],
-        "previous_plan": visual.model_dump(mode="json"),
+        "previous_plan": visual.model_dump(mode="json", exclude_defaults=True),
     }
 
 
